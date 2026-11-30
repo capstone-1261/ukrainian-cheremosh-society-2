@@ -1,0 +1,364 @@
+/* ==========================================================================
+   FACULTY & INSTRUCTORS PAGE (page-sod-instructors.php)
+
+   Matches the Figma "Instructors" frame. Loaded only on this page (see
+   functions.php). Everything starts with .sod-page, the class on this page's
+   <main>, so nothing here can change another page.
+
+   Content sits in a centred column up to 1280px wide (the same as the
+   footer), so each instructor's text and photo stay together as a pair on
+   any screen width.
+
+   Sections:
+     1. Page setup and shared pieces
+     2. Banner
+     3. Instructor rows (+ Read more)
+     4. Ready to start dancing?
+     5. Tablet and phone
+   ========================================================================== */
+
+
+/* ---------- 1. Page setup and shared pieces ---------- */
+
+/* Sections run edge to edge and straight into the footer. */
+.sod-page {
+  padding-block: 0;
+  color: var(--wp--preset--color--off-white);
+}
+
+/* Each section breaks out of <main>'s side padding to reach the screen
+   edges, then adds the same padding back inside. */
+.sod-page > section {
+  position: relative;
+  margin-inline: calc(var(--wp--custom--padding-global) * -1);
+  padding-inline: var(--wp--custom--padding-global);
+}
+
+/* Label, heading and blue line, 16px apart. */
+.sod-page .sod-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.sod-page .sod-title > * {
+  margin: 0;
+}
+
+/* "INSTRUCTOR", "PROGRAMS": 24px SemiBold. */
+.sod-page .sod-label {
+  margin: 0;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* Names and "Ready to start dancing?": 48px Bold. */
+.sod-page .sod-heading {
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 56px;
+  text-transform: uppercase;
+}
+
+/* Short blue line: 70 × 3px. */
+.sod-page .sod-rule {
+  display: block;
+  width: 70px;
+  height: 3px;
+  background: var(--wp--preset--color--bright-blue);
+}
+
+/* The design's background: 20% black over dark-to-maroon. Rows alternate
+   direction (see below) so the maroon of one row meets the next. */
+.sod-page .sod-row,
+.sod-page .sod-cta {
+  background:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    linear-gradient(180deg, #1c1b1a 0%, #2c0d13 55%, #6a111b 100%);
+}
+
+.sod-page .sod-row.is-reversed,
+.sod-page .sod-cta {
+  background:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    linear-gradient(0deg, #1c1b1a 0%, #2c0d13 55%, #6a111b 100%);
+}
+
+/* The page's content column: up to 1280px, centred. */
+.sod-page .sod-hero-text,
+.sod-page .sod-row-inner,
+.sod-page .sod-cta-inner {
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+/* Keyboard focus ring. */
+.sod-page a:focus-visible,
+.sod-page button:focus-visible {
+  outline: 2px solid var(--wp--preset--color--bright-blue);
+  outline-offset: 3px;
+}
+
+
+/* ---------- 2. Banner ---------- */
+
+/* 407px tall under the menu, text 112px up from the bottom. */
+.sod-page .sod-hero {
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  box-sizing: border-box;
+  min-height: 407px;
+  padding-block: 64px 112px;
+  background: var(--wp--preset--color--charcoal); /* Shows if there's no photo. */
+}
+
+/* The photo fills the banner, cropped rather than squashed. */
+.sod-page .sod-hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 40% black over the photo, as in the design, so the white text reads. */
+.sod-page .sod-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.sod-page .sod-hero-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.sod-page .sod-hero-text > * {
+  margin: 0;
+  color: #fff;
+}
+
+/* "MEET OUR INSTRUCTORS": 56px Bold, wraps onto two lines like the design. */
+.sod-page .sod-hero-title {
+  max-width: 9em;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 64px;
+  text-transform: uppercase;
+}
+
+
+/* ---------- 3. Instructor rows ---------- */
+
+.sod-page .sod-row {
+  padding-block: 48px;
+}
+
+/* Text and a square photo side by side, each half of the column, 80px
+   apart: 536px each on a 1280px screen (as in Figma), up to 600px each on
+   wider screens. */
+.sod-page .sod-row-inner {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+}
+
+/* Every second row: photo first (on the left). */
+.sod-page .sod-row.is-reversed .sod-row-photo {
+  order: -1;
+}
+
+.sod-page .sod-row-text {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* Square photo: the other half of the row. */
+.sod-page .sod-row-photo {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 20%; /* Keeps heads in the frame. */
+}
+
+.sod-page .sod-row-photo--empty {
+  background: #d9d9d9;
+}
+
+/* Bio: 16px / 1.5, a blank line between paragraphs. */
+.sod-page .sod-bio {
+  width: 100%;
+}
+
+.sod-page .sod-bio p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.sod-page .sod-bio p + p {
+  margin-top: 1.5em;
+}
+
+/* Shortened to nine lines with "…" until Read more is pressed. */
+.sod-page .sod-bio.is-clamped {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 9;
+  line-clamp: 9;
+}
+
+/* "Read more": a plain text button, 16px, with 8px / 16px padding. */
+.sod-page .sod-more {
+  padding: 8px 16px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-family: var(--wp--preset--font-family--body);
+  font-size: 1rem;
+  line-height: 24px;
+  cursor: pointer;
+}
+
+.sod-page .sod-more:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.sod-page .sod-more[hidden] {
+  display: none;
+}
+
+
+/* ---------- 4. Ready to start dancing? ---------- */
+
+.sod-page .sod-cta {
+  padding-block: 112px;
+}
+
+/* Heading on the left, text and button on the right, 80px apart. */
+.sod-page .sod-cta-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 80px;
+}
+
+.sod-page .sod-cta-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  max-width: 640px; /* Long lines are hard to read on very wide screens. */
+}
+
+.sod-page .sod-cta-body p {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 28px;
+  text-wrap: balance;
+}
+
+/* Round-ended outlined button. Fills in on hover. */
+.sod-page .sod-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border: 2px solid var(--wp--preset--color--off-white);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--wp--preset--color--off-white);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.sod-page .sod-button:hover,
+.sod-page .sod-button:focus-visible {
+  background: var(--wp--preset--color--off-white);
+  color: var(--wp--preset--color--charcoal);
+}
+
+
+/* ---------- 5. Tablet and phone ---------- */
+
+/* Under 1024px: photo on top, text underneath, on every row. */
+@media (max-width: 1023px) {
+
+  .sod-page .sod-row-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+
+  .sod-page .sod-row-photo,
+  .sod-page .sod-row.is-reversed .sod-row-photo {
+    order: -1;
+    flex: none;
+    width: min(536px, 100%);
+  }
+
+  .sod-page .sod-row-text {
+    flex: none;
+  }
+
+  .sod-page .sod-cta {
+    padding-block: 64px;
+  }
+
+  .sod-page .sod-cta-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+/* Under 600px: smaller headings. */
+@media (max-width: 599px) {
+
+  .sod-page .sod-hero {
+    min-height: 300px;
+    padding-block: 48px;
+  }
+
+  .sod-page .sod-hero-title {
+    font-size: 2.5rem;
+    line-height: 1.2;
+  }
+
+  .sod-page .sod-heading {
+    font-size: 2.25rem;
+    line-height: 1.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sod-page .sod-button {
+    transition: none;
+  }
+}
