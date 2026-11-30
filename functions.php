@@ -32,6 +32,10 @@ require get_template_directory() . '/inc/artistic-director-fields.php';
 
 // Festival video tutorial links (ACF Free): editable links for the tutorials page.
 require get_template_directory() . '/inc/festival-videos-fields.php';
+
+// Faculty & Instructors page fields (banner and "Ready to start dancing?").
+require get_template_directory() . '/inc/instructors-page-fields.php';
+
 /**
  * Find the My Account page by its template, not its slug.
  *
@@ -201,6 +205,23 @@ function cheremosh_enqueue_scripts() {
 			get_theme_file_uri( 'assets/js/artistic-director.js' ),
 			array(),
 			cheremosh_asset_version( 'assets/js/artistic-director.js' ),
+			array( 'strategy' => 'defer', 'in_footer' => true )
+		);
+	}
+
+		// Faculty & Instructors page only: its stylesheet and the Read more script.
+	if ( is_page( 'sod-instructors' ) || is_page_template( 'page-sod-instructors.php' ) ) {
+		wp_enqueue_style(
+			'cheremosh-instructors',
+			get_theme_file_uri( 'assets/css/instructors.css' ),
+			array( 'cheremosh-main' ),
+			cheremosh_asset_version( 'assets/css/instructors.css' )
+		);
+		wp_enqueue_script(
+			'cheremosh-instructors',
+			get_theme_file_uri( 'assets/js/instructors.js' ),
+			array(),
+			cheremosh_asset_version( 'assets/js/instructors.js' ),
 			array( 'strategy' => 'defer', 'in_footer' => true )
 		);
 	}
