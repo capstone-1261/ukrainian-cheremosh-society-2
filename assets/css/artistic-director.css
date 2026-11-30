@@ -1,0 +1,1131 @@
+/* ==========================================================================
+   ARTISTIC DIRECTOR PAGE (page-artistic-director.php)
+
+   Matches the Figma "Artistic Director" frame. Loaded only on this page
+   (see functions.php). Everything starts with .ad-page, the class on this
+   page's <main>, so nothing here can change another page.
+
+   Sections, top to bottom:
+     1. Page setup and shared pieces (labels, headings, line, buttons)
+     2. Hero
+     3. His Journey
+     4. Major Productions (carousel)
+     5. Charcoal band: Choreography, Teacher and Mentor, Awards
+     6. A Lasting Legacy
+     7. Watch (video)
+     8. Ribbons (decoration only)
+     9. Tablet and phone
+   ========================================================================== */
+
+
+/* ---------- 1. Page setup and shared pieces ---------- */
+
+/* Sections run edge to edge and straight into the footer. overflow-x: clip
+   stops the ribbons from making the page scroll sideways. */
+.ad-page {
+  padding-block: 0;
+  overflow-x: clip;
+  color: var(--wp--preset--color--off-white);
+}
+
+/* Every section breaks out of <main>'s side padding to reach the screen
+   edges, then adds the same padding back inside. */
+.ad-page > section,
+.ad-page > .ad-charcoal {
+  position: relative;
+  margin-inline: calc(var(--wp--custom--padding-global) * -1);
+  padding-inline: var(--wp--custom--padding-global);
+}
+
+/* Content columns. They fill the screen inside the 64px page padding, so
+   content lines up with the logo and menu at any screen width (on a 1280px
+   screen that is exactly the Figma layout). They sit above the ribbons.
+
+   The three sections in the charcoal band sit 41.5px further in, clear of
+   the embroidery strip (1069px wide on a 1280px screen, as in the design). */
+.ad-page .ad-inner,
+.ad-page .ad-narrow {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.ad-page .ad-narrow {
+  padding-inline: 41.5px;
+}
+
+/* Long lines are hard to read, so text blocks stop at 640px wide even when
+   their column is wider on a big screen. */
+.ad-page .ad-split-text,
+.ad-page .ad-media-text,
+.ad-page .ad-timeline {
+  max-width: 640px;
+}
+
+/* Label, heading and blue line: 16px apart (the line 24px under the heading). */
+.ad-page .ad-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.ad-page .ad-title > * {
+  margin: 0;
+}
+
+.ad-page .ad-title .ad-rule {
+  margin-top: 8px;
+}
+
+/* "ARTISTIC DIRECTOR", "JOURNEY"...: 24px SemiBold. */
+.ad-page .ad-label {
+  margin: 0;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* Section headings: 48px Bold (Heading 2). */
+.ad-page .ad-heading {
+  margin: 0;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 56px;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* A size down for "Choreography & Artistic Vision" and "A Perfect Passion". */
+.ad-page .ad-heading--h3 {
+  font-size: 2.5rem;
+  line-height: 48px;
+}
+
+/* Short blue line: 70 × 3px. */
+.ad-page .ad-rule {
+  display: block;
+  width: 70px;
+  height: 3px;
+  background: var(--wp--preset--color--bright-blue);
+}
+
+/* Body text: 18px / 28px. */
+.ad-page .ad-body,
+.ad-page .ad-body p {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 28px;
+  text-wrap: balance;
+}
+
+.ad-page .ad-body p + p {
+  margin-top: 28px; /* A blank line between paragraphs, as in the design. */
+}
+
+/* Heading on the left, text on the right; text sits at the bottom. */
+.ad-page .ad-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 24px;
+}
+
+.ad-page .ad-split--top {
+  align-items: start;
+  gap: 80px;
+}
+
+/* Grey placeholder box (shown when a section has no photo yet). "div." makes
+   it win over the photo rules, so the icon stays in the middle. */
+.ad-page div.ad-placeholder {
+  display: grid;
+  place-items: center;
+  background: #d9d9d9;
+  color: #b3b3b3;
+}
+
+/* Round-ended outlined button ("School of Dance"). Fills in on hover. */
+.ad-page .ad-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border: 2px solid var(--wp--preset--color--off-white);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--wp--preset--color--off-white);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.ad-page .ad-button:hover,
+.ad-page .ad-button:focus-visible {
+  background: var(--wp--preset--color--off-white);
+  color: var(--wp--preset--color--charcoal);
+}
+
+/* Keyboard focus ring on everything you can press on this page. */
+.ad-page a:focus-visible,
+.ad-page button:focus-visible,
+.ad-page .ad-track:focus-visible {
+  outline: 2px solid var(--wp--preset--color--bright-blue);
+  outline-offset: 3px;
+}
+
+
+/* ---------- 2. Hero ---------- */
+
+/* Charcoal; overflow-x: clip lets the ribbon run down into His Journey. */
+.ad-page .ad-hero {
+  overflow-x: clip;
+  padding-block: 74px 48px;
+  background: var(--wp--preset--color--charcoal);
+}
+
+/* 480 × 560 photo on the left, the 608px text box 64px beside it (as in
+   the design). On wider screens the ribbon fills the space on the right. */
+.ad-page .ad-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 64px;
+  min-height: 640px;
+}
+
+.ad-page .ad-hero-photo {
+  display: block;
+  flex: 0 0 480px;
+  width: 480px;
+  height: 560px;
+  object-fit: cover;
+}
+
+/* Text box: see-through charcoal with a light blur, so the ribbon behind
+   it shows faintly. */
+.ad-page .ad-hero-text {
+  box-sizing: border-box; /* 608px includes its 16px padding, as in Figma. */
+  display: flex;
+  flex: 0 1 608px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 16px;
+  background: rgba(44, 44, 44, 0.6);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+.ad-page .ad-hero-text > * {
+  margin: 0;
+}
+
+/* Pull quote: red line on the left, Inter Medium Italic 20px. */
+.ad-page .ad-quote {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 370px;
+  margin: 0;
+  padding-inline-start: 20px;
+  border-inline-start: 3px solid var(--wp--preset--color--red);
+}
+
+.ad-page .ad-quote p {
+  margin: 0;
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+.ad-page .ad-quote cite {
+  font-size: 0.875rem;
+  font-style: normal;
+  line-height: 20px;
+}
+
+
+/* ---------- 3. His Journey ---------- */
+
+/* Charcoal fading to maroon, 112px top and bottom (plus 48px inside). */
+.ad-page .ad-journey {
+  padding-block: 112px;
+  background: linear-gradient(180deg, #2c2c2c 0%, #2c0d13 55%, #6a111b 100%);
+}
+
+.ad-page .ad-journey .ad-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-block: 48px;
+}
+
+.ad-page .ad-journey .ad-title {
+  max-width: 768px;
+}
+
+/* Three columns, 48px apart, each with a blue line on its left. */
+.ad-page .ad-journey-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
+}
+
+.ad-page .ad-journey-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 0 16px;
+  border-left: 2px solid var(--wp--preset--color--bright-blue);
+}
+
+.ad-page .ad-journey-col > * {
+  margin: 0;
+}
+
+/* Column titles: 32px Bold (Heading 4). */
+.ad-page .ad-journey-title {
+  font-size: 2rem;
+  line-height: 40px;
+  text-wrap: balance;
+}
+
+.ad-page .ad-journey-col p {
+  font-size: 1rem;
+  line-height: 24px;
+  text-wrap: balance;
+}
+
+
+/* ---------- 4. Major Productions (carousel) ---------- */
+
+/* Maroon at the top fading to near-black at the bottom, 80px top and bottom. */
+.ad-page .ad-productions {
+  padding-block: 80px;
+  background: linear-gradient(0deg, #1c1b1a 0%, #2c0d13 55%, #6a111b 100%);
+}
+
+.ad-page .ad-productions .ad-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* The row reaches the screen edges; soft dark fades cover the two ends. */
+.ad-page .ad-carousel {
+  position: relative;
+  margin-inline: calc(var(--wp--custom--padding-global) * -1);
+}
+
+.ad-page .ad-carousel::before,
+.ad-page .ad-carousel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: var(--wp--custom--padding-global);
+  pointer-events: none;
+}
+
+.ad-page .ad-carousel::before {
+  left: 0;
+  background: linear-gradient(90deg, rgba(63, 14, 21, 0.95) 36%, rgba(59, 13, 20, 0.6) 62%, rgba(55, 12, 19, 0.4) 83%, rgba(63, 14, 22, 0) 100%);
+}
+
+.ad-page .ad-carousel::after {
+  right: 0;
+  background: linear-gradient(270deg, rgba(63, 14, 21, 0.95) 36%, rgba(59, 13, 20, 0.6) 62%, rgba(55, 12, 19, 0.4) 83%, rgba(63, 14, 22, 0) 100%);
+}
+
+/* The row of cards: scrolls sideways and snaps to each card. */
+.ad-page .ad-track {
+  display: flex;
+  gap: 32px;
+  margin: 0;
+  padding: 0 var(--wp--custom--padding-global);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--wp--custom--padding-global);
+  scrollbar-width: none; /* The dots and arrows do this job. */
+}
+
+.ad-page .ad-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Card: red, blue line on the left, 20px round corners, 296px wide. */
+.ad-page .ad-card {
+  display: flex;
+  flex: 0 0 296px;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--wp--preset--color--red);
+  border-left: 3px solid var(--wp--preset--color--bright-blue);
+  border-radius: 20px;
+  scroll-snap-align: start;
+}
+
+.ad-page .ad-card-photo {
+  display: block;
+  width: 100%;
+  height: 237px;
+  object-fit: cover;
+}
+
+/* Text area: at least 221px tall, 16px / 32px padding. */
+.ad-page .ad-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  min-height: 221px;
+  padding: 16px 32px;
+}
+
+.ad-page .ad-card-body > * {
+  margin: 0;
+}
+
+/* Card name: 24px Bold (Heading 5). */
+.ad-page .ad-card-title {
+  font-size: 1.5rem;
+  line-height: 32px;
+}
+
+.ad-page .ad-card-body p {
+  font-size: 1rem;
+  line-height: 24px;
+  text-wrap: balance;
+}
+
+/* Dots on the left, arrows on the right. */
+.ad-page .ad-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ad-page .ad-controls[hidden] {
+  display: none; /* Everything fits on screen: no controls needed. */
+}
+
+.ad-page .ad-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Small dot; the current one stretches into a pill (shape, not colour). */
+.ad-page .ad-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--wp--preset--color--off-white);
+  cursor: pointer;
+  transition: width 0.3s ease;
+}
+
+.ad-page .ad-dot[aria-current="true"] {
+  width: 24px;
+}
+
+.ad-page .ad-arrows {
+  display: flex;
+  gap: 16px;
+}
+
+/* Round outlined arrows, 48px. */
+.ad-page .ad-arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid var(--wp--preset--color--off-white);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.ad-page .ad-arrow:hover:not(:disabled) {
+  background: rgba(252, 250, 242, 0.15);
+}
+
+/* An arrow with nowhere to go fades out (switched off, not hidden). */
+.ad-page .ad-arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ad-page .ad-arrow img {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+
+/* ---------- 5. Charcoal band: Choreography, Teacher, Awards ---------- */
+
+.ad-page .ad-charcoal {
+  overflow: hidden;
+  background: var(--wp--preset--color--charcoal);
+}
+
+/* Embroidery strip down the left edge (77px wide, as on Our People). */
+.ad-page .ad-pattern {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 77px;
+  background-repeat: repeat-y;
+  background-size: 77px auto;
+  pointer-events: none;
+}
+
+/* Each of the three sections: 112px top and bottom. */
+.ad-page .ad-vision,
+.ad-page .ad-teacher,
+.ad-page .ad-awards {
+  position: relative;
+  padding-block: 112px;
+}
+
+/* Photo and text side by side, 80px apart. The photo column stays at its
+   design width (494.5px); the text column takes the rest of the space. */
+.ad-page .ad-media-row {
+  display: grid;
+  grid-template-columns: minmax(0, 494.5px) minmax(0, 1fr);
+  align-items: center;
+  gap: 80px;
+}
+
+/* Teacher and Mentor: text first, photo on the right. */
+.ad-page .ad-media-row--reverse {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 494.5px);
+}
+
+/* Photo: 494 × 527 in the design. */
+.ad-page .ad-media-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 600 / 640;
+  object-fit: cover;
+}
+
+.ad-page .ad-media-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.ad-page .ad-media-text > * {
+  margin: 0;
+}
+
+/* Choreography: two small columns with a red line on the left. */
+.ad-page .ad-vision-lists {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  width: 100%;
+  padding-block: 8px;
+}
+
+.ad-page .ad-vision-item {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 16px;
+  border-left: 3px solid var(--wp--preset--color--red);
+}
+
+.ad-page .ad-vision-item > * {
+  margin: 0;
+}
+
+/* Small titles: 20px Bold (Heading 6). */
+.ad-page .ad-vision-title {
+  font-size: 1.25rem;
+  line-height: 28px;
+}
+
+.ad-page .ad-vision-item ul {
+  padding-inline-start: 24px;
+}
+
+.ad-page .ad-vision-item li,
+.ad-page .ad-vision-item p {
+  font-size: 1rem;
+  line-height: 24px;
+  text-wrap: balance;
+}
+
+/* Teacher and Mentor: 72px between the row and the stats. */
+.ad-page .ad-teacher .ad-narrow {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+.ad-page .ad-teacher .ad-title {
+  gap: 16px;
+}
+
+.ad-page .ad-teacher .ad-title .ad-body {
+  margin-top: 8px;
+}
+
+/* The photo with the red "Learned from the masters" card over its left edge. */
+.ad-page .ad-teacher-media {
+  position: relative;
+}
+
+.ad-page .ad-lineage {
+  position: absolute;
+  top: 256px;
+  left: -56px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 300px;
+  box-sizing: border-box;
+  padding: 26px 28px;
+  background: var(--wp--preset--color--red);
+  border-radius: 4px;
+  box-shadow: 6px 6px 4px rgba(0, 0, 0, 0.45);
+  color: #fff;
+}
+
+.ad-page .ad-lineage > * {
+  margin: 0;
+}
+
+.ad-page .ad-lineage-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ad-page .ad-lineage-title {
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+.ad-page .ad-lineage-text {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* Three stats with blue lines between them. */
+.ad-page .ad-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 40px 0 0;
+  list-style: none;
+}
+
+.ad-page .ad-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-inline: 4px;
+  text-align: center;
+}
+
+.ad-page .ad-stat + .ad-stat {
+  border-left: 3px solid var(--wp--preset--color--bright-blue);
+}
+
+/* Red box with a thin off-white border: 32px Bold. */
+.ad-page .ad-stat-number {
+  display: block;
+  background: var(--wp--preset--color--red);
+  border-bottom: 1px solid var(--wp--preset--color--off-white);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 40px;
+  text-transform: uppercase;
+}
+
+.ad-page .ad-stat-text {
+  display: block;
+  padding-inline: 16px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+/* Awards: 440px intro on the left, the timeline on the right, 88px apart. */
+.ad-page .ad-awards-row {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  align-items: start;
+  gap: 88px;
+}
+
+.ad-page .ad-awards-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.ad-page .ad-awards .ad-title .ad-body {
+  margin-top: 8px;
+}
+
+/* Red feature card (Euro Folk 2011). */
+.ad-page .ad-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 32px;
+  background: linear-gradient(145deg, #d22630 0%, #7e141b 71%);
+  border-radius: 4px;
+  color: #fff;
+}
+
+.ad-page .ad-feature > * {
+  margin: 0;
+}
+
+.ad-page .ad-feature-meta {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: pre-wrap;
+}
+
+.ad-page .ad-feature-title {
+  font-size: 1.875rem;
+  line-height: 1.1;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+.ad-page .ad-feature p:last-child {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Timeline: year · dot and line · text. */
+.ad-page .ad-timeline {
+  padding-top: 12px;
+}
+
+.ad-page .ad-timeline-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ad-page .ad-timeline-row {
+  display: grid;
+  grid-template-columns: 72px 14px minmax(0, 1fr);
+  gap: 20px;
+}
+
+.ad-page .ad-timeline-year {
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* The rail: a small blue diamond with a thin white line down to the next row. */
+.ad-page .ad-timeline-rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-top: 12px;
+}
+
+.ad-page .ad-timeline-rail::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  margin-top: 2px;
+  background: var(--wp--preset--color--bright-blue);
+  transform: rotate(45deg);
+}
+
+.ad-page .ad-timeline-rail::after {
+  content: "";
+  flex: 1;
+  width: 1px;
+  background: #fff;
+}
+
+/* No line under the last award. */
+.ad-page .ad-timeline-row:last-child .ad-timeline-rail::after {
+  display: none;
+}
+
+.ad-page .ad-timeline-body {
+  padding-bottom: 44px;
+}
+
+.ad-page .ad-timeline-body > * {
+  margin: 0;
+}
+
+.ad-page .ad-timeline-title {
+  margin-bottom: 8px;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  text-transform: none;
+}
+
+.ad-page .ad-timeline-body p {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* "Also honoured with:" under the timeline, with a blue line on its left. */
+.ad-page .ad-also {
+  margin-left: 126px;
+  padding-left: 11px;
+  border-left: 3px solid var(--wp--preset--color--bright-blue);
+}
+
+.ad-page .ad-also > * {
+  margin: 0;
+}
+
+.ad-page .ad-also-title {
+  margin-bottom: 8px;
+  font-family: var(--wp--preset--font-family--body);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.ad-page .ad-also p {
+  max-width: 342px;
+  font-size: 1rem;
+  line-height: 24px;
+  white-space: pre-wrap;
+}
+
+
+/* ---------- 6. A Lasting Legacy ---------- */
+
+/* Red fading to deep red, 96px top and bottom. overflow-x: clip lets the
+   ribbon run up and down into the sections around it. */
+.ad-page .ad-legacy {
+  overflow-x: clip;
+  padding-block: 96px;
+  background: linear-gradient(180deg, #d22630 0%, #b51f28 55%, #7e141b 100%);
+}
+
+
+/* ---------- 7. Watch (video) ---------- */
+
+/* Deep red into near-black into charcoal. The bottom padding leaves room
+   for the embroidery band along the bottom edge. */
+.ad-page .ad-video {
+  padding-block: 112px 160px;
+  background: linear-gradient(180deg, #7e141b 0%, #080505 30%, #0f0f0f 78%, #2c2c2c 100%);
+}
+
+/* Embroidery band along the bottom (same pattern as the Camps page). */
+.ad-page .ad-video::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 65px;
+  background: url("../images/camps/horizontal-pattern.png") left center / auto 65px repeat-x;
+  pointer-events: none;
+}
+
+.ad-page .ad-video .ad-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+/* Heading on the left, centred text on the right. */
+.ad-page .ad-video-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.ad-page .ad-video-head .ad-title {
+  flex: 1;
+}
+
+.ad-page .ad-video-text {
+  flex: 0 1 640px;
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 28px;
+  text-align: center;
+}
+
+/* The video: 1280 × 738 shape, rounded corners, deep shadow, and the red
+   "screen glow" spilling out underneath it, as in the design. */
+.ad-page .ad-video-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1280 / 738;
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.6),
+    0 90px 160px -40px rgba(210, 38, 48, 0.55);
+}
+
+/* The whole cover is the play button. */
+.ad-page .ad-video-play {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.ad-page .ad-video-cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 40% black over the cover photo, as in the design. */
+.ad-page .ad-video-play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* Round 88px play button in the middle. */
+.ad-page .ad-video-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  box-sizing: border-box;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--wp--preset--color--red); /* Red button, white ring and arrow, as in the design. */
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease;
+}
+
+.ad-page .ad-video-play:hover .ad-video-button,
+.ad-page .ad-video-play:focus-visible .ad-video-button {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* The YouTube player that replaces the cover. */
+.ad-page .ad-video-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+
+/* ---------- 8. Ribbons (decoration only) ---------- */
+
+/* Drawn from the same ribbon file as Our People. Behind the content and
+   never clickable. If the file isn't there, nothing shows. Measured from
+   the screen edge they hug, so they stay in place on any screen width. */
+.ad-page .ad-hero::before,
+.ad-page .ad-legacy::before {
+  content: "";
+  position: absolute;
+  z-index: 1; /* Above the section backgrounds, below the content (z-index 2). */
+  width: 1360px;
+  height: 885px;
+  background: url("../images/our-people/ribbon.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* Hero: down the right side, running into His Journey. */
+.ad-page .ad-hero::before {
+  top: 270px;
+  right: -633px;
+  transform: rotate(-73.3deg) scaleY(-1);
+}
+
+/* Legacy: across the left side, into the video section. */
+.ad-page .ad-legacy::before {
+  top: -338px;
+  left: -828px;
+  transform: rotate(61.17deg) scaleY(-1);
+}
+
+
+/* ---------- 9. Tablet and phone ---------- */
+
+/* Tablets (under 1024px): one column. No strip or ribbons: no room, and
+   they'd sit on top of text. */
+@media (max-width: 1023px) {
+
+  .ad-page .ad-hero::before,
+  .ad-page .ad-legacy::before,
+  .ad-page .ad-pattern,
+  .ad-page .ad-carousel::before,
+  .ad-page .ad-carousel::after {
+    display: none;
+  }
+
+  .ad-page .ad-narrow {
+    padding-inline: 0;
+  }
+
+  .ad-page .ad-hero-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+    min-height: 0;
+  }
+
+  .ad-page .ad-hero-photo {
+    flex: none;
+    width: min(480px, 100%);
+    height: auto;
+    aspect-ratio: 480 / 560;
+  }
+
+  .ad-page .ad-hero-text {
+    flex: none;
+  }
+
+  .ad-page .ad-journey,
+  .ad-page .ad-vision,
+  .ad-page .ad-teacher,
+  .ad-page .ad-awards {
+    padding-block: 64px;
+  }
+
+  .ad-page .ad-journey .ad-inner {
+    padding-block: 0;
+  }
+
+  .ad-page .ad-journey-row,
+  .ad-page .ad-split,
+  .ad-page .ad-media-row,
+  .ad-page .ad-awards-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  /* The red card sits under the photo instead of over its edge. */
+  .ad-page .ad-lineage {
+    position: static;
+    width: auto;
+    margin-top: -24px;
+    margin-inline: 16px;
+  }
+
+  .ad-page .ad-video-head {
+    flex-direction: column;
+  }
+
+  .ad-page .ad-video-text {
+    flex: none;
+    text-align: left;
+  }
+}
+
+/* Phones (under 600px): smaller headings, stats stack. */
+@media (max-width: 599px) {
+
+  .ad-page .ad-heading {
+    font-size: 2.25rem;
+    line-height: 1.2;
+  }
+
+  .ad-page .ad-heading--h3 {
+    font-size: 2rem;
+  }
+
+  .ad-page .ad-journey-title {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  .ad-page .ad-card {
+    flex-basis: min(296px, 80vw);
+  }
+
+  .ad-page .ad-vision-lists,
+  .ad-page .ad-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .ad-page .ad-stat + .ad-stat {
+    border-left: 0;
+  }
+
+  .ad-page .ad-timeline-row {
+    grid-template-columns: 56px 14px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .ad-page .ad-timeline-year {
+    font-size: 1.5rem;
+  }
+
+  .ad-page .ad-also {
+    margin-left: 0;
+  }
+
+  .ad-page .ad-video {
+    padding-bottom: 120px;
+  }
+}
+
+/* People who ask for less motion get no fades or slides. */
+@media (prefers-reduced-motion: reduce) {
+
+  .ad-page .ad-button,
+  .ad-page .ad-dot,
+  .ad-page .ad-arrow,
+  .ad-page .ad-video-button {
+    transition: none;
+  }
+}

@@ -27,6 +27,8 @@ require get_template_directory() . '/inc/homepage-fields.php';
 // Camps page fields (ACF Free): editable text and images for page-camps.php.
 require get_template_directory() . '/inc/camps-fields.php';
 
+// Artistic Director page fields (ACF Free): editable text, photos, productions and awards.
+require get_template_directory() . '/inc/artistic-director-fields.php';
 
 // Festival video tutorial links (ACF Free): editable links for the tutorials page.
 require get_template_directory() . '/inc/festival-videos-fields.php';
@@ -183,6 +185,23 @@ function cheremosh_enqueue_scripts() {
 				'strategy'  => 'defer',
 				'in_footer' => true,
 			)
+		);
+	}
+
+		// Artistic Director page only: its stylesheet and script.
+	if ( is_page_template( 'page-artistic-director.php' ) ) {
+		wp_enqueue_style(
+			'cheremosh-artistic-director',
+			get_theme_file_uri( 'assets/css/artistic-director.css' ),
+			array( 'cheremosh-main' ),
+			cheremosh_asset_version( 'assets/css/artistic-director.css' )
+		);
+		wp_enqueue_script(
+			'cheremosh-artistic-director',
+			get_theme_file_uri( 'assets/js/artistic-director.js' ),
+			array(),
+			cheremosh_asset_version( 'assets/js/artistic-director.js' ),
+			array( 'strategy' => 'defer', 'in_footer' => true )
 		);
 	}
 
