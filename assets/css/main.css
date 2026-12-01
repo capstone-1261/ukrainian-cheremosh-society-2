@@ -8321,3 +8321,95 @@ main.home>p:empty {
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* =====================================================
+   ACCOUNT DASHBOARD: ANNOUNCEMENTS & UPCOMING EVENTS
+
+   Both lists sit inside .account-section, which already supplies the
+   top border and spacing, so these rules only handle the list items.
+   ===================================================== */
+
+/* Shared list reset: no bullets, no indent. The items carry their own
+   spacing and dividers instead. */
+.account-announcements,
+.account-events {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* --- Announcements --- */
+
+/* Each announcement is separated by a thin rule rather than a box, so the
+   section stays quiet next to the details list above it. */
+.account-announcement + .account-announcement {
+  margin-top: var(--wp--preset--spacing--30);
+  padding-top: var(--wp--preset--spacing--30);
+  border-top: 1px solid var(--wp--preset--color--neutral-dark);
+}
+
+.account-announcement-title {
+  margin: 0;
+  font-size: var(--wp--preset--font-size--medium);
+  text-transform: uppercase;
+}
+
+/* The date reads as metadata, so it's small and dimmed, like .account-empty. */
+.account-announcement-date {
+  margin: 0.25rem 0 var(--wp--preset--spacing--10);
+  font-size: var(--wp--preset--font-size--small);
+  color: var(--wp--preset--color--neutral-lighter);
+}
+
+/* the_content() prints editor blocks, so target the paragraphs it
+   produces rather than assuming a single <p>. */
+.account-announcement-body p {
+  margin: 0 0 0.75rem;
+  font-size: var(--wp--preset--font-size--small);
+  line-height: 1.5;
+}
+
+/* Drops the trailing gap under the last paragraph of an announcement. */
+.account-announcement-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* --- Upcoming events --- */
+
+/* A red bar on the leading edge marks these as the actionable items on the
+   page, matching the card treatment used on the Memberships page. */
+.account-event {
+  padding-inline-start: var(--wp--preset--spacing--30);
+  border-inline-start: 3px solid #d22630;
+}
+
+.account-event + .account-event {
+  margin-top: var(--wp--preset--spacing--30);
+}
+
+.account-event-title {
+  margin: 0;
+  font-size: var(--wp--preset--font-size--medium);
+  text-transform: uppercase;
+}
+
+.account-event-title a {
+  color: var(--wp--preset--color--off-white);
+  text-decoration: none;
+}
+
+/* Underline only on hover and keyboard focus, so the list stays calm but
+   the link is still obviously a link when you reach it. */
+.account-event-title a:hover,
+.account-event-title a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Date and location: same dimmed metadata treatment as the announcement date. */
+.account-event-when,
+.account-event-where {
+  margin: 0.25rem 0 0;
+  font-size: var(--wp--preset--font-size--small);
+  color: var(--wp--preset--color--neutral-lighter);
+}

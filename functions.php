@@ -36,7 +36,11 @@ require get_template_directory() . '/inc/festival-videos-fields.php';
 // Faculty & Instructors page fields (banner and "Ready to start dancing?").
 require get_template_directory() . '/inc/instructors-page-fields.php';
 
+// Announcements (custom post type): short notices shown on the account dashboard.
+require get_template_directory() . '/inc/announcements.php';
+
 /**
+
  * Find the My Account page by its template, not its slug.
  *
  * WooCommerce makes its own page with the slug "my-account", which can clash
