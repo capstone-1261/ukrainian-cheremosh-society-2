@@ -39,6 +39,8 @@ require get_template_directory() . '/inc/instructors-page-fields.php';
 // Announcements (custom post type): short notices shown on the account dashboard.
 require get_template_directory() . '/inc/announcements.php';
 
+// Links an instructor's bio to their website login, for the account dashboard.
+require get_template_directory() . '/inc/instructor-user-field.php';
 /**
 
  * Find the My Account page by its template, not its slug.
