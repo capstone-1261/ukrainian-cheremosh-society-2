@@ -8193,3 +8193,277 @@ main.home>p:empty {
   background: transparent;
   color: var(--wp--preset--color--off-white);
 }
+
+/* =====================================================
+   MEMBERSHIPS: PRICING PLAN CARDS
+   Four tiers side by side, from Daina's Figma frame.
+   ===================================================== */
+
+/* Small grey note under the "Pricing Plans" heading. */
+.memberships-plans-note {
+  margin: 0 0 var(--wp--preset--spacing--40);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+/* One column on phones. The media query further down widens it. */
+.memberships-plans-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--wp--preset--spacing--40);
+}
+
+/* position: relative so the "Most Popular" badge can sit on the top edge. */
+.memberships-plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  background: #2c2c2c;
+  border: 1px solid #3d3d3d;
+}
+
+/* The highlighted plan gets the red border instead of grey. */
+.memberships-plan--popular {
+  border-color: #d22630;
+}
+
+/* Badge sits centred on the card's top border. */
+.memberships-plan-badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  background: #d22630;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.memberships-plan-name {
+  margin: 0;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+
+.memberships-plan-price {
+  margin: var(--wp--preset--spacing--20) 0 0;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.memberships-plan-billed {
+  margin: 0.25rem 0 var(--wp--preset--spacing--30);
+  font-size: 0.875rem;
+}
+
+/* Feature list: no bullets, a tick drawn in front of each line instead. */
+.memberships-plan-features {
+  margin: 0 0 var(--wp--preset--spacing--40);
+  padding: 0;
+  list-style: none;
+}
+
+.memberships-plan-features li {
+  position: relative;
+  margin: 0 0 0.75rem;
+  padding-inline-start: 1.75rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.memberships-plan-features li::before {
+  content: "\2713"; /* tick character */
+  position: absolute;
+  inset-inline-start: 0;
+  color: #d22630;
+}
+
+/*
+  margin-top: auto pushes the button to the bottom of the card, so all four
+  buttons line up even when the feature lists are different lengths.
+*/
+.memberships-plan-button {
+  margin-top: auto;
+  padding: 0.875rem 1rem;
+  background: #d22630;
+  color: #f7f5f0;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.memberships-plan-button:hover,
+.memberships-plan-button:focus-visible {
+  background: transparent;
+  color: #f7f5f0;
+  box-shadow: inset 0 0 0 2px #d22630;
+}
+
+/* Two across on tablets. */
+@media (min-width: 48rem) {
+  .memberships-plans-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* All four across on desktop. */
+@media (min-width: 64rem) {
+  .memberships-plans-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* =====================================================
+   ACCOUNT DASHBOARD: ANNOUNCEMENTS & UPCOMING EVENTS
+
+   Both lists sit inside .account-section, which already supplies the
+   top border and spacing, so these rules only handle the list items.
+   ===================================================== */
+
+/* Shared list reset: no bullets, no indent. The items carry their own
+   spacing and dividers instead. */
+.account-announcements,
+.account-events {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* --- Announcements --- */
+
+/* Each announcement is separated by a thin rule rather than a box, so the
+   section stays quiet next to the details list above it. */
+.account-announcement + .account-announcement {
+  margin-top: var(--wp--preset--spacing--30);
+  padding-top: var(--wp--preset--spacing--30);
+  border-top: 1px solid var(--wp--preset--color--neutral-dark);
+}
+
+.account-announcement-title {
+  margin: 0;
+  font-size: var(--wp--preset--font-size--medium);
+  text-transform: uppercase;
+}
+
+/* The date reads as metadata, so it's small and dimmed, like .account-empty. */
+.account-announcement-date {
+  margin: 0.25rem 0 var(--wp--preset--spacing--10);
+  font-size: var(--wp--preset--font-size--small);
+  color: var(--wp--preset--color--neutral-lighter);
+}
+
+/* the_content() prints editor blocks, so target the paragraphs it
+   produces rather than assuming a single <p>. */
+.account-announcement-body p {
+  margin: 0 0 0.75rem;
+  font-size: var(--wp--preset--font-size--small);
+  line-height: 1.5;
+}
+
+/* Drops the trailing gap under the last paragraph of an announcement. */
+.account-announcement-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* --- Upcoming events --- */
+
+/* A red bar on the leading edge marks these as the actionable items on the
+   page, matching the card treatment used on the Memberships page. */
+.account-event {
+  padding-inline-start: var(--wp--preset--spacing--30);
+  border-inline-start: 3px solid #d22630;
+}
+
+.account-event + .account-event {
+  margin-top: var(--wp--preset--spacing--30);
+}
+
+.account-event-title {
+  margin: 0;
+  font-size: var(--wp--preset--font-size--medium);
+  text-transform: uppercase;
+}
+
+.account-event-title a {
+  color: var(--wp--preset--color--off-white);
+  text-decoration: none;
+}
+
+/* Underline only on hover and keyboard focus, so the list stays calm but
+   the link is still obviously a link when you reach it. */
+.account-event-title a:hover,
+.account-event-title a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Date and location: same dimmed metadata treatment as the announcement date. */
+.account-event-when,
+.account-event-where {
+  margin: 0.25rem 0 0;
+  font-size: var(--wp--preset--font-size--small);
+  color: var(--wp--preset--color--neutral-lighter);
+}
+
+/* =====================================================
+   ACCOUNT DASHBOARD: STAFF TOOLS
+   Only rendered for users who can edit posts (staff).
+   ===================================================== */
+
+.account-staff-links {
+  margin: var(--wp--preset--spacing--20) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account-staff-links li + li {
+  margin-top: 0.5rem;
+}
+
+.account-staff-links a {
+  font-size: var(--wp--preset--font-size--small);
+  color: var(--wp--preset--color--off-white);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* =====================================================
+   ACCOUNT DASHBOARD: CLASSES YOU TEACH
+   Shown in place of "Your registrations" for instructors.
+   ===================================================== */
+
+.account-programs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account-program + .account-program {
+  margin-top: 0.75rem;
+}
+
+.account-program-title {
+  margin: 0;
+  font-size: var(--wp--preset--font-size--medium);
+  text-transform: uppercase;
+}
+
+.account-program-title a {
+  color: var(--wp--preset--color--off-white);
+  text-decoration: none;
+}
+
+.account-program-title a:hover,
+.account-program-title a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
