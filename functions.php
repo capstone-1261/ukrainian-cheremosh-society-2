@@ -36,6 +36,9 @@ require get_template_directory() . '/inc/festival-videos-fields.php';
 // Faculty & Instructors page fields (banner and "Ready to start dancing?").
 require get_template_directory() . '/inc/instructors-page-fields.php';
 
+// Our People page fields (ACF Free): editable text, photos and board links.
+require get_template_directory() . '/inc/our-people-fields.php';
+
 /**
  * Find the My Account page by its template, not its slug.
  *
@@ -189,6 +192,16 @@ function cheremosh_enqueue_scripts() {
 				'strategy'  => 'defer',
 				'in_footer' => true,
 			)
+		);
+	}
+
+		// Our People page only: its own stylesheet, loaded after main.css.
+	if ( is_page( 'our-people' ) ) {
+		wp_enqueue_style(
+			'cheremosh-our-people',
+			get_theme_file_uri( 'assets/css/our-people.css' ),
+			array( 'cheremosh-main' ),
+			cheremosh_asset_version( 'assets/css/our-people.css' )
 		);
 	}
 
