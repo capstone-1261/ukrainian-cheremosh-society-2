@@ -7,12 +7,70 @@
  * membership: what it includes, which one a family or dancer needs, the
  * four tiers and prices, and the renewal policy.
  *
- * There is no Figma design for this page, so it reuses the About page
- * banner (.about-hero) and the existing colours. Wording comes from the
- * client's copy document (section 1.5).
+ * The pricing cards follow Daina's "Memberships" Figma frame. The rest of
+ * the page reuses the About page banner (.about-hero) and existing colours.
+ * Wording comes from the client's copy document (section 1.5).
  */
 
 get_header(); // Loads header.php (skip link, announcement bar, logo, main menu).
+
+/*
+ * The four tiers, in the order the Figma shows them.
+ *
+ * Keeping them in one array means the card markup below is written once and
+ * repeated by a foreach, instead of four near-identical copies of the same
+ * HTML. To change a price or a feature line, edit it here only.
+ *
+ * 'slug'     - short id passed to the payment page in the URL
+ * 'popular'  - true puts the "Most Popular" badge on that card
+ * 'features' - the bullet lines inside the card
+ */
+$membership_plans = array(
+	array(
+		'name'     => 'Family',
+		'price'    => '$50',
+		'slug'     => 'family',
+		'popular'  => true,
+		'features' => array(
+			'Covers up to 5 family members in one household',
+			'Required for youth School of Dance registration',
+			'Concert download, photos and member discounts',
+		),
+	),
+	array(
+		'name'     => 'Individual',
+		'price'    => '$25',
+		'slug'     => 'individual',
+		'popular'  => false,
+		'features' => array(
+			'Single adult dancer, 18 and older',
+			'Valid for Chayka, Company and Society voting',
+			'Concert download, photos and member discounts',
+		),
+	),
+	array(
+		'name'     => 'Alumni Individual',
+		'price'    => '$10',
+		'slug'     => 'alumni-individual',
+		'popular'  => false,
+		'features' => array(
+			'For former Cheremosh Company members',
+			'Covers one adult',
+			'Society voting and member discounts',
+		),
+	),
+	array(
+		'name'     => 'Alumni Family',
+		'price'    => '$20',
+		'slug'     => 'alumni-family',
+		'popular'  => false,
+		'features' => array(
+			'For former Cheremosh Company members',
+			'Covers up to 5 family members in one household',
+			'Society voting and member discounts',
+		),
+	),
+);
 ?>
 
 <main id="main-content"> <!-- The skip link in header.php jumps here. -->
@@ -93,49 +151,62 @@ get_header(); // Loads header.php (skip link, announcement bar, logo, main menu)
 	</section>
 
 	<!--
-		4. ALL MEMBERSHIP TIERS
-		A real table, because it is rows and columns of data. The caption and
-		scope="col" let screen readers announce which column each cell is in.
+		4. PRICING PLANS
+		The four tiers as cards, one per plan, from the Figma frame. The
+		foreach below walks the $membership_plans array set up at the top of
+		this file and prints the same card markup for each plan.
 	-->
-	<section class="memberships-tiers" aria-labelledby="memberships-tiers-heading">
+	<section class="memberships-plans" aria-labelledby="memberships-plans-heading">
 		<div class="memberships-inner">
 
-			<h2 id="memberships-tiers-heading" class="memberships-title">All Membership Tiers</h2>
+			<p class="about-label">Cheremosh Company Membership</p>
+			<h2 id="memberships-plans-heading" class="memberships-title">Pricing Plans</h2>
 			<span class="about-rule" aria-hidden="true"></span>
 
-			<div class="memberships-table-wrap">
-				<table class="memberships-table">
-					<caption class="screen-reader-text">Membership tiers, annual fees and who each one covers</caption>
-					<thead>
-						<tr>
-							<th scope="col">Membership Tier</th>
-							<th scope="col">Annual Fee</th>
-							<th scope="col">Coverage &amp; Eligibility</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr>
-							<th scope="row">Family Membership</th>
-							<td>$50/year</td>
-							<td>Up to 5 immediate family members; required for youth School registration</td>
-						</tr>
-						<tr>
-							<th scope="row">Individual Membership</th>
-							<td>$25/year</td>
-							<td>Single adult (18+); valid for Chayka, Company, or general Society voting</td>
-						</tr>
-						<tr>
-							<th scope="row">Alumni Family Membership</th>
-							<td>$20/year</td>
-							<td>Discounted family tier for former Cheremosh Company members</td>
-						</tr>
-						<tr>
-							<th scope="row">Alumni Individual Membership</th>
-							<td>$10/year</td>
-							<td>Discounted individual tier for former Cheremosh Company members</td>
-						</tr>
-					</tbody>
-				</table>
+			<p class="memberships-plans-note">All plans are annual with auto renew and a 10-day reminder before renewal.</p>
+
+			<div class="memberships-plans-grid">
+				<?php foreach ( $membership_plans as $plan ) : ?>
+
+					<?php
+					// The "popular" plan gets an extra class so the CSS can
+					// highlight it. esc_attr() keeps the class list safe.
+					$card_class = 'memberships-plan';
+					if ( $plan['popular'] ) {
+						$card_class .= ' memberships-plan--popular';
+					}
+					?>
+
+					<article class="<?php echo esc_attr( $card_class ); ?>">
+
+						<?php if ( $plan['popular'] ) : ?>
+							<p class="memberships-plan-badge">Most Popular</p>
+						<?php endif; ?>
+
+						<h3 class="memberships-plan-name"><?php echo esc_html( $plan['name'] ); ?></h3>
+
+						<!-- Price: big number, small "billed annually" under it. -->
+						<p class="memberships-plan-price"><?php echo esc_html( $plan['price'] ); ?></p>
+						<p class="memberships-plan-billed">*billed annually</p>
+
+						<ul class="memberships-plan-features">
+							<?php foreach ( $plan['features'] as $feature ) : ?>
+								<li><?php echo esc_html( $feature ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+
+						<!--
+							Get Started. The plan slug rides along in the URL so
+							the payment page knows which tier was chosen.
+							home_url() builds the full site address, so this
+							keeps working on the dev site and live site too.
+						-->
+						<a class="memberships-plan-button" href="<?php echo esc_url( home_url( '/membership-payment/?plan=' . $plan['slug'] ) ); ?>">
+							Get Started<span class="screen-reader-text"> with the <?php echo esc_html( $plan['name'] ); ?> membership</span>
+						</a>
+					</article>
+
+				<?php endforeach; ?>
 			</div>
 		</div>
 	</section>
