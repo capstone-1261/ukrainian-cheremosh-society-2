@@ -1,0 +1,845 @@
+/* ==========================================================================
+   OUR PEOPLE PAGE (page-our-people.php)
+
+   Matches the Figma "Our People" frame. Everything starts with
+   .our-people-page (the class on this page's <main>), so none of it can
+   change the About page, Faculty page or Company page, even though this page
+   reuses some of their class names (.about-director, .instructors-hero...).
+
+   Sections, top to bottom:
+     1. Page setup
+     2. Banner             "MEET OUR TEAM / OUR PEOPLE"
+     3. Leadership band    Artistic Director, Founders, Festival Director
+     4. Shared buttons     the round-ended (pill) buttons
+     5. Instructors band
+     6. Board band
+     7. We're Hiring strip
+     8. Ribbons            decoration only
+     9. Tablet and phone
+   ========================================================================== */
+
+
+/* ---------- 1. Page setup ---------- */
+
+/* The last section (We're Hiring) runs straight into the footer in the
+   design, so no padding under it. overflow-x: clip stops the ribbons from
+   making the page scroll sideways. */
+.our-people-page {
+  padding-block-end: 0;
+  overflow-x: clip;
+}
+
+
+/* ---------- 2. Banner ---------- */
+
+/* 407px tall under the menu, text 112px up from the bottom. */
+.our-people-page .instructors-hero {
+  height: auto;
+  min-height: 407px;
+  align-items: flex-end;
+  padding-block: 64px 112px;
+}
+
+/* "MEET OUR TEAM": 24px SemiBold. */
+.our-people-page .instructors-hero-tagline {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: #fff;
+}
+
+/* "OUR PEOPLE": 56px Bold (Heading 1). */
+.our-people-page .instructors-hero-title {
+  max-width: none;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 64px;
+  color: #fff;
+}
+
+
+/* ---------- 3. Leadership band ---------- */
+
+/* Dark-to-maroon gradient with a 20% black layer on top, edge to edge. */
+.our-people-page .people-leadership {
+  position: relative;
+  overflow: hidden;
+  margin-inline: calc(var(--wp--custom--padding-global) * -1);
+  padding: 112px var(--wp--custom--padding-global) 96px;
+  background:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    linear-gradient(180deg, #1c1b1a 0%, #2c0d13 55%, #6a111b 100%);
+  color: var(--wp--preset--color--off-white);
+}
+
+/* Embroidery strip down the left edge (77px wide in the design). */
+.our-people-page .people-pattern-vertical {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 77px;
+  background-repeat: repeat-y;
+  background-size: 77px auto;
+  pointer-events: none;
+}
+
+/* Cards stack 80px apart in the site's 1280px column (same as the header
+   and footer), pushed right so the embroidery strip never covers them. */
+.our-people-page .people-leadership-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 80px;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline-start: max(0px, calc(117px - var(--wp--custom--padding-global)));
+}
+
+/* Cards fill the column (1099px wide on a 1280px screen, like the design). */
+.our-people-page .people-leadership-inner > .about-director,
+.our-people-page .people-leadership-inner > .about-founders {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Artistic Director card: 480 × 560 photo on the left, 64px gap, charcoal. */
+.our-people-page .about-director {
+  display: grid;
+  grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+  align-items: center;
+  gap: 64px;
+  padding: 0 16px;
+  background: var(--wp--preset--color--charcoal);
+}
+
+.our-people-page .about-director-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 480 / 560;
+  object-fit: cover;
+}
+
+/* Founders card: text on the left, 480 × 460 photo on the right. */
+.our-people-page .about-founders {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  align-items: center;
+  gap: 64px;
+  padding: 0;
+  background: var(--wp--preset--color--charcoal);
+}
+
+.our-people-page .about-founders-text {
+  padding-inline: 16px;
+}
+
+.our-people-page .about-founders-photo {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  aspect-ratio: 480 / 460;
+  object-fit: cover;
+}
+
+/* Text columns: everything 24px apart (label, name, line, text, quote, button). */
+.our-people-page .about-director-text,
+.our-people-page .about-founders-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.our-people-page .about-director-text > *,
+.our-people-page .about-founders-text > *,
+.our-people-page .people-festival-text > * {
+  margin: 0;
+}
+
+/* "ARTISTIC DIRECTOR", "OUR FOUNDERS"...: 24px SemiBold. */
+.our-people-page .about-label {
+  margin: 0;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+/* Names: 48px Bold (Heading 2). */
+.our-people-page .about-leadership-name {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 56px;
+  text-transform: uppercase;
+}
+
+/* The Founders' names are one size down: 40px (Heading 3). */
+.our-people-page .about-founders .about-leadership-name {
+  font-size: 2.5rem;
+  line-height: 48px;
+}
+
+/* Short blue line: 70 × 3px. */
+.our-people-page .about-rule {
+  display: block;
+  width: 70px;
+  height: 3px;
+  background: var(--wp--preset--color--bright-blue);
+}
+
+/* Body text: 18px / 28px. */
+.our-people-page .about-director-text > p:not(.about-label),
+.our-people-page .about-founders-text > p:not(.about-label) {
+  max-width: none;
+  font-size: 1.125rem;
+  line-height: 28px;
+  text-wrap: balance;
+}
+
+/* Pull quote: red line on the left, italic capitals, small name under it. */
+.our-people-page .about-pullquote {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  padding-inline-start: 20px;
+  border-inline-start: 3px solid var(--wp--preset--color--red);
+}
+
+.our-people-page .about-pullquote p {
+  margin: 0;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 32px;
+  text-transform: uppercase;
+}
+
+.our-people-page .about-pullquote cite {
+  margin: 0;
+  font-family: var(--wp--preset--font-family--body);
+  font-size: 0.875rem;
+  font-style: normal;
+  line-height: 20px;
+}
+
+/* "Meet Mykola" sits 8px lower than the 24px gap. */
+.our-people-page .about-director-text .button {
+  margin-top: 8px;
+}
+
+/* Festival Director: 343 × 560 portrait and the text, centred, 128px apart. */
+.our-people-page .people-festival {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 128px;
+  width: 100%;
+  max-width: 1280px;
+  padding: 128px 0 0;
+}
+
+.our-people-page .people-festival-photo {
+  display: block;
+  flex: 0 0 343px;
+  width: 343px;
+  height: 560px;
+  object-fit: cover;
+}
+
+/* Label, name and line, 16px apart, in a 520px column. */
+.our-people-page .people-festival-text {
+  display: flex;
+  flex: 0 1 520px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+
+/* ---------- 4. Shared buttons (pill shape, 30px corners) ---------- */
+
+/* Filled: "Meet Mykola" and "Instructors". Off-white, goes see-through on hover. */
+.our-people-page .about-director-text .button,
+.our-people-page .people-band-actions .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border: 2px solid var(--wp--preset--color--off-white);
+  border-radius: 30px;
+  background: var(--wp--preset--color--off-white);
+  color: var(--wp--preset--color--charcoal);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.our-people-page .about-director-text .button:hover,
+.our-people-page .about-director-text .button:focus-visible,
+.our-people-page .people-band-actions .button:hover,
+.our-people-page .people-band-actions .button:focus-visible {
+  background: transparent;
+  color: var(--wp--preset--color--off-white);
+}
+
+/* Outlined: "Open Positions". See-through, fills in on hover. */
+.our-people-page .about-dancer-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border: 2px solid var(--wp--preset--color--off-white);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--wp--preset--color--off-white);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.our-people-page .about-dancer-button:hover,
+.our-people-page .about-dancer-button:focus-visible {
+  background: var(--wp--preset--color--off-white);
+  color: #931920;
+}
+
+/* Keyboard focus ring on every button on the page. */
+.our-people-page .button:focus-visible {
+  outline: 2px solid var(--wp--preset--color--bright-blue);
+  outline-offset: 3px;
+}
+
+
+/* ---------- 5. Instructors band ---------- */
+
+/* Both bands share these: edge to edge, off-white text. */
+.our-people-page .people-band {
+  margin-inline: calc(var(--wp--custom--padding-global) * -1);
+  color: var(--wp--preset--color--off-white);
+}
+
+/* Same gradient as the Leadership band; 48px top and bottom. */
+.our-people-page .people-band--instructors {
+  position: relative;
+  overflow: clip; /* Cuts the ribbon off at the band's edges. */
+  padding: 48px var(--wp--custom--padding-global);
+  background:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    linear-gradient(180deg, #1c1b1a 0%, #2c0d13 55%, #6a111b 100%);
+}
+
+/* Content column: 1152px, above the ribbons. */
+.our-people-page .people-band-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+/* Heading on the left, intro on the right, lined up through the middle. */
+.our-people-page .people-band-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+
+/* Label, heading and line, 16px apart. */
+.our-people-page .people-band-header > div:first-child,
+.our-people-page .people-band--board .people-band-inner > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.our-people-page .people-band-header > div:first-child > *,
+.our-people-page .people-band--board .people-band-inner > div:first-child > * {
+  margin: 0;
+}
+
+/* "MEET OUR INSTRUCTORS", "OUR BOARD": 48px Bold. */
+.our-people-page .people-band-title {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 56px;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.our-people-page .people-band-intro {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 28px;
+  text-wrap: balance;
+}
+
+/* Right column: the intro, with the Instructors button 24px under it,
+   lined up on the right edge. */
+.our-people-page .people-band-header-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.our-people-page .people-band-header-text .people-band-intro {
+  align-self: stretch;
+}
+
+/* Three cards, 32px apart, 16px above and below the row. */
+.our-people-page .instructor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-content: stretch;
+  gap: 32px;
+  margin: 0;
+  padding: 16px 0;
+  list-style: none;
+}
+
+/* Card: charcoal, blue line along the top. */
+.our-people-page .instructor-tile {
+  padding-top: 3px;
+  background: var(--wp--preset--color--charcoal);
+  border-top: 3px solid var(--wp--preset--color--bright-blue);
+}
+
+.our-people-page .instructor-tile a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--wp--preset--color--off-white);
+  text-decoration: none;
+}
+
+/* Photo: 362 × 376, cropped near the top so faces stay in. */
+.our-people-page .instructor-tile .instructor-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 362 / 376;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+/* Grey box in place of a missing instructor photo, same shape. */
+.our-people-page .instructor-photo--placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 362 / 376;
+  background: #d9d9d9;
+}
+
+/* Name: 24px Bold, centred, 24px / 16px padding. Turns red on hover
+   (that hover rule lives in the shared Instructors styles above). */
+.our-people-page .instructor-tile .instructor-name {
+  padding: 24px 16px;
+  background: var(--wp--preset--color--charcoal);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.our-people-page .instructor-tile a:hover .instructor-name {
+  background: var(--wp--preset--color--red);
+}
+
+/* "Instructors" button: under the intro, on the right. */
+.our-people-page .people-band-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+
+/* ---------- 6. Board band ---------- */
+
+/* Deep red, 112px top and bottom. overflow-x: clip cuts the ribbon at the
+   sides but lets it reach UP into the Instructors band, like the design. */
+.our-people-page .people-band--board {
+  position: relative;
+  overflow-x: clip;
+  padding: 112px var(--wp--custom--padding-global);
+  background: #4f0d15;
+}
+
+/* 80px between the heading and the cards. */
+.our-people-page .people-band--board .people-band-inner {
+  gap: 80px;
+}
+
+/* Heading to blue line is 24px here (16px gap + 8px). */
+.our-people-page .people-band--board .people-band-title + .about-rule {
+  margin-top: 8px;
+}
+
+/* Four cards a row: 32px between columns, 64px between rows. */
+.our-people-page .board-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-content: stretch;
+  gap: 64px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Card: charcoal, blue line on the LEFT, 26px round corners, 16px inside. */
+.our-people-page .board-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+  min-height: 400px;
+  padding: 16px;
+  background: var(--wp--preset--color--charcoal);
+  border-left: 3px solid var(--wp--preset--color--bright-blue);
+  border-radius: 26px;
+}
+
+/* Photo: 232px tall, 10px round corners. */
+.our-people-page .board-photo {
+  display: block;
+  width: 100%;
+  height: 232px;
+  aspect-ratio: auto;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.our-people-page .board-photo--placeholder {
+  background: #d9d9d9;
+}
+
+/* Name, job title and bio: centred, bio 16px below the title. */
+.our-people-page .board-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+}
+
+/* Name: Inter Bold 20px. theme.json capitalises headings, so undo that here. */
+.our-people-page .board-name {
+  margin: 0;
+  font-family: var(--wp--preset--font-family--body);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.our-people-page .board-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.our-people-page .board-name a:hover {
+  text-decoration: underline;
+}
+
+.our-people-page .board-name a:focus-visible {
+  outline: 2px solid var(--wp--preset--color--bright-blue);
+  outline-offset: 3px;
+}
+
+/* Job title sits right under the name (no gap). */
+.our-people-page .board-job {
+  margin: -16px 0 0;
+  font-size: 1.125rem;
+  line-height: 28px;
+}
+
+.our-people-page .board-bio {
+  margin: 0;
+  color: var(--wp--preset--color--off-white);
+  font-size: 1rem;
+  line-height: 24px;
+  text-wrap: balance;
+}
+
+/* The design has no social icons on the cards, so the grey placeholder
+   cards hide them. A real board member's icons only show when the admin
+   fills in a link. */
+.our-people-page .board-card--placeholder .board-social {
+  display: none;
+}
+
+.our-people-page .board-social {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.our-people-page .board-social a {
+  display: block;
+}
+
+.our-people-page .board-social img {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+
+/* ---------- 7. We're Hiring strip ---------- */
+
+/* Dark red (#931920), 28px top and bottom, ribbon on the right. */
+.our-people-page .about-dancer-strip {
+  position: relative;
+  overflow: hidden;
+  margin-inline: calc(var(--wp--custom--padding-global) * -1);
+  padding: 28px var(--wp--custom--padding-global);
+  background: #931920;
+  color: var(--wp--preset--color--off-white);
+}
+
+/* Ribbon behind the text, flipped and turned like the design. It's drawn
+   from our-people/ribbon.svg; if that file isn't there, nothing shows. */
+.our-people-page .about-dancer-strip::before {
+  content: "";
+  position: absolute;
+  top: -325px;
+  left: calc(50% - 40px);
+  width: 1360px;
+  height: 885px;
+  background: url("../images/our-people/ribbon.svg") center / 100% 100% no-repeat;
+  transform: rotate(-140.61deg) scaleY(-1);
+  pointer-events: none;
+}
+
+/* Text on top, button UNDER the text (not beside it), 24px apart. */
+.our-people-page .about-dancer-strip-inner {
+  position: relative;
+  z-index: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 24px;
+  max-width: 1280px;
+}
+
+/* "WE'RE HIRING!": 48px Bold. */
+.our-people-page .about-dancer-title {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 56px;
+  text-transform: uppercase;
+}
+
+.our-people-page .about-dancer-strip p {
+  margin: 4px 0 0;
+  font-size: 1.125rem;
+  line-height: 28px;
+}
+
+
+/* ---------- 8. Ribbons (decoration only) ---------- */
+
+/* The Figma ribbon is 1360 × 885, tilted 4.54°, inside a 1425 × 990 box.
+   Measured from the middle of the page so they stay put on wide screens. */
+.our-people-page .people-ribbon {
+  position: absolute;
+  z-index: 1; /* Above the band backgrounds, under the content (z-index 2). */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1425px;
+  height: 990px;
+  pointer-events: none; /* Clicks pass through to the buttons. */
+}
+
+.our-people-page .people-ribbon img {
+  display: block;
+  width: 1360px;
+  height: 885px;
+  max-width: none;
+  transform: rotate(4.54deg);
+}
+
+/* Top left of the Instructors band. */
+.our-people-page .people-ribbon--left {
+  top: -240px;
+  left: calc(50% - 640px - 887px);
+}
+
+/* Starts beside the Instructors button and sweeps down into the Board band. */
+.our-people-page .people-ribbon--right {
+  top: -486px;
+  left: calc(50% - 640px + 161px);
+}
+
+
+/* ---------- 9. Tablet and phone ---------- */
+
+/* Tablets (under 1024px): one column for the big cards, two for the small
+   ones. No strip or ribbons: there's no room, and they'd sit on text. */
+@media (max-width: 1023px) {
+
+  .our-people-page .people-pattern-vertical,
+  .our-people-page .people-ribbon,
+  .our-people-page .about-dancer-strip::before {
+    display: none;
+  }
+
+  .our-people-page .people-leadership {
+    padding-block: 64px;
+  }
+
+  .our-people-page .people-leadership-inner {
+    align-items: stretch;
+    gap: 48px;
+    padding-inline-start: 0;
+  }
+
+  .our-people-page .people-leadership-inner > .about-director,
+  .our-people-page .people-leadership-inner > .about-founders {
+    max-width: none;
+  }
+
+  /* Photo on top, text underneath, for both cards. */
+  .our-people-page .about-director,
+  .our-people-page .about-founders {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 0 0 32px;
+  }
+
+  .our-people-page .about-director-text,
+  .our-people-page .about-founders-text {
+    padding-inline: 24px;
+  }
+
+  .our-people-page .about-founders-photo {
+    order: -1;
+  }
+
+  .our-people-page .people-festival {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+    padding-top: 16px;
+  }
+
+  .our-people-page .people-festival-photo {
+    flex: none;
+    width: min(343px, 100%);
+    height: auto;
+    aspect-ratio: 343 / 560;
+  }
+
+  .our-people-page .people-festival-text {
+    flex: none;
+    width: 100%;
+  }
+
+  .our-people-page .people-band-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* One column: the button lines up on the left with everything else. */
+  .our-people-page .people-band-header-text {
+    align-items: flex-start;
+  }
+
+  .our-people-page .instructor-grid,
+  .our-people-page .board-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .our-people-page .people-band--board {
+    padding-block: 64px;
+  }
+
+  .our-people-page .people-band--board .people-band-inner {
+    gap: 48px;
+  }
+}
+
+/* Phones (under 600px): one card a row, smaller headings. */
+@media (max-width: 599px) {
+
+  .our-people-page .instructors-hero {
+    min-height: 300px;
+    padding-block: 48px;
+  }
+
+  .our-people-page .instructors-hero-title {
+    font-size: 2.5rem;
+    line-height: 1.2;
+  }
+
+  .our-people-page .about-leadership-name,
+  .our-people-page .people-band-title,
+  .our-people-page .about-dancer-title {
+    font-size: 2.25rem;
+    line-height: 1.2;
+  }
+
+  .our-people-page .about-founders .about-leadership-name {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  .our-people-page .about-director-text,
+  .our-people-page .about-founders-text {
+    padding-inline: 16px;
+  }
+
+  .our-people-page .instructor-grid,
+  .our-people-page .board-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Board cards keep their design width instead of stretching across a phone. */
+  .our-people-page .board-card {
+    width: 100%;
+    max-width: 320px;
+    margin-inline: auto;
+  }
+
+  .our-people-page .about-dancer-button {
+    width: 100%;
+  }
+}
+
+/* People who ask for less motion get no button fades. */
+@media (prefers-reduced-motion: reduce) {
+
+  .our-people-page .button {
+    transition: none;
+  }
+}
