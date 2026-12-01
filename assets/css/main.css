@@ -8413,3 +8413,57 @@ main.home>p:empty {
   font-size: var(--wp--preset--font-size--small);
   color: var(--wp--preset--color--neutral-lighter);
 }
+
+/* =====================================================
+   ACCOUNT DASHBOARD: STAFF TOOLS
+   Only rendered for users who can edit posts (staff).
+   ===================================================== */
+
+.account-staff-links {
+  margin: var(--wp--preset--spacing--20) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account-staff-links li + li {
+  margin-top: 0.5rem;
+}
+
+.account-staff-links a {
+  font-size: var(--wp--preset--font-size--small);
+  color: var(--wp--preset--color--off-white);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* =====================================================
+   ACCOUNT DASHBOARD: CLASSES YOU TEACH
+   Shown in place of "Your registrations" for instructors.
+   ===================================================== */
+
+.account-programs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account-program + .account-program {
+  margin-top: 0.75rem;
+}
+
+.account-program-title {
+  margin: 0;
+  font-size: var(--wp--preset--font-size--medium);
+  text-transform: uppercase;
+}
+
+.account-program-title a {
+  color: var(--wp--preset--color--off-white);
+  text-decoration: none;
+}
+
+.account-program-title a:hover,
+.account-program-title a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
