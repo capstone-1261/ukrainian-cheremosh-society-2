@@ -302,6 +302,16 @@ function cheremosh_enqueue_scripts() {
 		);
 	}
 
+			// Single instructor pages (e.g. /instructors/vanessa-wiebe/): their stylesheet.
+	if ( is_singular( 'instructors' ) ) {
+		wp_enqueue_style(
+			'cheremosh-instructor-single',
+			get_theme_file_uri( 'assets/css/instructor-single.css' ),
+			array( 'cheremosh-main' ),
+			cheremosh_asset_version( 'assets/css/instructor-single.css' )
+		);
+	}
+
 	// Homepage only: the two sliders (shop row and supporter logos).
 	if ( is_front_page() ) {
 
@@ -316,6 +326,8 @@ function cheremosh_enqueue_scripts() {
 				'in_footer' => true,
 			)
 		);
+
+		
 
 		// home-supporters-slider.js: arrows and dots for the supporter logos.
 		wp_enqueue_script(
