@@ -47,6 +47,10 @@ require get_template_directory() . '/inc/instructor-user-field.php';
 
 // Class times (custom post type): the weekly schedule rows on Dance with Us.
 require get_template_directory() . '/inc/class-times.php';
+
+
+// Tuition fees (custom post type): the fee table rows on Dance with Us.
+require get_template_directory() . '/inc/tuition-fees.php';
 /**
 
  * Find the My Account page by its template, not its slug.

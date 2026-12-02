@@ -8541,3 +8541,90 @@ main.home>p:empty {
   font-size: 0.9375rem;
   line-height: 1.5;
 }
+
+/* =====================================================
+   DANCE WITH US: TUITION FEES
+   Three small tables, one per stream, built from the
+   Tuition Fees entries in wp-admin.
+   ===================================================== */
+
+.dance-fees {
+  padding-block: var(--wp--preset--spacing--60);
+}
+
+/* Same max width and side padding as the schedule above it. */
+.dance-fees-inner {
+  max-width: 75rem;
+  margin-inline: auto;
+  padding-inline: var(--wp--preset--spacing--40);
+}
+
+.dance-fees-title {
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.dance-fees-intro {
+  margin: var(--wp--preset--spacing--30) 0 var(--wp--preset--spacing--40);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+/* Space between the three stream blocks. */
+.dance-fees-group + .dance-fees-group {
+  margin-top: var(--wp--preset--spacing--50);
+}
+
+/* Stream heading: Southside, Beverly, Academy. */
+.dance-fees-stream {
+  margin: 0 0 var(--wp--preset--spacing--20);
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+
+/* On phones each table scrolls sideways in its own box. */
+.dance-fees-wrap {
+  overflow-x: auto;
+}
+
+.dance-fees-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.dance-fees-table th,
+.dance-fees-table td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid #3d3d3d;
+  text-align: start;
+  vertical-align: top;
+}
+
+/* Column headings, matching the schedule table's red rule. */
+.dance-fees-table thead th {
+  border-bottom: 2px solid #d22630;
+  font-family: var(--wp--preset--font-family--heading);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The class name on the left of each row. */
+.dance-fees-table tbody th {
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1.125rem;
+  text-transform: uppercase;
+}
+
+/* Prices never wrap. */
+.dance-fees-table td {
+  white-space: nowrap;
+}
+
+.dance-fees-empty,
+.dance-fees-note {
+  margin: var(--wp--preset--spacing--40) 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
