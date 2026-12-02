@@ -423,6 +423,130 @@ get_header(); // Loads header.php (skip link, announcement bar, logo, main menu)
 			<p class="dance-schedule-note">Times are for the 2026&ndash;2027 season and may change. Tuition fees are confirmed at registration.</p>
 		</div>
 	</section>
+	<!-- ===== TUITION FEES =====
+		Built from the Tuition Fees entries in wp-admin, so the client can
+		set next season's prices without a developer. Grouped into the same
+		three streams the client's own fee table uses.
+	-->
+	<section class="dance-fees" aria-labelledby="dance-fees-heading">
+		<div class="dance-fees-inner">
+
+			<p class="about-label">Fees</p>
+			<h2 class="dance-fees-title" id="dance-fees-heading">Tuition Fees</h2>
+			<div class="about-rule"></div>
+			<p class="dance-fees-intro">Fees for the 2026&ndash;2027 season. Early bird pricing applies before the registration deadline.</p>
+
+			<?php
+			/*
+			 * Fetch every fee row, then group and sort in PHP. Same approach
+			 * as the class schedule above: only a dozen or so rows, and
+			 * sorting on two custom fields in WP_Query is more trouble than
+			 * it's worth.
+			 */
+			$fee_posts = get_posts(
+				array(
+					'post_type'      => 'tuition_fees',
+					'posts_per_page' => -1,
+				)
+			);
+
+			// Stream number to heading, matching the client's fee table.
+			$fee_streams = array(
+				'1' => 'Southside',
+				'2' => 'Beverly',
+				'3' => 'Academy',
+			);
+
+			/*
+			 * Sort rows into buckets, one per stream, so each stream can be
+			 * printed as its own small table with its own heading.
+			 */
+			$fees_by_stream = array();
+
+			foreach ( $fee_posts as $fee_post ) {
+				$stream = (string) get_field( 'fee_stream', $fee_post->ID );
+
+				$fees_by_stream[ $stream ][] = array(
+					'name'      => get_the_title( $fee_post ),
+					'primary'   => (string) get_field( 'fee_primary', $fee_post->ID ),
+					'secondary' => (string) get_field( 'fee_secondary', $fee_post->ID ),
+					'order'     => (int) get_field( 'fee_order', $fee_post->ID ),
+				);
+			}
+
+			// Within each stream, order by the Order field then by name.
+			foreach ( $fees_by_stream as $stream_key => $stream_rows ) {
+				usort(
+					$stream_rows,
+					function ( $a, $b ) {
+						return ( $a['order'] <=> $b['order'] ) ?: strcmp( $a['name'], $b['name'] );
+					}
+				);
+				$fees_by_stream[ $stream_key ] = $stream_rows;
+			}
+			?>
+
+			<?php if ( empty( $fees_by_stream ) ) : ?>
+
+				<p class="dance-fees-empty">Fees for the coming season will be posted soon.</p>
+
+			<?php else : ?>
+
+				<?php
+				/*
+				 * Walk the streams in the order defined above rather than the
+				 * order they came out of the database, so Southside is always
+				 * first even if its rows were entered last.
+				 */
+				foreach ( $fee_streams as $stream_key => $stream_name ) :
+
+					// Skip a stream with nothing in it.
+					if ( empty( $fees_by_stream[ $stream_key ] ) ) {
+						continue;
+					}
+					?>
+					<div class="dance-fees-group">
+						<h3 class="dance-fees-stream"><?php echo esc_html( $stream_name ); ?></h3>
+
+						<div class="dance-fees-wrap">
+							<table class="dance-fees-table">
+								<caption class="screen-reader-text"><?php echo esc_html( $stream_name ); ?> tuition fees</caption>
+								<thead>
+									<tr>
+										<th scope="col">Class</th>
+										<th scope="col">Early Bird</th>
+										<th scope="col">Regular</th>
+									</tr>
+								</thead>
+								<tbody>
+									<?php foreach ( $fees_by_stream[ $stream_key ] as $fee ) : ?>
+										<tr>
+											<th scope="row"><?php echo esc_html( $fee['name'] ); ?></th>
+											<td>$<?php echo esc_html( $fee['primary'] ); ?></td>
+											<td>
+												<?php
+												/*
+												 * Some classes have only one price
+												 * (Ballet Enrichment, for example),
+												 * so print a dash rather than a
+												 * stray dollar sign.
+												 */
+												echo '' !== $fee['secondary'] ? '$' . esc_html( $fee['secondary'] ) : '&mdash;';
+												?>
+											</td>
+										</tr>
+									<?php endforeach; ?>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				<?php endforeach; ?>
+
+			<?php endif; ?>
+
+			<p class="dance-fees-note">Fees are set each season and are subject to change. Payment options and refund policies are confirmed at registration.</p>
+		</div>
+	</section>
 	<!-- ===== LOCATIONS ===== -->
 	<section class="dance-locations" id="dance-locations" aria-labelledby="dance-locations-heading">
 		<div class="dance-locations-inner">
