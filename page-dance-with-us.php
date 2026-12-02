@@ -284,6 +284,161 @@ get_header(); // Loads header.php (skip link, announcement bar, logo, main menu)
 
 		</div>
 	</section>
+		<!-- ===== WEEKLY CLASS SCHEDULE =====
+		Times, classes and studios come from Bohdan's 2026-2027 calendar
+		(emails Nov 29 and Dec 1).
+
+		A real <table> because this is rows and columns of data: the
+		<caption> and scope="col" let screen readers announce which column
+		a cell is in. The wrapper below lets the table scroll sideways on
+		phones instead of stretching the whole page.
+	-->
+	<section class="dance-schedule" aria-labelledby="dance-schedule-heading">
+		<div class="dance-schedule-inner">
+
+			<p class="about-label">Schedule</p>
+			<h2 class="dance-schedule-title" id="dance-schedule-heading">Weekly Class Schedule</h2>
+			<div class="about-rule"></div>
+			<p class="dance-schedule-intro">Classes run at our North Beverly Studio and South Studio through the 2026&ndash;2027 season.</p>
+
+			<div class="dance-schedule-wrap">
+				<table class="dance-schedule-table">
+					<caption class="screen-reader-text">Weekly class times by day, class and studio</caption>
+					<thead>
+						<tr>
+							<th scope="col">Day</th>
+							<th scope="col">Time</th>
+							<th scope="col">Class</th>
+							<th scope="col">Studio</th>
+						</tr>
+					</thead>
+					<tbody>
+
+						<!-- MONDAY. rowspan groups both classes under one
+						     "Monday" cell, so the day is not repeated. -->
+						<tr>
+							<th scope="row" rowspan="2">Monday</th>
+							<td>5:30 pm</td>
+							<td>Ballet</td>
+							<td>North Beverly</td>
+						</tr>
+						<tr>
+							<td>6:30 pm</td>
+							<td>Cheremshyna</td>
+							<td>North Beverly</td>
+						</tr>
+
+						<!-- TUESDAY -->
+						<tr>
+							<th scope="row" rowspan="6">Tuesday</th>
+							<td>5:00 pm</td>
+							<td>Southside Group 1</td>
+							<td>South</td>
+						</tr>
+						<tr>
+							<td>5:45 pm</td>
+							<td>Southside Group 2</td>
+							<td>South</td>
+						</tr>
+						<tr>
+							<td>6:00 pm</td>
+							<td>Chumak I</td>
+							<td>North Beverly</td>
+						</tr>
+						<tr>
+							<td>6:30 pm</td>
+							<td>Southside Group 3</td>
+							<td>South</td>
+						</tr>
+						<tr>
+							<td>7:30 pm</td>
+							<td>Southside Group 4</td>
+							<td>South</td>
+						</tr>
+						<tr>
+							<td>7:30 pm</td>
+							<td>Chumak II</td>
+							<td>North Beverly</td>
+						</tr>
+
+						<!-- WEDNESDAY -->
+						<tr>
+							<th scope="row" rowspan="2">Wednesday</th>
+							<td>5:30 pm</td>
+							<td>Level 3 Ballet</td>
+							<td>North Beverly</td>
+						</tr>
+						<tr>
+							<td>6:30 pm</td>
+							<td>Cheremosh</td>
+							<td>North Beverly</td>
+						</tr>
+
+						<!-- THURSDAY -->
+						<tr>
+							<th scope="row">Thursday</th>
+							<td>6:30 pm</td>
+							<td>Cheremshyna</td>
+							<td>North Beverly</td>
+						</tr>
+
+						<!-- FRIDAY -->
+						<tr>
+							<th scope="row" rowspan="2">Friday</th>
+							<td>6:00 pm</td>
+							<td>Chumak I</td>
+							<td>North Beverly</td>
+						</tr>
+						<tr>
+							<td>7:30 pm</td>
+							<td>Chumak II</td>
+							<td>North Beverly</td>
+						</tr>
+
+						<!-- SATURDAY -->
+						<tr>
+							<th scope="row" rowspan="5">Saturday</th>
+							<td>9:00 am</td>
+							<td>Mini Moshers</td>
+							<td>North Beverly</td>
+						</tr>
+						<tr>
+							<td>9:30 am</td>
+							<td>Beverly Group 1</td>
+							<td>North Beverly</td>
+						</tr>
+						<tr>
+							<td>10:15 am</td>
+							<td>Beverly Group 2</td>
+							<td>North Beverly</td>
+						</tr>
+						<tr>
+							<td>11:00 am</td>
+							<td>Beverly Group 3</td>
+							<td>North Beverly</td>
+						</tr>
+						<tr>
+							<td>12:00 pm</td>
+							<td>Chobitok</td>
+							<td>North Beverly</td>
+						</tr>
+
+						<!-- SUNDAY. Cheremosh is the performance group and
+						     rehearses only at Beverly (confirmed Dec 1). -->
+						<tr>
+							<th scope="row">Sunday</th>
+							<td>6:00 pm</td>
+							<td>Cheremosh</td>
+							<td>North Beverly</td>
+						</tr>
+
+					</tbody>
+				</table>
+			</div>
+
+			<p class="dance-schedule-note">Times are for the 2026&ndash;2027 season and may change. Tuition fees are confirmed at registration.</p>
+		</div>
+	</section>
 	<!-- ===== LOCATIONS ===== -->
 	<section class="dance-locations" id="dance-locations" aria-labelledby="dance-locations-heading">
 		<div class="dance-locations-inner">
