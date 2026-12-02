@@ -312,126 +312,110 @@ get_header(); // Loads header.php (skip link, announcement bar, logo, main menu)
 							<th scope="col">Studio</th>
 						</tr>
 					</thead>
+
 					<tbody>
+						<?php
+						/*
+						 * Every class time, sorted by us rather than by the query.
+						 *
+						 * class_day is stored as a number ("2" for Tuesday) and
+						 * class_start as 24-hour time ("17:00"), both so they sort
+						 * properly. Sorting on two custom fields in WP_Query is
+						 * fiddly, and there are only ever a couple of dozen rows,
+						 * so we fetch them all and sort in PHP instead — easier to
+						 * read and no slower.
+						 */
+						$class_times = get_posts(
+							array(
+								'post_type'      => 'class_times',
+								'posts_per_page' => -1,
+							)
+						);
 
-						<!-- MONDAY. rowspan groups both classes under one
-						     "Monday" cell, so the day is not repeated. -->
-						<tr>
-							<th scope="row" rowspan="2">Monday</th>
-							<td>5:30 pm</td>
-							<td>Ballet</td>
-							<td>North Beverly</td>
-						</tr>
-						<tr>
-							<td>6:30 pm</td>
-							<td>Cheremshyna</td>
-							<td>North Beverly</td>
-						</tr>
+						// Build a plain list of rows we can sort.
+						$schedule_rows = array();
 
-						<!-- TUESDAY -->
-						<tr>
-							<th scope="row" rowspan="6">Tuesday</th>
-							<td>5:00 pm</td>
-							<td>Southside Group 1</td>
-							<td>South</td>
-						</tr>
-						<tr>
-							<td>5:45 pm</td>
-							<td>Southside Group 2</td>
-							<td>South</td>
-						</tr>
-						<tr>
-							<td>6:00 pm</td>
-							<td>Chumak I</td>
-							<td>North Beverly</td>
-						</tr>
-						<tr>
-							<td>6:30 pm</td>
-							<td>Southside Group 3</td>
-							<td>South</td>
-						</tr>
-						<tr>
-							<td>7:30 pm</td>
-							<td>Southside Group 4</td>
-							<td>South</td>
-						</tr>
-						<tr>
-							<td>7:30 pm</td>
-							<td>Chumak II</td>
-							<td>North Beverly</td>
-						</tr>
+						foreach ( $class_times as $class_time ) {
+							$schedule_rows[] = array(
+								'name'   => get_the_title( $class_time ),
+								'day'    => (int) get_field( 'class_day', $class_time->ID ),
+								'start'  => (string) get_field( 'class_start', $class_time->ID ),
+								'studio' => (string) get_field( 'class_studio', $class_time->ID ),
+							);
+						}
 
-						<!-- WEDNESDAY -->
-						<tr>
-							<th scope="row" rowspan="2">Wednesday</th>
-							<td>5:30 pm</td>
-							<td>Level 3 Ballet</td>
-							<td>North Beverly</td>
-						</tr>
-						<tr>
-							<td>6:30 pm</td>
-							<td>Cheremosh</td>
-							<td>North Beverly</td>
-						</tr>
+						/*
+						 * Sort by day first, then by start time. The spaceship
+						 * operator <=> returns -1, 0 or 1, which is what usort
+						 * wants. "?:" falls through to comparing times only when
+						 * the days are equal.
+						 */
+						usort(
+							$schedule_rows,
+							function ( $a, $b ) {
+								return ( $a['day'] <=> $b['day'] ) ?: strcmp( $a['start'], $b['start'] );
+							}
+						);
 
-						<!-- THURSDAY -->
-						<tr>
-							<th scope="row">Thursday</th>
-							<td>6:30 pm</td>
-							<td>Cheremshyna</td>
-							<td>North Beverly</td>
-						</tr>
+						/*
+						 * Count how many classes fall on each day, so the first row
+						 * of each day can span them all with rowspan and the day
+						 * name isn't repeated down the table.
+						 */
+						$rows_per_day = array();
+						foreach ( $schedule_rows as $row ) {
+							if ( ! isset( $rows_per_day[ $row['day'] ] ) ) {
+								$rows_per_day[ $row['day'] ] = 0;
+							}
+							$rows_per_day[ $row['day'] ]++;
+						}
 
-						<!-- FRIDAY -->
-						<tr>
-							<th scope="row" rowspan="2">Friday</th>
-							<td>6:00 pm</td>
-							<td>Chumak I</td>
-							<td>North Beverly</td>
-						</tr>
-						<tr>
-							<td>7:30 pm</td>
-							<td>Chumak II</td>
-							<td>North Beverly</td>
-						</tr>
+						// Numbers back into names for the Day column.
+						$day_names = array(
+							1 => 'Monday',
+							2 => 'Tuesday',
+							3 => 'Wednesday',
+							4 => 'Thursday',
+							5 => 'Friday',
+							6 => 'Saturday',
+							7 => 'Sunday',
+						);
 
-						<!-- SATURDAY -->
-						<tr>
-							<th scope="row" rowspan="5">Saturday</th>
-							<td>9:00 am</td>
-							<td>Mini Moshers</td>
-							<td>North Beverly</td>
-						</tr>
-						<tr>
-							<td>9:30 am</td>
-							<td>Beverly Group 1</td>
-							<td>North Beverly</td>
-						</tr>
-						<tr>
-							<td>10:15 am</td>
-							<td>Beverly Group 2</td>
-							<td>North Beverly</td>
-						</tr>
-						<tr>
-							<td>11:00 am</td>
-							<td>Beverly Group 3</td>
-							<td>North Beverly</td>
-						</tr>
-						<tr>
-							<td>12:00 pm</td>
-							<td>Chobitok</td>
-							<td>North Beverly</td>
-						</tr>
+						// Tracks which day we were on, to spot the first row of each.
+						$previous_day = null;
 
-						<!-- SUNDAY. Cheremosh is the performance group and
-						     rehearses only at Beverly (confirmed Dec 1). -->
-						<tr>
-							<th scope="row">Sunday</th>
-							<td>6:00 pm</td>
-							<td>Cheremosh</td>
-							<td>North Beverly</td>
-						</tr>
+						foreach ( $schedule_rows as $row ) :
+							?>
+							<tr>
+								<?php if ( $row['day'] !== $previous_day ) : ?>
+									<th scope="row" rowspan="<?php echo esc_attr( $rows_per_day[ $row['day'] ] ); ?>">
+										<?php echo esc_html( isset( $day_names[ $row['day'] ] ) ? $day_names[ $row['day'] ] : '' ); ?>
+									</th>
+								<?php endif; ?>
 
+								<td>
+									<?php
+									/*
+									 * "17:00" back into "5:00 pm" for display.
+									 * strtotime turns the stored string into a
+									 * timestamp, date() formats it.
+									 */
+									echo esc_html( date( 'g:i a', strtotime( $row['start'] ) ) );
+									?>
+								</td>
+								<td><?php echo esc_html( $row['name'] ); ?></td>
+								<td><?php echo esc_html( $row['studio'] ); ?></td>
+							</tr>
+							<?php
+							$previous_day = $row['day'];
+						endforeach;
+						?>
+
+						<?php if ( empty( $schedule_rows ) ) : ?>
+							<tr>
+								<td colspan="4">The class schedule will be posted soon.</td>
+							</tr>
+						<?php endif; ?>
 					</tbody>
 				</table>
 			</div>
