@@ -1,0 +1,515 @@
+/* ==========================================================================
+   SINGLE INSTRUCTOR PAGE (single-instructors.php)
+   e.g. /instructors/vanessa-wiebe/
+
+   Same look as the Faculty & Instructors page: dark-to-maroon background,
+   uppercase labels, short blue line, round outlined buttons.
+   Loaded only on single instructor pages (see functions.php). Everything
+   starts with .ins-page (the class on <main>), so nothing here can change
+   another page.
+
+   Sections:
+     1. Page setup and shared pieces
+     2. Intro (photo, name, bio)
+     3. Programs they teach
+     4. More instructors
+     5. Ready to start dancing?
+     6. Tablet and phone
+   ========================================================================== */
+
+
+/* ---------- 1. Page setup and shared pieces ---------- */
+
+/* Sections run edge to edge and straight into the footer. */
+.ins-page {
+  padding-block: 0;
+  color: var(--wp--preset--color--off-white);
+}
+
+/* Each section breaks out of <main>'s side padding to reach the screen
+   edges, then adds the same padding back inside. */
+.ins-page > section {
+  position: relative;
+  margin-inline: calc(var(--wp--custom--padding-global) * -1);
+  padding-inline: var(--wp--custom--padding-global);
+}
+
+/* Content column: up to 1280px, centred (same as the Instructors page). */
+.ins-page .ins-inner {
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+/* The design's background: 20% black over dark-to-maroon. */
+.ins-page .ins-intro,
+.ins-page .ins-cta {
+  background:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    linear-gradient(180deg, #1c1b1a 0%, #2c0d13 55%, #6a111b 100%);
+}
+
+/* Flipped, so the maroon at the bottom of one section meets the next. */
+.ins-page .ins-programs {
+  background:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    linear-gradient(0deg, #1c1b1a 0%, #2c0d13 55%, #6a111b 100%);
+}
+
+.ins-page .ins-others {
+  background: var(--wp--preset--color--charcoal);
+}
+
+/* Label, heading and blue line, 16px apart. */
+.ins-page .ins-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.ins-page .ins-title > * {
+  margin: 0;
+}
+
+/* "INSTRUCTOR", "PROGRAMS": 24px SemiBold. */
+.ins-page .ins-label {
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--wp--preset--color--off-white);
+}
+
+/* Section headings: 48px Bold. */
+.ins-page .ins-heading {
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 56px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* Short blue line: 70 × 3px. */
+.ins-page .ins-rule {
+  display: block;
+  width: 70px;
+  height: 3px;
+  background: var(--wp--preset--color--bright-blue);
+}
+
+/* Round-ended outlined button. Fills in on hover. */
+.ins-page .ins-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border: 2px solid var(--wp--preset--color--off-white);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--wp--preset--color--off-white);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ins-page .ins-button:hover,
+.ins-page .ins-button:focus-visible {
+  background: var(--wp--preset--color--off-white);
+  color: var(--wp--preset--color--charcoal);
+}
+
+/* Keyboard focus ring. */
+.ins-page a:focus-visible {
+  outline: 2px solid var(--wp--preset--color--bright-blue);
+  outline-offset: 3px;
+}
+
+/* Grey box when there's no photo. */
+.ins-page .ins-photo--empty {
+  display: block;
+  background: linear-gradient(135deg, #3a3a3a, #262626);
+}
+
+
+/* ---------- 2. Intro (photo, name, bio) ---------- */
+
+.ins-page .ins-intro {
+  padding-block: 48px 112px;
+}
+
+/* "← All Instructors" above everything. */
+.ins-page .ins-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 48px;
+  color: var(--wp--preset--color--neutral-lighter);
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.ins-page .ins-back:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Photo on the left (5 parts), text on the right (7 parts), 80px apart. */
+.ins-page .ins-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: 80px;
+}
+
+/* Stays at the top of its column, level with the name. */
+.ins-page .ins-photo-wrap {
+  position: relative;
+  /* Leaves room for the red frame offset below. */
+  margin: 0 20px 20px 0;
+}
+
+/* Red frame peeking out behind the photo (bottom-right). */
+.ins-page .ins-photo-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 20px -20px -20px 20px;
+}
+
+/* Portrait photo, cropped rather than squashed, heads kept in frame. */
+.ins-page .ins-photo {
+  position: relative; /* Sits above the red frame. */
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  object-fit: cover;
+  object-position: center 20%;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+.ins-page .ins-text {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 680px; /* Long lines are hard to read. */
+}
+
+/* The name: the page's only H1. 56px Bold. */
+.ins-page .ins-name {
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 64px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* "TEACHES  [Beverly Studio] [Ballet]" */
+.ins-page .ins-teaches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.ins-page .ins-teaches-label {
+  margin-right: 8px;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wp--preset--color--neutral-light);
+}
+
+/* Small pill links to each program. */
+.ins-page .ins-chip {
+  padding: 6px 14px;
+  border: 1px solid rgba(252, 250, 242, 0.35);
+  border-radius: 999px;
+  color: var(--wp--preset--color--off-white);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ins-page .ins-chip:hover {
+  border-color: var(--wp--preset--color--red);
+  background: var(--wp--preset--color--red);
+  color: #fff;
+}
+
+/* Bio: 18px, comfortable line height. */
+.ins-page .ins-bio {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: var(--wp--preset--color--neutral-lightest);
+}
+
+.ins-page .ins-bio > * {
+  margin: 0 0 1.25em;
+  font-size: inherit; /* main.css sets a smaller size on every <p>. */
+  line-height: inherit;
+}
+
+.ins-page .ins-bio > :last-child {
+  margin-bottom: 0;
+}
+
+.ins-page .ins-bio a {
+  color: #fff;
+  text-underline-offset: 0.2em;
+}
+
+
+/* ---------- 3. Programs they teach ---------- */
+
+.ins-page .ins-programs {
+  padding-block: 96px;
+}
+
+.ins-page .ins-program-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Card: light glass with a red line on the left, lifts on hover.
+   A light tint (not black) so it shows on the dark background. */
+.ins-page .ins-program a {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 28px;
+  border: 1px solid rgba(252, 250, 242, 0.12);
+  border-left: 3px solid var(--wp--preset--color--red);
+  border-radius: 0 12px 12px 0;
+  background: rgba(252, 250, 242, 0.07);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+  color: var(--wp--preset--color--off-white);
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.ins-page .ins-program a:hover {
+  transform: translateY(-4px);
+  background: rgba(252, 250, 242, 0.12);
+}
+
+.ins-page .ins-program-ages {
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wp--preset--color--neutral-light);
+}
+
+.ins-page .ins-program-name {
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+/* Pushed to the bottom so all cards line up. */
+.ins-page .ins-program-more {
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--wp--preset--color--red-hover);
+  font-weight: 600;
+}
+
+
+/* ---------- 4. More instructors ---------- */
+
+.ins-page .ins-others {
+  padding-block: 96px;
+}
+
+/* Heading on the left, "All Instructors" button on the right. */
+.ins-page .ins-others-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.ins-page .ins-other-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ins-page .ins-other a {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Square photo with a soft zoom on hover. */
+.ins-page .ins-other-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 0.4s ease, filter 0.4s ease;
+  filter: grayscale(25%);
+}
+
+.ins-page .ins-other a:hover .ins-other-photo {
+  filter: grayscale(0);
+}
+
+/* Name with a red underline that grows on hover. */
+.ins-page .ins-other-name {
+  align-self: flex-start;
+  padding-bottom: 6px;
+  background: linear-gradient(var(--wp--preset--color--red), var(--wp--preset--color--red)) left bottom / 32px 3px no-repeat;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: background-size 0.3s ease;
+}
+
+.ins-page .ins-other a:hover .ins-other-name {
+  background-size: 100% 3px;
+}
+
+
+/* ---------- 5. Ready to start dancing? ---------- */
+
+.ins-page .ins-cta {
+  padding-block: 112px;
+}
+
+/* Heading on the left, text and button on the right, 80px apart. */
+.ins-page .ins-cta-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 80px;
+}
+
+.ins-page .ins-cta-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  max-width: 640px;
+}
+
+.ins-page .ins-cta-body p {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 28px;
+}
+
+
+/* ---------- 6. Tablet and phone ---------- */
+
+/* Under 1024px: photo on top, everything in one column. */
+@media (max-width: 1023px) {
+
+  .ins-page .ins-intro {
+    padding-block: 32px 80px;
+  }
+
+  .ins-page .ins-back {
+    margin-bottom: 32px;
+  }
+
+  .ins-page .ins-intro-grid,
+  .ins-page .ins-cta-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .ins-page .ins-photo-wrap {
+    max-width: 480px;
+  }
+
+  .ins-page .ins-other-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* With 2 per row, the 3rd card would sit alone: hide it. */
+  .ins-page .ins-other:nth-child(3) {
+    display: none;
+  }
+
+  .ins-page .ins-programs,
+  .ins-page .ins-others,
+  .ins-page .ins-cta {
+    padding-block: 80px;
+  }
+}
+
+/* Under 600px: smaller headings, one card per row. */
+@media (max-width: 599px) {
+
+  .ins-page .ins-name {
+    font-size: 2.5rem;
+    line-height: 1.15;
+  }
+
+  .ins-page .ins-heading {
+    font-size: 2.25rem;
+    line-height: 1.2;
+  }
+
+  .ins-page .ins-bio {
+    font-size: 1.0625rem;
+  }
+
+  .ins-page .ins-other-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ins-page .ins-other:nth-child(3) {
+    display: block;
+  }
+
+  .ins-page .ins-programs,
+  .ins-page .ins-others,
+  .ins-page .ins-cta {
+    padding-block: 64px;
+  }
+}
+
+/* No sliding or zooming for people who turn animations off. */
+@media (prefers-reduced-motion: reduce) {
+
+  .ins-page .ins-button,
+  .ins-page .ins-chip,
+  .ins-page .ins-program a,
+  .ins-page .ins-other-photo,
+  .ins-page .ins-other-name {
+    transition: none;
+  }
+
+  .ins-page .ins-program a:hover {
+    transform: none;
+  }
+}
