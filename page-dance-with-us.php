@@ -284,6 +284,145 @@ get_header(); // Loads header.php (skip link, announcement bar, logo, main menu)
 
 		</div>
 	</section>
+		<!-- ===== WEEKLY CLASS SCHEDULE =====
+		Times, classes and studios come from Bohdan's 2026-2027 calendar
+		(emails Nov 29 and Dec 1).
+
+		A real <table> because this is rows and columns of data: the
+		<caption> and scope="col" let screen readers announce which column
+		a cell is in. The wrapper below lets the table scroll sideways on
+		phones instead of stretching the whole page.
+	-->
+	<section class="dance-schedule" aria-labelledby="dance-schedule-heading">
+		<div class="dance-schedule-inner">
+
+			<p class="about-label">Schedule</p>
+			<h2 class="dance-schedule-title" id="dance-schedule-heading">Weekly Class Schedule</h2>
+			<div class="about-rule"></div>
+			<p class="dance-schedule-intro">Classes run at our North Beverly Studio and South Studio through the 2026&ndash;2027 season.</p>
+
+			<div class="dance-schedule-wrap">
+				<table class="dance-schedule-table">
+					<caption class="screen-reader-text">Weekly class times by day, class and studio</caption>
+					<thead>
+						<tr>
+							<th scope="col">Day</th>
+							<th scope="col">Time</th>
+							<th scope="col">Class</th>
+							<th scope="col">Studio</th>
+						</tr>
+					</thead>
+
+					<tbody>
+						<?php
+						/*
+						 * Every class time, sorted by us rather than by the query.
+						 *
+						 * class_day is stored as a number ("2" for Tuesday) and
+						 * class_start as 24-hour time ("17:00"), both so they sort
+						 * properly. Sorting on two custom fields in WP_Query is
+						 * fiddly, and there are only ever a couple of dozen rows,
+						 * so we fetch them all and sort in PHP instead — easier to
+						 * read and no slower.
+						 */
+						$class_times = get_posts(
+							array(
+								'post_type'      => 'class_times',
+								'posts_per_page' => -1,
+							)
+						);
+
+						// Build a plain list of rows we can sort.
+						$schedule_rows = array();
+
+						foreach ( $class_times as $class_time ) {
+							$schedule_rows[] = array(
+								'name'   => get_the_title( $class_time ),
+								'day'    => (int) get_field( 'class_day', $class_time->ID ),
+								'start'  => (string) get_field( 'class_start', $class_time->ID ),
+								'studio' => (string) get_field( 'class_studio', $class_time->ID ),
+							);
+						}
+
+						/*
+						 * Sort by day first, then by start time. The spaceship
+						 * operator <=> returns -1, 0 or 1, which is what usort
+						 * wants. "?:" falls through to comparing times only when
+						 * the days are equal.
+						 */
+						usort(
+							$schedule_rows,
+							function ( $a, $b ) {
+								return ( $a['day'] <=> $b['day'] ) ?: strcmp( $a['start'], $b['start'] );
+							}
+						);
+
+						/*
+						 * Count how many classes fall on each day, so the first row
+						 * of each day can span them all with rowspan and the day
+						 * name isn't repeated down the table.
+						 */
+						$rows_per_day = array();
+						foreach ( $schedule_rows as $row ) {
+							if ( ! isset( $rows_per_day[ $row['day'] ] ) ) {
+								$rows_per_day[ $row['day'] ] = 0;
+							}
+							$rows_per_day[ $row['day'] ]++;
+						}
+
+						// Numbers back into names for the Day column.
+						$day_names = array(
+							1 => 'Monday',
+							2 => 'Tuesday',
+							3 => 'Wednesday',
+							4 => 'Thursday',
+							5 => 'Friday',
+							6 => 'Saturday',
+							7 => 'Sunday',
+						);
+
+						// Tracks which day we were on, to spot the first row of each.
+						$previous_day = null;
+
+						foreach ( $schedule_rows as $row ) :
+							?>
+							<tr>
+								<?php if ( $row['day'] !== $previous_day ) : ?>
+									<th scope="row" rowspan="<?php echo esc_attr( $rows_per_day[ $row['day'] ] ); ?>">
+										<?php echo esc_html( isset( $day_names[ $row['day'] ] ) ? $day_names[ $row['day'] ] : '' ); ?>
+									</th>
+								<?php endif; ?>
+
+								<td>
+									<?php
+									/*
+									 * "17:00" back into "5:00 pm" for display.
+									 * strtotime turns the stored string into a
+									 * timestamp, date() formats it.
+									 */
+									echo esc_html( date( 'g:i a', strtotime( $row['start'] ) ) );
+									?>
+								</td>
+								<td><?php echo esc_html( $row['name'] ); ?></td>
+								<td><?php echo esc_html( $row['studio'] ); ?></td>
+							</tr>
+							<?php
+							$previous_day = $row['day'];
+						endforeach;
+						?>
+
+						<?php if ( empty( $schedule_rows ) ) : ?>
+							<tr>
+								<td colspan="4">The class schedule will be posted soon.</td>
+							</tr>
+						<?php endif; ?>
+					</tbody>
+				</table>
+			</div>
+
+			<p class="dance-schedule-note">Times are for the 2026&ndash;2027 season and may change. Tuition fees are confirmed at registration.</p>
+		</div>
+	</section>
 	<!-- ===== LOCATIONS ===== -->
 	<section class="dance-locations" id="dance-locations" aria-labelledby="dance-locations-heading">
 		<div class="dance-locations-inner">

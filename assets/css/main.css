@@ -8467,3 +8467,77 @@ main.home>p:empty {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+/* =====================================================
+   DANCE WITH US: WEEKLY CLASS SCHEDULE
+   ===================================================== */
+
+.dance-schedule {
+  padding-block: var(--wp--preset--spacing--60);
+}
+
+/* Same max width and side padding as the other sections on this page. */
+.dance-schedule-inner {
+  max-width: 75rem;
+  margin-inline: auto;
+  padding-inline: var(--wp--preset--spacing--40);
+}
+
+.dance-schedule-title {
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.dance-schedule-intro {
+  margin: var(--wp--preset--spacing--30) 0 var(--wp--preset--spacing--40);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+/* On phones the table scrolls sideways inside its own box
+   rather than pushing the whole page wider. */
+.dance-schedule-wrap {
+  overflow-x: auto;
+}
+
+.dance-schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.dance-schedule-table th,
+.dance-schedule-table td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid #3d3d3d;
+  text-align: start;
+  vertical-align: top;
+}
+
+/* Column headings: red underline so the header row reads as a header. */
+.dance-schedule-table thead th {
+  border-bottom: 2px solid #d22630;
+  font-family: var(--wp--preset--font-family--heading);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The day cell on the left of each group. */
+.dance-schedule-table tbody th {
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1.125rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Keep times on one line so "10:15 am" never wraps. */
+.dance-schedule-table td:first-of-type {
+  white-space: nowrap;
+}
+
+.dance-schedule-note {
+  margin: var(--wp--preset--spacing--40) 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
