@@ -21,7 +21,7 @@ get_header(); // Loads header.php (skip link, announcement bar, logo, main menu)
  * repeated by a foreach, instead of four near-identical copies of the same
  * HTML. To change a price or a feature line, edit it here only.
  *
- * 'slug'     - short id passed to the payment page in the URL
+ * 'product'  - the WooCommerce product ID for this tier
  * 'popular'  - true puts the "Most Popular" badge on that card
  * 'features' - the bullet lines inside the card
  */
@@ -29,7 +29,7 @@ $membership_plans = array(
 	array(
 		'name'     => 'Family',
 		'price'    => '$50',
-		'slug'     => 'family',
+		'product'  => 203,
 		'popular'  => true,
 		'features' => array(
 			'Covers up to 5 family members in one household',
@@ -40,7 +40,7 @@ $membership_plans = array(
 	array(
 		'name'     => 'Individual',
 		'price'    => '$25',
-		'slug'     => 'individual',
+		'product'  => 204,
 		'popular'  => false,
 		'features' => array(
 			'Single adult dancer, 18 and older',
@@ -51,7 +51,7 @@ $membership_plans = array(
 	array(
 		'name'     => 'Alumni Individual',
 		'price'    => '$10',
-		'slug'     => 'alumni-individual',
+		'product'  => 206,
 		'popular'  => false,
 		'features' => array(
 			'For former Cheremosh Company members',
@@ -62,7 +62,7 @@ $membership_plans = array(
 	array(
 		'name'     => 'Alumni Family',
 		'price'    => '$20',
-		'slug'     => 'alumni-family',
+		'product'  => 205,
 		'popular'  => false,
 		'features' => array(
 			'For former Cheremosh Company members',
@@ -195,13 +195,14 @@ $membership_plans = array(
 							<?php endforeach; ?>
 						</ul>
 
-						<!--
-							Get Started. The plan slug rides along in the URL so
-							the payment page knows which tier was chosen.
-							home_url() builds the full site address, so this
-							keeps working on the dev site and live site too.
+								<!--
+							Get Started. WooCommerce's own ?add-to-cart= parameter
+							puts this tier's product in the cart, and the URL sends
+							them straight to checkout. home_url() builds the full
+							site address, so this keeps working on the dev site and
+							the live site too.
 						-->
-						<a class="memberships-plan-button" href="<?php echo esc_url( home_url( '/membership-payment/?plan=' . $plan['slug'] ) ); ?>">
+						<a class="memberships-plan-button" href="<?php echo esc_url( home_url( '/checkout/?add-to-cart=' . $plan['product'] ) ); ?>">
 							Get Started<span class="screen-reader-text"> with the <?php echo esc_html( $plan['name'] ); ?> membership</span>
 						</a>
 					</article>
