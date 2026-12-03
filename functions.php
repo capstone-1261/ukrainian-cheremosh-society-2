@@ -51,6 +51,9 @@ require get_template_directory() . '/inc/class-times.php';
 
 // Tuition fees (custom post type): the fee table rows on Dance with Us.
 require get_template_directory() . '/inc/tuition-fees.php';
+
+// Festival Donation page fields (donation link and minimum).
+require get_template_directory() . '/inc/festival-donation-fields.php';
 /**
 
  * Find the My Account page by its template, not its slug.
