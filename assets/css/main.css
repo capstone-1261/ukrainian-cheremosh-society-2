@@ -279,37 +279,64 @@ main>article {
   display: flex;
   align-items: center;
   gap: var(--wp--preset--spacing--30);
+
+  /*
+   * The positioning anchor for the dropdowns below. Without this they
+   * would be positioned against their own menu item and grow sideways
+   * off the screen.
+   */
+  position: relative;
 }
 
 /* --------------------------------------------------------------------------
    Dropdown — opens on hover OR keyboard focus (:focus-within)
    -------------------------------------------------------------------------- */
 
+/*
+ * position: static on the parent item means the dropdown ignores it and
+ * positions against .main-navigation instead. That's what lets the panel
+ * span the width of the nav rather than hanging off one item.
+ */
+.main-navigation .menu-item-has-children {
+  position: static;
+}
+
 .main-navigation .sub-menu {
   display: none;
+
+  /* Stretched across the nav, so there's a known width to wrap inside. */
   position: absolute;
   top: 100%;
+  left: 0;
   right: 0;
-  left: auto;
+  width: auto;
+
   z-index: 100;
-  width: max-content;
-  max-width: calc(100vw - 2rem);
+
+  /*
+   * Still a horizontal row, as designed. flex-wrap means a dropdown with
+   * more items than fit drops onto a second line instead of running off
+   * the edge of the screen — which is what happened when "Dance with Us"
+   * went from two children to five.
+   */
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: center;
   gap: 2rem;
+
   padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--20);
   background: var(--wp--preset--color--charcoal);
   box-shadow: var(--wp--preset--shadow--large);
 }
 
-.main-navigation .sub-menu>li {
+.main-navigation .sub-menu > li {
   flex: 0 0 auto;
 }
 
- .main-navigation .sub-menu a {
-    white-space: normal;
-  }
+.main-navigation .sub-menu a {
+  /* nowrap keeps an item like "Studio Space & Rental" on one line. */
+  white-space: nowrap;
+}
 
 .main-navigation li:hover>.sub-menu,
 .main-navigation li:focus-within>.sub-menu {
