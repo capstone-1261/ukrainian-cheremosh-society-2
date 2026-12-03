@@ -40,8 +40,7 @@ $press_items = array(
 );
 
 // Where media requests go while a file has no download yet.
-$press_email = 'performances@cheremosh.ca';
-
+$press_email = get_theme_mod( 'cheremosh_email_bookings', 'performances@cheremosh.ca' );
 get_header(); // Loads header.php (skip link, announcement bar, logo, main menu).
 ?>
 

@@ -39,8 +39,10 @@ if ( ! $donation_minimum ) {
 }
 
 // Festival contact details, shown under the video (from the live Dance Festival page).
-$festival_email = 'cheremoshfestival@cheremosh.ca';
+$festival_email = get_theme_mod( 'cheremosh_email_festival', 'cheremoshfestival@cheremosh.ca' );
 
+// The phone number, also from the Customizer so it's set in one place.
+$festival_phone = get_theme_mod( 'cheremosh_contact_phone', '780-466-0089' );
 // The video links to the company's YouTube channel (set in the Customizer),
 // same as the About page, until the client sends a festival video.
 $donation_video_url = get_theme_mod( 'cheremosh_social_youtube', '' );
@@ -80,8 +82,15 @@ get_header(); // Loads header.php (skip link, announcement bar, logo, main menu)
 					<h5>Prefer email?</h5>
 					<a href="<?php echo esc_url( 'mailto:' . $festival_email ); ?>"><?php echo esc_html( $festival_email ); ?></a>
 					·
-					<a href="tel:+17804660089">780-466-0089</a>
-				</div>
+					<?php
+					/*
+					 * preg_replace strips everything that isn't a digit, so
+					 * "780-466-0089" becomes "7804660089" for the tel: link
+					 * while the visible text keeps its dashes.
+					 */
+					$festival_phone_digits = preg_replace( '/\D/', '', $festival_phone );
+					?>
+					<a href="tel:+1<?php echo esc_attr( $festival_phone_digits ); ?>"><?php echo esc_html( $festival_phone ); ?></a>				</div>
 			</div>
 
 			<!-- RIGHT COLUMN: the donation card. -->
