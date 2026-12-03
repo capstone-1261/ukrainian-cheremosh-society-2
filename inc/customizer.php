@@ -127,8 +127,13 @@ function cheremosh_customize_footer( $wp_customize ) {
 		'cheremosh_contact_address' => array( 'Address', '4005 115 Avenue NW, Edmonton, AB T5W 0V5', 'text', 'sanitize_text_field' ),
 		'cheremosh_contact_phone'   => array( 'Phone', '780-466-0089', 'text', 'sanitize_text_field' ),
 		'cheremosh_contact_email'   => array( 'Email', 'contact@cheremosh.ca', 'email', 'sanitize_email' ), // sanitize_email() only allows a valid email.
-	);
 
+		// Two department addresses used on specific pages: the Company's
+		// booking address on About and Press Kit, and the festival team's
+		// address on the Festival Donation page.
+		'cheremosh_email_bookings'  => array( 'Bookings email', 'performances@cheremosh.ca', 'email', 'sanitize_email' ),
+		'cheremosh_email_festival'  => array( 'Festival email', 'cheremoshfestival@cheremosh.ca', 'email', 'sanitize_email' ),
+	);
 	// --- Social links ---
 	// Defaults are empty, so a link only shows once the client adds the real URL.
 	$social_fields = array(

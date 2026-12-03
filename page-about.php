@@ -319,10 +319,19 @@ get_header(); // Loads header.php (skip link, announcement bar, menu).
 				</a>
 					<div class="about-hire-contact">
 						<h5>Prefer email?</h5>
-						<a href="mailto:performances@cheremosh.ca">performances@cheremosh.ca</a>
+						<?php
+						// Contact details come from the Customizer so they're set in one place.
+						$about_bookings_email = get_theme_mod( 'cheremosh_email_bookings', 'performances@cheremosh.ca' );
+						$about_phone          = get_theme_mod( 'cheremosh_contact_phone', '780-466-0089' );
+
+						// Strip everything but digits for the tel: link, so the
+						// visible number can keep its dashes.
+						$about_phone_digits = preg_replace( '/\D/', '', $about_phone );
+						?>
+						<a href="<?php echo esc_url( 'mailto:' . $about_bookings_email ); ?>"><?php echo esc_html( $about_bookings_email ); ?></a>
 						·
-						<a href="tel:+17804660089">780-466-0089</a>
-                  </div>
+						<a href="tel:+1<?php echo esc_attr( $about_phone_digits ); ?>"><?php echo esc_html( $about_phone ); ?></a>
+					</div>
 			</div>
 
 			<div class="about-hire-side">
