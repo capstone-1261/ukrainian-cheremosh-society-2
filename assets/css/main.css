@@ -376,7 +376,7 @@ main>article {
   font-weight: 600;
   text-transform: uppercase;
   text-decoration: none;
-  border-radius: 0;
+  border-radius: 40px;
   border: 2px solid var(--wp--preset--color--red);
   transition:
     background-color 0.3s ease,
@@ -421,6 +421,11 @@ main>article {
 
 .cheremosh-hero .wp-block-buttons {
   margin-top: var(--wp--preset--spacing--30);
+}
+
+.wp-block-buttons .wp-block-button__link {
+  width: 100%;
+  border-radius: 30px;
 }
 
 
@@ -534,7 +539,7 @@ main>article {
   background: transparent;
   color: var(--wp--preset--color--off-white);
   border: 2px solid var(--wp--preset--color--off-white);
-  border-radius: 0;
+  border-radius: 30px;
   font-family: var(--wp--preset--font-family--heading);
   font-size: var(--wp--preset--font-size--medium);
   font-weight: 600;
@@ -2339,6 +2344,7 @@ main:has(.instructors-hero) {
   justify-content: center;
   padding: 0.75rem 1.5rem;
   border: 2px solid var(--wp--preset--color--off-white);
+  border-radius: 30px;
   background: transparent;
   color: var(--wp--preset--color--off-white);
   font-family: var(--wp--preset--font-family--heading);
@@ -4773,6 +4779,7 @@ body.camp-modal-open {
   scroll-snap-align: start;
   background: var(--wp--preset--color--charcoal);
   border-top: 3px solid var(--wp--preset--color--bright-blue);
+  border-radius: 30px 30px 0 0;
 }
 
 /* Photo across the top of the card, cropped rather than squashed. */
@@ -4781,6 +4788,7 @@ body.camp-modal-open {
   width: 100%;
   height: 260px;
   object-fit: cover;
+  border-radius: 30px 30px 0 0;
 }
 
 /* Dark block that stands in until a program has a Featured image. */
@@ -4797,7 +4805,7 @@ body.camp-modal-open {
   padding: 1.5rem 3rem;
 }
 
-/* The two small blue labels: instructor and ages. */
+/* The two small gray labels: instructor and ages. */
 .dance-program-tags {
   display: flex;
   flex-wrap: wrap;
@@ -4806,12 +4814,14 @@ body.camp-modal-open {
 }
 
 .dance-program-tag {
-  padding: 0.25rem;
-  background: #005a91;
-  /* The design's blue. */
+  padding: 0.25rem 0.588rem;
+  background: #666666;
+  border: 0.4px solid var(--wp--preset--color--off-white);
+  /* The design's gray. */
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 20px;
+  border-radius: 30px;
 }
 
 .dance-program-name {
@@ -4832,7 +4842,7 @@ body.camp-modal-open {
   margin-top: auto;
   padding: 0.75rem 1.5rem;
   border: 2px solid var(--wp--preset--color--off-white);
-  border-radius: 0;
+  border-radius: 30px;
   background: transparent;
   color: var(--wp--preset--color--off-white);
   font-family: var(--wp--preset--font-family--heading);
@@ -4990,7 +5000,7 @@ body.camp-modal-open {
   gap: 0.75rem;
   padding: 2rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
+  border-radius: 30px;
   background: rgba(255, 255, 255, 0.04);
 }
 
@@ -5045,6 +5055,7 @@ body.camp-modal-open {
   justify-content: center;
   padding: 0.75rem 1.5rem;
   border: 2px solid var(--wp--preset--color--off-white);
+  border-radius: 30px;
   background: transparent;
   color: var(--wp--preset--color--off-white);
   font-family: var(--wp--preset--font-family--heading);
@@ -5097,6 +5108,7 @@ body.camp-modal-open {
   justify-content: center;
   padding: 0.75rem 1.5rem;
   border: 2px solid var(--wp--preset--color--off-white);
+  border-radius: 30px;
   background: transparent;
   color: var(--wp--preset--color--off-white);
   font-family: var(--wp--preset--font-family--heading);
@@ -5225,6 +5237,7 @@ body.camp-modal-open {
   background: var(--wp--preset--color--charcoal);
   color: var(--wp--preset--color--off-white);
   text-decoration: none;
+  box-shadow: 0 20px 24px -4px rgba(0, 0, 0, 0.2), 13px 12px 8px -4px rgba(0, 0, 0, 0.2);
 }
 
 .dance-instructor-photo {
@@ -5249,6 +5262,7 @@ body.camp-modal-open {
   line-height: 1.33;
   text-transform: uppercase;
   transition: color 0.3s ease, transform 0.3s ease-out;
+  text-align: center;
 }
 
 /* Hover/keyboard focus: name turns blue so it reads as a link. */
@@ -5339,6 +5353,7 @@ body.camp-modal-open {
   gap: 1rem;
   padding: 1rem;
   border-top: 4px solid var(--wp--preset--color--bright-blue);
+  border-radius: 30px 30px 0 0;
   background: var(--wp--preset--color--charcoal);
   box-shadow: 0 20px 24px -4px rgba(0, 0, 0, 0.08), 0 8px 8px -4px rgba(0, 0, 0, 0.03);
 }
@@ -5349,6 +5364,7 @@ body.camp-modal-open {
   width: 100%;
   height: 436px;
   border: 0;
+  border-radius: 30px 30px 0 0;
 }
 
 .dance-location-name {
@@ -5357,6 +5373,7 @@ body.camp-modal-open {
   font-size: 2.5rem;
   line-height: 1.2;
   text-transform: uppercase;
+  text-align: center;
 }
 
 .dance-location-address {
@@ -5364,6 +5381,7 @@ body.camp-modal-open {
   /* <address> is italic by default. */
   font-size: 1.125rem;
   line-height: 1.55;
+  text-align: center;
 }
 
 /* "View Map": outlined, full width, pinned to the bottom of the card. */
@@ -5374,6 +5392,7 @@ body.camp-modal-open {
   justify-content: center;
   padding: 0.75rem 1.5rem;
   border: 2px solid var(--wp--preset--color--off-white);
+  border-radius: 30px;
   background: transparent;
   color: var(--wp--preset--color--off-white);
   font-family: var(--wp--preset--font-family--heading);
@@ -5717,6 +5736,7 @@ body.camp-modal-open {
   text-transform: uppercase;
   text-decoration: none;
   transition: 0.3s ease;
+  border-radius: 30px;
 }
 
 .event-card .button:hover,
@@ -5939,6 +5959,7 @@ body.camp-modal-open {
   background: var(--wp--preset--color--charcoal);
   border-left: 3px solid var(--wp--preset--color--bright-blue);
   box-shadow: 10px 10px 3px rgba(0, 0, 0, 0.2);
+  border-radius: 30px;
 }
 
 /* Photo area: fixed height, photo cropped to fill it, off-white behind it. */
@@ -6428,7 +6449,7 @@ main.home>p:empty {
   justify-content: center;
   padding: 0.75rem 1.5rem;
   border: 2px solid var(--wp--preset--color--off-white);
-  border-radius: 0;
+  border-radius: 30px;
   font-family: var(--wp--preset--font-family--heading);
   font-size: 1.25rem;
   font-weight: 600;
@@ -6509,6 +6530,7 @@ main.home>p:empty {
   padding: 1rem;
   background: var(--wp--preset--color--charcoal);
   border-top: 4px solid var(--wp--preset--color--bright-blue);
+  border-radius: 30px;
   box-shadow:
     0 20px 24px -4px rgba(0, 0, 0, 0.08),
     0 8px 8px -4px rgba(0, 0, 0, 0.03);
