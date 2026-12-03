@@ -15,9 +15,9 @@
  *   2. The scholarship winners change every year.
  *
  * What this template does own is the parts that shouldn't be retyped by
- * hand each time: the page wrapper, and the list of festival subpages at
- * the bottom, which is built from the page's children so adding a subpage
- * in the editor makes it appear here automatically.
+ * hand each time: the hero banner, the page wrapper, and the list of
+ * festival subpages at the bottom, which is built from the page's children
+ * so adding a subpage in the editor makes it appear here automatically.
  *
  * @package cheremosh-theme
  */
@@ -29,7 +29,7 @@ get_header(); // Loads header.php (skip link, announcement bar, menu).
 
 	<?php
 	/*
-	 * The page itself: title, then whatever has been built in the editor.
+	 * The page itself: hero, then whatever has been built in the editor.
 	 *
 	 * Written as a loop because that's how WordPress hands over a page's
 	 * content, even though a page template only ever runs for one page.
@@ -57,6 +57,16 @@ get_header(); // Loads header.php (skip link, announcement bar, menu).
 				</div>
 			</div>
 		</section>
+
+		<?php
+		/*
+		 * The editor content, wrapped in <article>. post_class() prints the
+		 * WordPress classes for this page plus our own "festival-page",
+		 * which main.css uses to set the content width.
+		 */
+		?>
+		<article <?php post_class( 'festival-page' ); ?>>
+
 			<?php
 			/*
 			 * the_content() prints the blocks from the editor. The notice,
