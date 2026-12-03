@@ -37,10 +37,26 @@ get_header(); // Loads header.php (skip link, announcement bar, menu).
 	while ( have_posts() ) :
 		the_post();
 		?>
-		<article <?php post_class( 'festival-page' ); ?>>
+		<!--
+			HERO BANNER
+			Same markup as the About and Memberships pages so the festival
+			page opens the way the rest of the site does. The photo is this
+			page's Featured image, set in the page editor; without one the
+			banner still works, just without a picture.
+		-->
+		<section class="about-hero">
+			<?php if ( has_post_thumbnail() ) : ?>
+				<?php the_post_thumbnail( 'full', array( 'class' => 'about-hero-image', 'alt' => '' ) ); ?>
+			<?php endif; ?>
 
-			<h1 class="festival-title"><?php the_title(); ?></h1>
-
+			<div class="about-hero-text">
+				<p class="about-hero-tagline">Cheremosh | Edmonton since 1969</p>
+				<h1 class="about-hero-title about-hero-title--wide"><?php the_title(); ?></h1>
+				<div class="about-hero-bottom">
+					<p class="about-hero-description">One of the largest and longest-running Ukrainian dance festivals in North America, held each spring in Edmonton.</p>
+				</div>
+			</div>
+		</section>
 			<?php
 			/*
 			 * the_content() prints the blocks from the editor. The notice,
