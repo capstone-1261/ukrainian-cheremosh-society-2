@@ -10,16 +10,64 @@
  * The pricing cards follow Daina's "Memberships" Figma frame. The rest of
  * the page reuses the About page banner (.about-hero) and existing colours.
  * Wording comes from the client's copy document (section 1.5).
+ *
+ * Buying a membership goes through WooCommerce rather than a form of our
+ * own, because taking card details on our own page isn't something we can
+ * do safely. Each tier is a WooCommerce product, so the store handles
+ * payment, order records and the confirmation email — and the prices on
+ * this page are read from those same products.
  */
 
 get_header(); // Loads header.php (skip link, announcement bar, logo, main menu).
+
+/**
+ * The price of a membership, read from its WooCommerce product.
+ *
+ * The prices used to be typed into this template as well as set on the
+ * products, which meant they could disagree — the page could advertise
+ * $50 while checkout charged something else. Reading them from the
+ * product means there is one place to change a price: Products in
+ * wp-admin.
+ *
+ * @param int $product_id The WooCommerce product for that tier.
+ * @return string The price with a dollar sign, or an empty string if the
+ *                product is missing or WooCommerce is switched off.
+ */
+function cheremosh_membership_price( $product_id ) {
+
+	// WooCommerce inactive: nothing to read, so print nothing.
+	if ( ! function_exists( 'wc_get_product' ) ) {
+		return '';
+	}
+
+	$product = wc_get_product( $product_id );
+
+	// Product deleted or never created.
+	if ( ! $product ) {
+		return '';
+	}
+
+	/*
+	 * get_price() gives the raw number ("50"). Formatting it ourselves
+	 * rather than with wc_price() keeps it as plain text, because the
+	 * cards style the number themselves and wc_price() wraps it in its
+	 * own markup.
+	 *
+	 * The two rtrim() calls drop a trailing ".00" so $50.00 reads as $50,
+	 * while $12.50 keeps its cents.
+	 */
+	return '$' . rtrim( rtrim( number_format( (float) $product->get_price(), 2 ), '0' ), '.' );
+}
 
 /*
  * The four tiers, in the order the Figma shows them.
  *
  * Keeping them in one array means the card markup below is written once and
  * repeated by a foreach, instead of four near-identical copies of the same
- * HTML. To change a price or a feature line, edit it here only.
+ * HTML.
+ *
+ * Note there is no price here: it comes from the WooCommerce product named
+ * by 'product', so a price is only ever changed in one place.
  *
  * 'product'  - the WooCommerce product ID for this tier
  * 'popular'  - true puts the "Most Popular" badge on that card
@@ -28,7 +76,6 @@ get_header(); // Loads header.php (skip link, announcement bar, logo, main menu)
 $membership_plans = array(
 	array(
 		'name'     => 'Family',
-		'price'    => '$50',
 		'product'  => 203,
 		'popular'  => true,
 		'features' => array(
@@ -39,7 +86,6 @@ $membership_plans = array(
 	),
 	array(
 		'name'     => 'Individual',
-		'price'    => '$25',
 		'product'  => 204,
 		'popular'  => false,
 		'features' => array(
@@ -50,7 +96,6 @@ $membership_plans = array(
 	),
 	array(
 		'name'     => 'Alumni Individual',
-		'price'    => '$10',
 		'product'  => 206,
 		'popular'  => false,
 		'features' => array(
@@ -61,7 +106,6 @@ $membership_plans = array(
 	),
 	array(
 		'name'     => 'Alumni Family',
-		'price'    => '$20',
 		'product'  => 205,
 		'popular'  => false,
 		'features' => array(
@@ -125,6 +169,7 @@ $membership_plans = array(
 	<!--
 		3. WHICH MEMBERSHIP DO YOU NEED?
 		Two cards side by side (stacked on phones): youth dancers and adults.
+		Prices come from the WooCommerce products, same as the cards below.
 	-->
 	<section class="memberships-which" aria-labelledby="memberships-which-heading">
 		<div class="memberships-inner">
@@ -136,14 +181,14 @@ $membership_plans = array(
 				<article class="memberships-which-card">
 					<p class="memberships-which-label">Dancer under age 18</p>
 					<h3 class="memberships-which-name">Family Membership</h3>
-					<p class="memberships-which-price">$50<span>/year</span></p>
+					<p class="memberships-which-price"><?php echo esc_html( cheremosh_membership_price( 203 ) ); ?><span>/year</span></p>
 					<p>You must select a Family Membership, which covers up to five immediate family members living in the same household. Individual Memberships do not unlock youth School of Dance registration pages.</p>
 				</article>
 
 				<article class="memberships-which-card">
 					<p class="memberships-which-label">Adult dancers (18+) &amp; Company members</p>
 					<h3 class="memberships-which-name">Individual Membership</h3>
-					<p class="memberships-which-price">$25<span>/year</span></p>
+					<p class="memberships-which-price"><?php echo esc_html( cheremosh_membership_price( 204 ) ); ?><span>/year</span></p>
 					<p>Dancers aged 18 and older registering only themselves may select an Individual Membership.</p>
 				</article>
 			</div>
@@ -185,8 +230,8 @@ $membership_plans = array(
 
 						<h3 class="memberships-plan-name"><?php echo esc_html( $plan['name'] ); ?></h3>
 
-						<!-- Price: big number, small "billed annually" under it. -->
-						<p class="memberships-plan-price"><?php echo esc_html( $plan['price'] ); ?></p>
+						<!-- Price: big number from the product, small "billed annually" under it. -->
+						<p class="memberships-plan-price"><?php echo esc_html( cheremosh_membership_price( $plan['product'] ) ); ?></p>
 						<p class="memberships-plan-billed">*billed annually</p>
 
 						<ul class="memberships-plan-features">
@@ -195,7 +240,7 @@ $membership_plans = array(
 							<?php endforeach; ?>
 						</ul>
 
-								<!--
+						<!--
 							Get Started. WooCommerce's own ?add-to-cart= parameter
 							puts this tier's product in the cart, and the URL sends
 							them straight to checkout. home_url() builds the full
