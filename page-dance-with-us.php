@@ -222,8 +222,8 @@ get_header(); // Loads header.php (skip link, announcement bar, logo, main menu)
 			</div>
 
 			<div class="dance-why-actions">
-				<!-- Register Now is a placeholder (#) until we know where registration lives. -->
-				<a class="button" href="#">Register Now</a>
+				<!-- Register Now goes to the program registration form. -->
+				<a class="button" href="<?php echo esc_url( home_url( '/register/' ) ); ?>">Register Now</a>
 				<a class="button" href="#dance-programs">Explore Programs</a>
 			</div>
 
