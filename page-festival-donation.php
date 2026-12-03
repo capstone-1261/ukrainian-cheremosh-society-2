@@ -1,7 +1,7 @@
 <?php
 /**
- * Festival Donation page template
- *
+ * Template Name: Festival Donation
+ * 
  * WordPress uses this file for the page whose slug is "festival-donation"
  * (the page-{slug}.php naming rule). Create the page in wp-admin as a child
  * of Dance Festival with that slug.
@@ -22,10 +22,21 @@
  * @package cheremosh-theme
  */
 
-// Where the Donate button goes. Leave it empty until the client confirms
-// the donation link (Stripe or PayPal). While it is empty, the button
-// opens an email to the festival team instead of going nowhere.
-$donate_url = '';
+/*
+ * Where the Donate button goes, set in the page editor under Donation
+ * Settings. While it's empty the button opens an email to the festival
+ * team instead of going nowhere.
+ *
+ * The function_exists check keeps the page working if ACF is ever
+ * switched off — it just falls back to the email button.
+ */
+$donate_url = function_exists( 'get_field' ) ? (string) get_field( 'donate_url' ) : '';
+
+// The minimum donation, also set in the page editor. Falls back to 10.
+$donation_minimum = function_exists( 'get_field' ) ? (int) get_field( 'donation_minimum' ) : 0;
+if ( ! $donation_minimum ) {
+	$donation_minimum = 10;
+}
 
 // Festival contact details, shown under the video (from the live Dance Festival page).
 $festival_email = 'cheremoshfestival@cheremosh.ca';
@@ -77,8 +88,7 @@ get_header(); // Loads header.php (skip link, announcement bar, logo, main menu)
 			<div class="about-hire-side">
 				<div class="about-inquiry festival-donation-card">
 					<h2 class="about-inquiry-title">Make a Donation</h2>
-					<p>Online donations start at $10 and can be made with Stripe or PayPal.</p>
-
+					<p>Online donations start at $<?php echo esc_html( $donation_minimum ); ?> and can be made with Stripe or PayPal.</p>
 					<?php if ( $donate_url ) : ?>
 						<!-- The link is ready: go straight to it. -->
 						<a class="button festival-donation-button" href="<?php echo esc_url( $donate_url ); ?>">Donate Now</a>
