@@ -409,7 +409,7 @@ function cheremosh_people_print_image( $image, $class ) {
 	       ============================================================ */ ?>
 
 	<?php
-	$board_show_placeholders = true; // <-- Set to false before handover.
+	$board_show_placeholders = false; // Real board members only — no grey filler cards.
 
 	$board              = cheremosh_get_people( 'people', 'board' );
 	$board_placeholders = $board_show_placeholders ? max( 0, 8 - $board->post_count ) : 0;
