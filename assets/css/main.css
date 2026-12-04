@@ -2876,6 +2876,47 @@ main:has(.instructors-hero) {
   row-gap: 20px;
 }
 
+/* Fluent Forms renders a two-field row (First name / Last name) as a
+   .ff-t-container INSIDE a .ff-el-group wrapper. The wrapper is what sits
+   in the 2-column grid above, so it's the wrapper that has to span the
+   full card — otherwise the pair gets one column to share and each box
+   ends up a quarter width with the text cut off. */
+.about-inquiry .ff-name-field-wrapper {  grid-column: 1 / -1;
+  /* Span the full width of the card, not one column. */
+}
+
+/* Now lay the pair out on the same grid as the rest of the form, so the
+   two boxes line up with the fields above and below them. */
+.about-inquiry .ff-t-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+  row-gap: 20px;
+  /* Same gaps as the fieldset. */
+}
+
+/* The cells inside that row. Fluent sets its own widths and padding here;
+   min-width: 0 is what actually lets an input shrink inside a grid cell
+   instead of overflowing it. */
+.about-inquiry .ff-t-cell {
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* The inputs themselves need to fill their cell. */
+.about-inquiry .ff-t-cell .ff-el-form-control {
+  width: 100%;
+}
+
+/* On a phone the card is already narrow, so stack the pair instead. */
+@media (max-width: 48rem) {
+  .about-inquiry .ff-t-container {
+    grid-template-columns: 1fr;
+  }
+}
+
 .about-inquiry .ff-el-group {
   margin: 0;
 }
@@ -8705,4 +8746,86 @@ main.home>p:empty {
 
 .confirm-text p:last-child {
   margin-bottom: 0;
+}
+/* ==========================================================================
+   DEFAULT PAGE TEMPLATE (page.php)
+
+   Used by every page that doesn't have its own template file — FAQ,
+   Contact, Register, Auditions, Studio Space Rental, Privacy Policy,
+   Terms of Use, Cookie Policy, and anything the client adds later.
+
+   The banner at the top reuses the About page's .about-hero styles, so
+   there's nothing to add for it here. Everything below is the content
+   wrapper: the block editor dumps its blocks straight into the page, so
+   this gives them a readable line length and consistent spacing.
+   ========================================================================== */
+
+.default-page {
+  max-width: 1280px;
+  /* Same width as the other inner pages, so content lines up site-wide. */
+  margin-inline: auto;
+  /* Centres the column in the page. */
+  padding-block: var(--wp--preset--spacing--50);
+  /* Breathing room between the banner and the first block, and above
+     the footer. */
+}
+
+/* Headings the client adds in the editor. The theme's h2 is full-size
+   display caps, which is right for a designed section but too loud for
+   a run of body copy, so the first heading level gets a blue underline
+   to separate sections the way the other pages do. */
+.default-page > :is(h2, h3) {
+  margin-block: var(--wp--preset--spacing--40) var(--wp--preset--spacing--20);
+}
+
+.default-page > h2 {
+  padding-bottom: var(--wp--preset--spacing--20);
+  border-bottom: 2px solid var(--wp--preset--color--bright-blue);
+}
+
+/* No top gap on the very first block — the wrapper's padding already
+   provides it. */
+.default-page > :first-child {
+  margin-block-start: 0;
+}
+
+/* Body copy: cap the line length so paragraphs on a wide screen stay
+   readable instead of stretching the full 1280px. */
+.default-page > :is(p, ul, ol) {
+  max-width: 70ch;
+  margin-block: 0 var(--wp--preset--spacing--30);
+}
+
+.default-page > :is(ul, ol) {
+  padding-inline-start: 1.25rem;
+}
+
+.default-page li {
+  margin-block-end: 0.5rem;
+}
+
+/* Links inside editor content. The theme's default link colour is set
+   for designed sections; this keeps plain pages consistent with them. */
+.default-page a {
+  color: var(--wp--preset--color--bright-blue);
+}
+
+.default-page a:hover,
+.default-page a:focus-visible {
+  text-decoration: underline;
+}
+
+/* Images the client inserts in the editor: never wider than the column,
+   and never squashed. */
+.default-page :is(img, iframe) {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Tables added in the editor. .data-table (already in this file) styles
+   the table itself — this just makes sure a wide one scrolls sideways on
+   a phone instead of breaking the layout. */
+.default-page .wp-block-table {
+  margin-block: var(--wp--preset--spacing--40);
+  overflow-x: auto;
 }
