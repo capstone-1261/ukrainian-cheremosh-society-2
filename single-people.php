@@ -3,75 +3,111 @@
  * Single Person template
  *
  * WordPress uses this file automatically for any post in the "people"
- * post type (single-{post_type}.php), for example the Artistic Director
- * or a Board member. Instructors have their own template
- * (single-instructors.php).
+ * post type (single-{post_type}.php), for example the Artistic Director,
+ * the Festival Director or a Board member.
  *
- * Shows: name, role, photo, bio, any extra page content, and a link
- * back to Our People.
- * Structure only: styling comes later.
+ * Instructors have their own template (single-instructors.php). This one
+ * reuses that page's layout and stylesheet (assets/css/instructor-single.css,
+ * loaded for both post types in functions.php) so every person on the site
+ * gets the same treatment: photo in a red frame beside the name, role label,
+ * blue rule, bio, then a link back to Our People.
+ *
+ * Everything comes from the person's entry in wp-admin:
+ *   Name  = post title
+ *   Role  = the Role box (the "role" taxonomy)
+ *   Photo = ACF "photo", falling back to the Featured image
+ *   Bio   = ACF "bio", plus anything typed in the block editor
+ *
+ * @package cheremosh-theme
  */
 
 get_header(); // Loads header.php (skip link, announcement bar, logo, main menu).
 ?>
 
-<main id="main-content"> <!-- The skip link in header.php jumps here. -->
+<main id="main-content" class="ins-page"> <!-- The skip link in header.php jumps here. -->
 
 	<?php
-	// The Loop: on a single page this runs once, for the person being viewed.
+	// The Loop: on a single entry this runs once, for the person being viewed.
 	while ( have_posts() ) :
 		the_post();
 
-		// ACF fields (Sam's "Info" group in inc/content-types.php).
-		// function_exists() stops the page from crashing if ACF is ever turned off.
-		$photo = function_exists( 'get_field' ) ? get_field( 'photo' ) : ''; // Image URL.
-		$bio   = function_exists( 'get_field' ) ? get_field( 'bio' ) : '';   // Plain text bio.
+		/*
+		 * ACF fields (the "Info" group in inc/content-types.php).
+		 * function_exists() stops the page from crashing if ACF is ever
+		 * turned off — the page just loses the bio and photo instead.
+		 */
+		$person_photo = function_exists( 'get_field' ) ? get_field( 'photo' ) : ''; // Image URL.
+		$person_bio   = function_exists( 'get_field' ) ? get_field( 'bio' ) : '';   // Plain text bio.
 
-		// The "role" taxonomy (Artistic Director, Board, etc.) as a comma-separated list.
-		$roles = get_the_term_list( get_the_ID(), 'role', '', ', ' );
+		// If there's no ACF photo, fall back to the entry's Featured image.
+		if ( ! $person_photo && has_post_thumbnail() ) {
+			$person_photo = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+		}
+
+		/*
+		 * The role, used as the small label above the name. get_the_term_list()
+		 * returns the terms as links, so wp_strip_all_tags() takes the markup
+		 * back off and leaves plain text. If the person has no role set, the
+		 * label falls back to a neutral word rather than printing nothing.
+		 */
+		$person_roles = get_the_term_list( get_the_ID(), 'role', '', ', ' );
+		$person_label = ( $person_roles && ! is_wp_error( $person_roles ) )
+			? wp_strip_all_tags( $person_roles )
+			: 'Our People';
 		?>
 
-		<article <?php post_class(); ?>>
+		<?php /* ---------- INTRO: photo beside name, role and bio ---------- */ ?>
+		<section <?php post_class( 'ins-intro' ); ?>>
+			<div class="ins-inner">
 
-			<!-- Person's name (post title). Only H1 on the page. -->
-			<h1><?php the_title(); ?></h1>
+				<!-- Back link up top so visitors aren't stuck on a dead end. -->
+				<a class="ins-back" href="<?php echo esc_url( home_url( '/our-people/' ) ); ?>">
+					<span aria-hidden="true">&larr;</span> All of our people
+				</a>
 
-			<?php if ( $roles && ! is_wp_error( $roles ) ) : ?>
-				<!-- wp_strip_all_tags() removes the term links so the role shows as plain text.
-				     esc_html() makes sure nothing unsafe gets printed. -->
-				<p class="person-role"><?php echo esc_html( wp_strip_all_tags( $roles ) ); ?></p>
-			<?php endif; ?>
+				<div class="ins-intro-grid">
 
-			<?php if ( $photo ) : ?>
-				<!-- ACF photo. Alt text is the person's name for screen readers.
-				     ACF only gives us the image URL, so the browser would show it full size.
-				     width="400" caps it; with no height set, the browser keeps the proportions.
-				     loading="lazy" waits to load the image until it's near the screen.
-				     The class lets us style it properly in main.css later. -->
-				<img class="person-photo" src="<?php echo esc_url( $photo ); ?>" alt="<?php the_title_attribute(); ?>" width="400" loading="lazy">
-			<?php elseif ( has_post_thumbnail() ) : ?>
-				<!-- Fallback: the featured image, if there's no ACF photo.
-				     'medium' is a WordPress image size (300px wide by default), so it's already small. -->
-				<?php the_post_thumbnail( 'medium', array( 'class' => 'person-photo' ) ); ?>
-			<?php endif; ?>
+					<?php if ( $person_photo ) : ?>
+						<!-- Red frame behind the photo is drawn in CSS (::before). -->
+						<div class="ins-photo-wrap">
+							<img class="ins-photo" src="<?php echo esc_url( $person_photo ); ?>" alt="<?php the_title_attribute(); ?>">
+						</div>
+					<?php else : ?>
+						<!-- No photo yet: an empty frame keeps the layout from collapsing. -->
+						<div class="ins-photo-wrap">
+							<div class="ins-photo ins-photo--empty" aria-hidden="true"></div>
+						</div>
+					<?php endif; ?>
 
-			<?php if ( $bio ) : ?>
-				<!-- wpautop() turns line breaks in the bio into proper paragraphs.
-				     wp_kses_post() keeps the output safe. -->
-				<?php echo wp_kses_post( wpautop( $bio ) ); ?>
-			<?php endif; ?>
+					<div class="ins-text">
+						<div class="ins-title">
+							<p class="ins-label"><?php echo esc_html( $person_label ); ?></p>
+							<?php // The person's name, and the only H1 on the page. ?>
+							<h1 class="ins-name"><?php the_title(); ?></h1>
+							<span class="ins-rule" aria-hidden="true"></span>
+						</div>
 
-			<?php
-			// Any extra content typed into the block editor for this person (optional).
-			the_content();
-			?>
+						<?php if ( $person_bio ) : ?>
+							<!-- wpautop() turns blank lines in the bio into proper paragraphs. -->
+							<div class="ins-bio">
+								<?php echo wp_kses_post( wpautop( $person_bio ) ); ?>
+							</div>
+						<?php endif; ?>
 
-			<!-- Back link so visitors aren't stuck on a dead end. -->
-			<p class="back-link">
-				<a href="<?php echo esc_url( home_url( '/our-people/' ) ); ?>">&larr; Back to Our People</a>
-			</p>
+						<?php
+						// Anything typed into the block editor for this person
+						// (optional — most entries only use the Bio field).
+						if ( '' !== trim( get_the_content() ) ) :
+							?>
+							<div class="ins-bio ins-extra">
+								<?php the_content(); ?>
+							</div>
+						<?php endif; ?>
+					</div>
 
-		</article>
+				</div>
+			</div>
+		</section>
 
 	<?php endwhile; ?>
 
