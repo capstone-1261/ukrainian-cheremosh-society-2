@@ -312,9 +312,10 @@ function cheremosh_enqueue_scripts() {
 		);
 	}
 
-			// Single instructor pages (e.g. /instructors/vanessa-wiebe/): their stylesheet.
-	if ( is_singular( 'instructors' ) ) {
-		wp_enqueue_style(
+			// Single instructor and single person pages (e.g. /instructors/vanessa-wiebe/,
+			// /people/mykola-kanevets/): the shared stylesheet for a person's page.
+			if ( is_singular( array( 'instructors', 'people' ) ) ) {
+			wp_enqueue_style(
 			'cheremosh-instructor-single',
 			get_theme_file_uri( 'assets/css/instructor-single.css' ),
 			array( 'cheremosh-main' ),

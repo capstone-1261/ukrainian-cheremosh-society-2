@@ -8829,3 +8829,37 @@ main.home>p:empty {
   margin-block: var(--wp--preset--spacing--40);
   overflow-x: auto;
 }
+
+/* ==========================================================================
+   PEOPLE PAGES
+
+   This stylesheet is shared by single-instructors.php and single-people.php.
+   Instructor bios are a few paragraphs, so centring the photo against the
+   text looks right. Some people entries (the Artistic Director especially)
+   have a very long bio, which makes the grid row tall and leaves the photo
+   floating in the middle of it. On people pages only, the photo sits at the
+   top instead, level with the role label and name.
+
+   .single-people is the class WordPress puts on <body> for a single entry
+   in the "people" post type, so instructor pages are unaffected.
+   ========================================================================== */
+
+.single-people .ins-page .ins-intro-grid {
+  align-items: start;
+}
+
+/* The photo column is much shorter than the bio, so it would otherwise
+   scroll away immediately. Sticky keeps it in view while reading, and
+   stops short of the top so it clears the sticky site header. */
+.single-people .ins-page .ins-photo-wrap {
+  position: sticky;
+  top: 7rem;
+}
+
+/* Sticky only makes sense while the two columns sit side by side — once
+   they stack on a narrow screen, the photo goes back to normal flow. */
+@media (max-width: 60rem) {
+  .single-people .ins-page .ins-photo-wrap {
+    position: static;
+  }
+}
