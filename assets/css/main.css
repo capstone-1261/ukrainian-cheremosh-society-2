@@ -8677,3 +8677,32 @@ main.home>p:empty {
   font-size: 0.9375rem;
   line-height: 1.5;
 }
+
+/* =====================================================
+   AUDITION CONFIRMATION
+   Reuses .auth-page and .account-card from the registration
+   page; only the tick and the message body are new.
+   ===================================================== */
+
+/* Green circle with the tick inside, centred above the heading. */
+.confirm-tick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 0 var(--wp--preset--spacing--30);
+  border-radius: 999px;
+  background: #d22630;
+  color: var(--wp--preset--color--off-white);
+}
+
+.confirm-text p {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.confirm-text p:last-child {
+  margin-bottom: 0;
+}
