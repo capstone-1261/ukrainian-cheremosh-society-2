@@ -29,7 +29,7 @@ get_header();
 			<p class="camp-modal-tagline">Camp Registration confirmation</p>
 			<h2 id="camp-modal-title" class="camp-modal-title">Camp Registration success</h2>
 			<span class="camp-modal-line" aria-hidden="true"></span>
-			<p class="camp-modal-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.</p>
+			<p class="camp-modal-text">Thanks for registering. A confirmation email is on its way with everything you need before camp starts. You can log in any time to see your registration.</p>
 			<a class="camp-modal-button" href="<?php echo esc_url( home_url( '/login/' ) ); ?>">Login</a>
 		</div>
 
@@ -50,7 +50,7 @@ get_header();
 				<p class="camp-reg-tagline">Register</p>
 				<h1 class="camp-reg-title">Camp Registration</h1>
 				<span class="camp-reg-line"></span>
-				<p class="camp-reg-intro">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+				<p class="camp-reg-intro">Fill out the form below to register your dancer for camp. All fields marked with an asterisk are required.</p>
 			</div>
 
 			<!-- Fluent Forms: form ID 6. -->

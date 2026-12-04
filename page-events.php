@@ -52,9 +52,18 @@ $events_login_url = home_url( '/log-in/' );
 		<div class="about-hero-text">
 			<p class="about-hero-tagline">Events</p>
 			<h1 class="about-hero-title about-hero-title--wide">Events</h1>
-			<div class="about-hero-bottom">
-				<p class="about-hero-description">Lorem ipsum dolor sit amet consectetur. Lectus eget quam lobortis tincidunt scelerisque egestas sit. Tellus tempor amet mus donec enim ipsum mi ut. Eget morbi consequat tincidunt in integer arcu.</p>
-			</div>
+
+			<?php
+			// The line under the title comes from the page's Excerpt
+			// (editor sidebar > Page > Excerpt), so the client can change
+			// it without touching code. If the Excerpt is empty the whole
+			// block is skipped and the banner just shows the title.
+			if ( has_excerpt() ) :
+				?>
+				<div class="about-hero-bottom">
+					<p class="about-hero-description"><?php echo esc_html( get_the_excerpt() ); ?></p>
+				</div>
+			<?php endif; ?>
 		</div>
 	</section>
 
