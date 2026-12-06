@@ -3434,7 +3434,8 @@ a.button.about-dancer-button {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(18, 18, 18, 0.85) 0%, rgba(18, 18, 18, 0.5) 35%, rgba(18, 18, 18, 0) 60%);
+    z-index: 1;
+    background: linear-gradient(90deg, rgba(18, 18, 18, 0.88) 0%, rgba(18, 18, 18, 0.82) 58%, rgba(18, 18, 18, 0.4) 74%, rgba(18, 18, 18, 0) 90%);
 }
 
 /* Text block, 1152px column, above the photo and gradient */
@@ -3482,6 +3483,7 @@ a.button.about-dancer-button {
 /* Register to camp button: off-white, swaps to charcoal on hover */
 .camps-hero-button {
     display: inline-flex;
+    border-radius: 999px;
     margin-top: 1rem;
     padding: 0.75rem 1.5rem;
     background: var(--camps-off-white);
@@ -3531,9 +3533,9 @@ a.button.about-dancer-button {
 .camps-ribbon img {
     position: absolute;
     top: 0;
-    left: -200px;
-    width: 1689px;
-    height: 1102px;
+    left: -169.17px;
+    width: 1688.85px;
+    height: 1102.36px;
     max-width: none;
 }
 
@@ -3615,16 +3617,19 @@ a.button.about-dancer-button {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 1.5rem 3rem;
+    padding: 0 3rem 1.5rem;
 }
 
 /* Camp name */
 .camps-card-title {
-    margin: 0;
+    margin: 0 -3rem;
+    padding: 0.75rem 3rem;
+    background: #6b6b6b;
+    border-bottom: 3px solid var(--camps-red);
     font-family: var(--camps-serif);
-    font-weight: 700;
-    font-size: 2rem;
-    line-height: 2.5rem;
+    font-weight: 600;
+    font-size: 1.5rem;
+    line-height: 2rem;
     text-transform: uppercase;
 }
 
@@ -3632,13 +3637,55 @@ a.button.about-dancer-button {
 .camps-card-details {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    margin: 1rem 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
     font-family: var(--camps-sans);
     font-size: 1rem;
     line-height: 1.5rem;
+}
+
+/* Each detail row: red icon, text, thin divider underneath */
+.camps-card-details li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(252, 250, 242, 0.15);
+}
+
+.camps-card-details li::before {
+    content: "";
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    background-color: var(--camps-off-white);
+    border-radius: 50%;
+}
+
+/* Fourth detail row (notes) is hidden on the cards */
+.camps-card-details li:nth-child(4) {
+    display: none;
+}
+
+/* Icons for the age, date and time rows */
+.camps-card-details li:nth-child(1)::before {
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d22630' stroke-width='2' stroke-linecap='round'><circle cx='12' cy='8' r='4'/><path d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/></svg>");
+    background-position: center;
+    background-size: 16px 16px;
+    background-repeat: no-repeat;
+}
+.camps-card-details li:nth-child(2)::before {
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d22630' stroke-width='2' stroke-linecap='round'><rect x='3' y='5' width='18' height='16' rx='2'/><path d='M3 10h18M8 3v4M16 3v4'/></svg>");
+    background-position: center;
+    background-size: 16px 16px;
+    background-repeat: no-repeat;
+}
+.camps-card-details li:nth-child(3)::before {
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d22630' stroke-width='2' stroke-linecap='round'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg>");
+    background-position: center;
+    background-size: 16px 16px;
+    background-repeat: no-repeat;
 }
 
 /* Register button: full width of the card body */
@@ -3647,6 +3694,7 @@ a.button.about-dancer-button {
     align-items: center;
     justify-content: center;
     height: 3.375rem;
+    border-radius: 999px;
     background: var(--camps-off-white);
     border: 2px solid var(--camps-off-white);
     color: var(--camps-charcoal);
@@ -3793,12 +3841,19 @@ a.button.about-dancer-button {
 
 /* Director name */
 .camps-director-name {
-    margin: 0;
+    margin: 0 0 1.75rem;
+    padding: 0.7rem 0 0.7rem 1.25rem;
+    border-left: 3px solid var(--camps-red);
     font-family: var(--camps-serif);
     font-weight: 700;
     font-size: 2.5rem;
     line-height: 3rem;
     text-transform: uppercase;
+}
+
+/* Director headings use the red bar only, no blue underline */
+.camps-director-text .camps-line {
+    display: none;
 }
 
 /* Blue line under the name, closer to it than the section line */
@@ -3858,8 +3913,8 @@ a.button.about-dancer-button {
     margin: 0;
     font-family: var(--camps-serif);
     font-weight: 700;
-    font-size: 2rem;
-    line-height: 2.5rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
     text-transform: uppercase;
 }
 
@@ -3874,6 +3929,7 @@ a.button.about-dancer-button {
 .camps-faq-button {
     align-self: flex-start;
     display: inline-flex;
+    border-radius: 999px;
     padding: 0.75rem 1.5rem;
     background: var(--camps-off-white);
     border: 2px solid var(--camps-off-white);
@@ -3894,7 +3950,7 @@ a.button.about-dancer-button {
 .camps-faq-list {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.75rem;
 }
 
 /* One row: charcoal with a faint border */
@@ -3920,7 +3976,7 @@ a.button.about-dancer-button {
     border: 0;
     color: var(--camps-off-white);
     font-family: var(--camps-sans);
-    font-weight: 700;
+    font-weight: 500;
     font-size: 1.125rem;
     line-height: 1.75rem;
     text-align: left;
@@ -4051,8 +4107,8 @@ a.button.about-dancer-button {
     position: absolute;
     top: 560px;
     left: calc(50% + 37px);
-    width: 845.5px;
-    height: 538px;
+    width: 936.33px;
+    height: 999.53px;
     z-index: 0;
     pointer-events: none;
 }
@@ -8862,4 +8918,41 @@ main.home>p:empty {
   .single-people .ins-page .ins-photo-wrap {
     position: static;
   }
+}
+
+/* Camp Registration: match Figma (pill inputs and buttons, no required asterisks) */
+.camp-reg .camp-reg-fluent input[type="text"],
+.camp-reg .camp-reg-fluent input[type="email"] {
+    border-radius: 999px;
+}
+
+.camp-reg .camp-reg-fluent .ff-el-is-required .ff-el-input--label label::after,
+.camp-reg .camp-reg-fluent .ff-el-is-required .ff-el-input--label label::before {
+    content: none;
+}
+
+.camp-reg .camp-reg-fluent button.ff-btn-submit,
+.camp-reg .camp-reg-fluent .ff-btn-submit,
+.camp-reg .camp-reg-inner a.camp-reg-back {
+    border-radius: 999px;
+}
+
+/* Camp Registration: Figma overrides, stronger so Fluent Forms defaults cannot win */
+html body .camp-reg .camp-reg-fluent input,
+html body .camp-reg .camp-reg-fluent input[type="text"],
+html body .camp-reg .camp-reg-fluent input[type="email"],
+html body .camp-reg .camp-reg-fluent .ff-el-form-control:not(textarea):not(select) {
+    border-radius: 999px !important;
+}
+
+html body .camp-reg .camp-reg-fluent .ff-el-is-required label::after,
+html body .camp-reg .camp-reg-fluent .ff-el-is-required label::before {
+    content: none !important;
+    display: none !important;
+}
+
+html body .camp-reg .camp-reg-fluent button,
+html body .camp-reg .camp-reg-fluent .ff-btn-submit,
+html body .camp-reg .camp-reg-inner a.camp-reg-back {
+    border-radius: 999px !important;
 }
