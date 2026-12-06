@@ -416,8 +416,9 @@ for ( $i = 1; $i <= 8; $i++ ) {
 			<!-- The next upcoming events, same cards as the Events page. -->
 			<div class="home-events-grid">
 				<?php while ( $home_events->have_posts() ) : $home_events->the_post(); ?>
-					<?php
+									<?php
 					$ev_date     = cheremosh_event_date( get_field( 'event_date' ) );
+					$ev_time     = get_field( 'event_start_time' );
 					$ev_place    = get_field( 'event_location' );
 					$ev_terms    = get_the_terms( get_the_ID(), 'event_category' );
 					$ev_category = ( $ev_terms && ! is_wp_error( $ev_terms ) ) ? $ev_terms[0]->name : '';
@@ -433,26 +434,47 @@ for ( $i = 1; $i <= 8; $i++ ) {
 						</div>
 
 						<div class="event-card-body">
+							<?php /* Date and time together: when it happens. */ ?>
 							<p class="event-card-meta">
 								<?php if ( $ev_date ) : ?>
 									<span class="event-card-meta-item">
 										<img class="event-card-icon" src="<?php echo esc_url( $icons . 'calendar.svg' ); ?>" alt="" width="24" height="24">
 									</span>
-									<span><?php echo esc_html( $ev_date->format( 'D d M Y' ) ); ?></span>
+									<span>
+										<?php
+										echo esc_html( $ev_date->format( 'D d M Y' ) );
+										// Time only shows when it's been filled in.
+										echo $ev_time ? ' &middot; ' . esc_html( $ev_time ) : '';
+										?>
+									</span>
 								<?php endif; ?>
-								<?php if ( $ev_place ) : ?>
+							</p>
+
+							<?php
+							/*
+							 * The whole card is the link, not just a button.
+							 * The anchor wraps the title and a ::after covers
+							 * the card in CSS, so one click target rather than
+							 * a small button in the corner.
+							 */
+							?>
+							<h3 class="event-card-title">
+								<a class="event-card-link" href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+							</h3>
+
+							<?php if ( has_excerpt() ) : ?>
+								<p class="event-card-text"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 18 ) ); ?></p>
+							<?php endif; ?>
+
+							<?php /* Location last, so a long address doesn't push the title down. */ ?>
+							<?php if ( $ev_place ) : ?>
+								<p class="event-card-place">
 									<span class="event-card-meta-item">
 										<img class="event-card-icon" src="<?php echo esc_url( $icons . 'event-location.svg' ); ?>" alt="" width="24" height="24">
 									</span>
 									<span><?php echo esc_html( $ev_place ); ?></span>
-								<?php endif; ?>
-							</p>
-							<h3 class="event-card-title"><?php the_title(); ?></h3>
-							<?php if ( has_excerpt() ) : ?>
-								<p class="event-card-text"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 18 ) ); ?></p>
+								</p>
 							<?php endif; ?>
-							<!-- aria-label tells screen readers which event the button is for. -->
-							<a class="button" href="<?php the_permalink(); ?>" aria-label="View event: <?php the_title_attribute(); ?>">View Event</a>
 						</div>
 					</article>
 				<?php endwhile; ?>
