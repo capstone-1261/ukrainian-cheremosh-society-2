@@ -54,8 +54,18 @@ function cheremosh_get_people( $post_type, $role = '' ) {
 	$args = array(
 		'post_type'      => $post_type,
 		'posts_per_page' => -1,   // No paging; these lists are small.
-		'orderby'        => 'title',
-		'order'          => 'ASC',
+		/*
+		 * Sort by the Order number set on each person (Person editor >
+		 * sidebar > Order), then alphabetically. That lets the client put
+		 * the board in rank order — President, Past President, VP and so
+		 * on — rather than A to Z. Anyone left at 0 falls to the top and
+		 * sorts by name, so the list still reads sensibly if the numbers
+		 * are never filled in.
+		 */
+		'orderby'        => array(
+			'menu_order' => 'ASC',
+			'title'      => 'ASC',
+		),
 	);
 
 	// Narrow to one role (e.g. just the Board) when a slug is given.
