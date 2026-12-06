@@ -622,6 +622,7 @@ function cheremosh_register_post_types() {
 		1 => 'editor',
 		2 => 'thumbnail',
 		3 => 'custom-fields',
+		4 => 'page-attributes',
 	),
 	'taxonomies' => array(
 		0 => 'category',
