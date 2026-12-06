@@ -53,7 +53,8 @@ function cheremosh_register_tuition_fees() {
 add_action( 'init', 'cheremosh_register_tuition_fees' );
 
 /**
- * The fields on each fee: which stream it belongs to and the two prices.
+ * The fields on each fee: which stream it belongs to, what its two price
+ * columns mean, and the prices themselves.
  */
 function cheremosh_register_tuition_fee_fields() {
 
@@ -90,21 +91,42 @@ function cheremosh_register_tuition_fee_fields() {
 				),
 
 				array(
+					'key'           => 'field_fee_model',
+					'label'         => 'Pricing model',
+					'name'          => 'fee_model',
+					'type'          => 'select',
+					'required'      => 0,
+					'instructions'  => 'What the two price columns mean for this class. Most classes are Early Bird / Regular, which is why that is the default — only change it for the exceptions. Rows with different models are printed as separate tables with their own headings.',
+
+					/*
+					 * Stored as a number for the same reason as the stream:
+					 * rows are grouped by this value and printed as separate
+					 * tables, and sorting on the words would reorder them.
+					 */
+					'choices'       => array(
+						'1' => 'Early Bird / Regular',
+						'2' => 'Full Year / 1 Semester',
+					),
+					'default_value' => '1',
+					'return_format' => 'value',
+				),
+
+				array(
 					'key'          => 'field_fee_primary',
-					'label'        => 'Early Bird Fee',
+					'label'        => 'First price column',
 					'name'         => 'fee_primary',
 					'type'         => 'text',
 					'required'     => 1,
-					'instructions' => 'Just the number, no dollar sign. For example 650',
+					'instructions' => 'Early Bird, or Full Year — whichever the pricing model above says. Just the number, no dollar sign. For example 650',
 				),
 
 				array(
 					'key'          => 'field_fee_secondary',
-					'label'        => 'Regular Fee',
+					'label'        => 'Second price column',
 					'name'         => 'fee_secondary',
 					'type'         => 'text',
 					'required'     => 0,
-					'instructions' => 'Just the number, no dollar sign. Leave empty if this class has only one price.',
+					'instructions' => 'Regular, or 1 Semester. Just the number, no dollar sign. Leave empty if this class has only one price.',
 				),
 
 				array(

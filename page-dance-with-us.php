@@ -479,15 +479,34 @@ get_header(); // Loads header.php (skip link, announcement bar, logo, main menu)
 			);
 
 			/*
-			 * Sort rows into buckets, one per stream, so each stream can be
-			 * printed as its own small table with its own heading.
+			 * Pricing model number to the two column headings it needs.
+			 * Most classes are Early Bird / Regular, but Mini Moshers is
+			 * priced by full year versus one semester, and printing those
+			 * numbers under "Early Bird" and "Regular" made the regular
+			 * price look cheaper than the early bird one.
 			 */
-			$fees_by_stream = array();
+			$fee_models = array(
+				'1' => array( 'Early Bird', 'Regular' ),
+				'2' => array( 'Full Year', '1 Semester' ),
+			);
+
+			/*
+			 * Sort rows into buckets keyed on stream AND pricing model, so
+			 * each combination prints as its own small table with the right
+			 * column headings. Beverly ends up with two tables; Southside
+			 * and Academy have one each.
+			 */
+			$fees_by_group = array();
 
 			foreach ( $fee_posts as $fee_post ) {
 				$stream = (string) get_field( 'fee_stream', $fee_post->ID );
 
-				$fees_by_stream[ $stream ][] = array(
+				// Rows saved before this field existed have no model: treat
+				// them as Early Bird / Regular, which is what they were.
+				$model = (string) get_field( 'fee_model', $fee_post->ID );
+				$model = isset( $fee_models[ $model ] ) ? $model : '1';
+
+				$fees_by_group[ $stream ][ $model ][] = array(
 					'name'      => get_the_title( $fee_post ),
 					'primary'   => (string) get_field( 'fee_primary', $fee_post->ID ),
 					'secondary' => (string) get_field( 'fee_secondary', $fee_post->ID ),
@@ -495,19 +514,21 @@ get_header(); // Loads header.php (skip link, announcement bar, logo, main menu)
 				);
 			}
 
-			// Within each stream, order by the Order field then by name.
-			foreach ( $fees_by_stream as $stream_key => $stream_rows ) {
-				usort(
-					$stream_rows,
-					function ( $a, $b ) {
-						return ( $a['order'] <=> $b['order'] ) ?: strcmp( $a['name'], $b['name'] );
-					}
-				);
-				$fees_by_stream[ $stream_key ] = $stream_rows;
+			// Within each group, order by the Order field then by name.
+			foreach ( $fees_by_group as $stream_key => $models ) {
+				foreach ( $models as $model_key => $rows ) {
+					usort(
+						$rows,
+						function ( $a, $b ) {
+							return ( $a['order'] <=> $b['order'] ) ?: strcmp( $a['name'], $b['name'] );
+						}
+					);
+					$fees_by_group[ $stream_key ][ $model_key ] = $rows;
+				}
 			}
 			?>
 
-			<?php if ( empty( $fees_by_stream ) ) : ?>
+			<?php if ( empty( $fees_by_group ) ) : ?>
 
 				<p class="dance-fees-empty">Fees for the coming season will be posted soon.</p>
 
@@ -517,50 +538,64 @@ get_header(); // Loads header.php (skip link, announcement bar, logo, main menu)
 				/*
 				 * Walk the streams in the order defined above rather than the
 				 * order they came out of the database, so Southside is always
-				 * first even if its rows were entered last.
+				 * first even if its rows were entered last. Same for the
+				 * models within a stream.
 				 */
 				foreach ( $fee_streams as $stream_key => $stream_name ) :
 
 					// Skip a stream with nothing in it.
-					if ( empty( $fees_by_stream[ $stream_key ] ) ) {
+					if ( empty( $fees_by_group[ $stream_key ] ) ) {
 						continue;
 					}
-					?>
-					<div class="dance-fees-group">
-						<h3 class="dance-fees-stream"><?php echo esc_html( $stream_name ); ?></h3>
 
-						<div class="dance-fees-wrap">
-							<table class="dance-fees-table">
-								<caption class="screen-reader-text"><?php echo esc_html( $stream_name ); ?> tuition fees</caption>
-								<thead>
-									<tr>
-										<th scope="col">Class</th>
-										<th scope="col">Early Bird</th>
-										<th scope="col">Regular</th>
-									</tr>
-								</thead>
-								<tbody>
-									<?php foreach ( $fees_by_stream[ $stream_key ] as $fee ) : ?>
+					// Print the stream heading above the first table only.
+					$stream_heading_shown = false;
+
+					foreach ( $fee_models as $model_key => $model_headings ) :
+						if ( empty( $fees_by_group[ $stream_key ][ $model_key ] ) ) {
+							continue;
+						}
+						?>
+						<div class="dance-fees-group">
+
+							<?php if ( ! $stream_heading_shown ) : ?>
+								<h3 class="dance-fees-stream"><?php echo esc_html( $stream_name ); ?></h3>
+								<?php $stream_heading_shown = true; ?>
+							<?php endif; ?>
+
+							<div class="dance-fees-wrap">
+								<table class="dance-fees-table">
+									<caption class="screen-reader-text"><?php echo esc_html( $stream_name ); ?> tuition fees, <?php echo esc_html( strtolower( $model_headings[0] . ' and ' . $model_headings[1] ) ); ?></caption>
+									<thead>
 										<tr>
-											<th scope="row"><?php echo esc_html( $fee['name'] ); ?></th>
-											<td>$<?php echo esc_html( $fee['primary'] ); ?></td>
-											<td>
-												<?php
-												/*
-												 * Some classes have only one price
-												 * (Ballet Enrichment, for example),
-												 * so print a dash rather than a
-												 * stray dollar sign.
-												 */
-												echo '' !== $fee['secondary'] ? '$' . esc_html( $fee['secondary'] ) : '&mdash;';
-												?>
-											</td>
+											<th scope="col">Class</th>
+											<th scope="col"><?php echo esc_html( $model_headings[0] ); ?></th>
+											<th scope="col"><?php echo esc_html( $model_headings[1] ); ?></th>
 										</tr>
-									<?php endforeach; ?>
-								</tbody>
-							</table>
+									</thead>
+									<tbody>
+										<?php foreach ( $fees_by_group[ $stream_key ][ $model_key ] as $fee ) : ?>
+											<tr>
+												<th scope="row"><?php echo esc_html( $fee['name'] ); ?></th>
+												<td>$<?php echo esc_html( $fee['primary'] ); ?></td>
+												<td>
+													<?php
+													/*
+													 * Some classes have only one price
+													 * (Ballet Enrichment, for example),
+													 * so print a dash rather than a
+													 * stray dollar sign.
+													 */
+													echo '' !== $fee['secondary'] ? '$' . esc_html( $fee['secondary'] ) : '&mdash;';
+													?>
+												</td>
+											</tr>
+										<?php endforeach; ?>
+									</tbody>
+								</table>
+							</div>
 						</div>
-					</div>
+					<?php endforeach; ?>
 				<?php endforeach; ?>
 
 			<?php endif; ?>
