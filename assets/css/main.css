@@ -343,6 +343,36 @@ main>article {
   display: flex;
 }
 
+
+/* --------------------------------------------------------------------------
+   Hover bridge
+
+   The dropdown is positioned against .main-navigation, not against its own
+   menu item, so there's a strip of empty space between the bottom of the
+   item and the top of the panel. Moving the mouse down to pick something
+   crosses that strip, the item stops being hovered, and the panel closes
+   before you get there.
+
+   This fills the strip with an invisible extension of the item itself. It's
+   a child of the item's link, so hovering it keeps the item hovered and the
+   panel open. It only exists while the item is hovered, and it's only as
+   wide as the item, so it never sits over the other nav links.
+   -------------------------------------------------------------------------- */
+
+.main-navigation .menu-item-has-children > a {
+  position: relative;
+}
+
+.main-navigation .menu-item-has-children:hover > a::before,
+.main-navigation .menu-item-has-children:focus-within > a::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 2rem;
+}
+
 /* Arrow beside any menu item that has a dropdown (More, Dance with Us). */
 .main-navigation .menu-item-has-children>a::after {
   content: "";
@@ -8817,13 +8847,13 @@ main.home>p:empty {
    ========================================================================== */
 
 .default-page {
-  max-width: 1280px;
-  /* Same width as the other inner pages, so content lines up site-wide. */
+  /* A reading measure, centred — not the full 1280px. At the old width the
+     text was capped at 70 characters but still left-aligned, which left a
+     large dead area on the right. Tables and images break back out to the
+     full width below. */
+  max-width: 50rem;
   margin-inline: auto;
-  /* Centres the column in the page. */
   padding-block: var(--wp--preset--spacing--50);
-  /* Breathing room between the banner and the first block, and above
-     the footer. */
 }
 
 /* Headings the client adds in the editor. The theme's h2 is full-size
@@ -8839,16 +8869,22 @@ main.home>p:empty {
   border-bottom: 2px solid var(--wp--preset--color--bright-blue);
 }
 
+/* The theme's h3 is 2.5rem, which competes with the h2 above it. Bringing
+   it down to h5 size gives the editor a clear second level. */
+.default-page > h3 {
+  font-size: var(--wp--preset--font-size--h5);
+  line-height: 1.2;
+}
+
 /* No top gap on the very first block — the wrapper's padding already
    provides it. */
 .default-page > :first-child {
   margin-block-start: 0;
 }
 
-/* Body copy: cap the line length so paragraphs on a wide screen stay
-   readable instead of stretching the full 1280px. */
+/* Body copy. The reading width is set on the wrapper now, so paragraphs
+   just need their spacing. */
 .default-page > :is(p, ul, ol) {
-  max-width: 70ch;
   margin-block: 0 var(--wp--preset--spacing--30);
 }
 
@@ -8882,6 +8918,13 @@ main.home>p:empty {
    the table itself — this just makes sure a wide one scrolls sideways on
    a phone instead of breaking the layout. */
 .default-page .wp-block-table {
+  /* The text column is deliberately narrow for reading, but a seven-column
+     comparison table needs room. This pulls the table back out to the full
+     content width, centred, and still scrolls sideways on a phone. */
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1280px, calc(100vw - 2 * var(--wp--custom--padding-global)));
   margin-block: var(--wp--preset--spacing--40);
   overflow-x: auto;
 }
@@ -8955,4 +8998,31 @@ html body .camp-reg .camp-reg-fluent button,
 html body .camp-reg .camp-reg-fluent .ff-btn-submit,
 html body .camp-reg .camp-reg-inner a.camp-reg-back {
     border-radius: 999px !important;
+}
+
+/* ==========================================================================
+   SCHOOL OF DANCE — EDITOR CONTENT
+
+   The open block-editor area on page-dance-with-us.php. The designed
+   sections above and below it both break out of the page padding and use
+   the same near-black to deep-red gradient, so this has to as well or it
+   cuts a flat charcoal band across the middle of the page.
+
+   Same gradient values as .dance-programs and .dance-why.
+   ========================================================================== */
+
+.dance-editor-content {
+  margin-inline: calc(var(--wp--custom--padding-global) * -1);
+  /* Breaks out of the page padding, like its neighbours. */
+  padding: var(--wp--preset--spacing--60) var(--wp--custom--padding-global);
+  background:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    linear-gradient(180deg, #1c1b1a 0%, #2c0d13 55%, #6a111b 100%);
+  color: var(--wp--preset--color--off-white);
+}
+
+/* The section supplies the vertical space now, so the inner wrapper
+   doesn't need its own on this page. */
+.dance-editor-content .default-page {
+  padding-block: 0;
 }
