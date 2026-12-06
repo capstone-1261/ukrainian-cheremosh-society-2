@@ -28,8 +28,8 @@ get_header(); // Loads header.php (skip link, announcement bar, logo, main menu)
 
 		<div class="about-hero-text">
 			<p class="about-hero-tagline">Cheremosh | Edmonton since 1969</p>
-			<h1 class="about-hero-title about-hero-title--wide">School of Dance</h1>
-			<div class="about-hero-bottom">
+			<?php // The page title, so renaming the page in wp-admin renames the banner. ?>
+			<h1 class="about-hero-title about-hero-title--wide"><?php the_title(); ?></h1>			<div class="about-hero-bottom">
 				<p class="about-hero-description">The Cheremosh School of Dance has provided youth and children with the HIGHEST caliber of Ukrainian dance instruction since 1976.</p>
 
 				<div class="about-hero-actions">
@@ -66,7 +66,7 @@ get_header(); // Loads header.php (skip link, announcement bar, logo, main menu)
 	);
 	?>
 
-	<section class="dance-programs" aria-labelledby="dance-programs-heading">
+	<section class="dance-programs" id="dance-programs" aria-labelledby="dance-programs-heading">
 		<div class="dance-programs-inner">
 
 			<div class="dance-programs-header">
@@ -151,6 +151,27 @@ get_header(); // Loads header.php (skip link, announcement bar, logo, main menu)
 
 		</div>
 	</section>
+
+	<?php /* ============================================================
+	       PAGE CONTENT (from the editor)
+
+	       Everything else on this page is a designed section built in
+	       code. This is the one open area: whatever the client builds in
+	       the block editor for the School of Dance page prints here, so
+	       they can add sections — the Academy vs Recreational comparison,
+	       a notice, a new table — without a developer.
+
+	       If the editor is empty nothing is printed, so the page closes
+	       up rather than leaving a gap.
+	       ============================================================ */ ?>
+
+	<?php if ( '' !== trim( get_the_content() ) ) : ?>
+		<section class="dance-editor-content">
+			<?php // .default-page reuses the editor-content styling from page.php. ?>
+			<div class="dance-editor-inner default-page">				<?php the_content(); ?>
+			</div>
+		</section>
+	<?php endif; ?>
 		<!-- ===== WHY DANCE WITH CHEREMOSH (benefits grid) ===== -->
 	<section class="dance-why" aria-labelledby="dance-why-heading">
 		<div class="dance-why-inner">
