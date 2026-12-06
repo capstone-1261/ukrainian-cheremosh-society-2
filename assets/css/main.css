@@ -376,7 +376,7 @@ main>article {
   font-weight: 600;
   text-transform: uppercase;
   text-decoration: none;
-  border-radius: 40px;
+  border-radius: var(--wp--custom--radius-pill);
   border: 2px solid var(--wp--preset--color--red);
   transition:
     background-color 0.3s ease,
@@ -425,7 +425,7 @@ main>article {
 
 .wp-block-buttons .wp-block-button__link {
   width: 100%;
-  border-radius: 30px;
+  border-radius: var(--wp--custom--radius-button);
 }
 
 
@@ -539,7 +539,7 @@ main>article {
   background: transparent;
   color: var(--wp--preset--color--off-white);
   border: 2px solid var(--wp--preset--color--off-white);
-  border-radius: 30px;
+  border-radius: var(--wp--custom--radius-button);
   font-family: var(--wp--preset--font-family--heading);
   font-size: var(--wp--preset--font-size--medium);
   font-weight: 600;
@@ -671,7 +671,7 @@ main>article {
   background: transparent;
   color: var(--wp--preset--color--off-white);
   border: 1px solid var(--wp--preset--color--neutral-light);
-  border-radius: 0;
+  border-radius: var(--wp--custom--radius-button);
   font-family: var(--wp--preset--font-family--body);
   font-size: var(--wp--preset--font-size--small);
 }
@@ -687,7 +687,7 @@ main>article {
   background: var(--wp--preset--color--red);
   color: var(--wp--preset--color--off-white);
   border: none;
-  border-radius: 0;
+  border-radius: var(--wp--custom--radius-button);
   font-family: var(--wp--preset--font-family--heading);
   font-size: var(--wp--preset--font-size--medium);
   font-weight: 600;
@@ -1077,7 +1077,7 @@ main>article {
   color: var(--wp--preset--color--off-white);
   border: none;
   border-bottom: 1px solid var(--wp--preset--color--neutral-light);
-  border-radius: 0;
+  border-radius: var(--wp--custom--radius-button);
   font-family: var(--wp--preset--font-family--body);
   font-size: var(--wp--preset--font-size--medium);
 }
@@ -1125,7 +1125,7 @@ main>article {
   background: var(--wp--preset--color--off-white);
   color: var(--wp--preset--color--charcoal);
   border: none;
-  border-radius: 0;
+  border-radius: var(--wp--custom--radius-button);
   font-family: var(--wp--preset--font-family--heading);
   font-size: var(--wp--preset--font-size--medium);
   font-weight: 600;
@@ -1490,7 +1490,7 @@ article>.instructor-photo {
   color: var(--wp--preset--color--off-white);
   border: none;
   border-bottom: 1px solid var(--wp--preset--color--neutral-light);
-  border-radius: 0;
+  border-radius: var(--wp--custom--radius-button);
   font-family: var(--wp--preset--font-family--body);
   font-size: var(--wp--preset--font-size--medium);
 }
@@ -1581,7 +1581,7 @@ article>.instructor-photo {
   background: var(--wp--preset--color--off-white);
   color: var(--wp--preset--color--charcoal);
   border: none;
-  border-radius: 0;
+  border-radius: var(--wp--custom--radius-button);
   font-family: var(--wp--preset--font-family--heading);
   font-size: var(--wp--preset--font-size--medium);
   font-weight: 600;
@@ -2344,7 +2344,7 @@ main:has(.instructors-hero) {
   justify-content: center;
   padding: 0.75rem 1.5rem;
   border: 2px solid var(--wp--preset--color--off-white);
-  border-radius: 30px;
+  border-radius: var(--wp--custom--radius-button);
   background: transparent;
   color: var(--wp--preset--color--off-white);
   font-family: var(--wp--preset--font-family--heading);
@@ -2947,7 +2947,7 @@ main:has(.instructors-hero) {
 
 .about-inquiry form .ff-el-form-control,
 .about-inquiry form button.ff-btn-submit {
-  border-radius: 0 !important;
+  border-radius: var(--wp--custom--radius-button) !important;
 }
 
 .about-inquiry form button.ff-btn-submit {
@@ -4248,7 +4248,7 @@ a.button.about-dancer-button {
     background: transparent;
     color: #fcfaf2;
     border: 1.5px solid #fcfaf2;
-    border-radius: 0;
+    border-radius: var(--wp--custom--radius-button);
     box-shadow: none;
     font-family: "Inter", sans-serif;
     font-size: 16px;
@@ -4308,8 +4308,8 @@ a.button.about-dancer-button {
     height: 25px;
     margin: 0;
     flex-shrink: 0;
-    border: 2px solid #fcfaf2;
-    border-radius: 0;
+    border-radius: 4px;
+    border-radius: var(--wp--custom--radius-button);
     background: transparent;
     cursor: pointer;
 }
@@ -4372,7 +4372,7 @@ a.button.about-dancer-button {
     background: #fcfaf2;
     color: #2c2c2c;
     border: 2px solid #fcfaf2;
-    border-radius: 0;
+    border-radius: var(--wp--custom--radius-button);
     box-shadow: none;
     font-family: "Cormorant Garamond", serif !important;
     font-weight: 600 !important;
@@ -4415,7 +4415,7 @@ a.button.about-dancer-button {
     background: #2c2c2c;
     color: #fcfaf2;
     border: 2px solid #fcfaf2;
-    border-radius: 0;
+    border-radius: var(--wp--custom--radius-button);
     font-family: "Cormorant Garamond", serif;
     font-weight: 600;
     font-size: 20px;
@@ -4449,7 +4449,7 @@ a.button.about-dancer-button {
     background: #fcfaf2;
     color: #2c2c2c;
     border: 2px solid #fcfaf2;
-    border-radius: 0;
+    border-radius: var(--wp--custom--radius-button);
     font-family: "Cormorant Garamond", serif;
     font-weight: 600;
     font-size: 20px;
@@ -4514,7 +4514,7 @@ a.button.about-dancer-button {
 .camp-reg .camp-reg-fluent .ff-el-form-control,
 .camp-reg .camp-reg-fluent .ff-btn-submit,
 .camp-reg .camp-reg-back {
-    border-radius: 0 !important;
+    border-radius: var(--wp--custom--radius-button) !important;
 }
 /* Focus: one thicker border instead of an outline, so there are no double borders */
 .camp-reg .camp-reg-fluent .ff-el-form-control:focus,
@@ -4876,7 +4876,7 @@ body.camp-modal-open {
   scroll-snap-align: start;
   background: var(--wp--preset--color--charcoal);
   border-top: 3px solid var(--wp--preset--color--bright-blue);
-  border-radius: 30px 30px 0 0;
+  border-radius: var(--wp--custom--radius-card) var(--wp--custom--radius-card) 0 0;
 }
 
 /* Photo across the top of the card, cropped rather than squashed. */
@@ -4885,7 +4885,7 @@ body.camp-modal-open {
   width: 100%;
   height: 260px;
   object-fit: cover;
-  border-radius: 30px 30px 0 0;
+  border-radius: var(--wp--custom--radius-card) var(--wp--custom--radius-card) 0 0;
 }
 
 /* Dark block that stands in until a program has a Featured image. */
@@ -4918,7 +4918,7 @@ body.camp-modal-open {
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 20px;
-  border-radius: 30px;
+  border-radius: var(--wp--custom--radius-button);
 }
 
 .dance-program-name {
@@ -4939,7 +4939,7 @@ body.camp-modal-open {
   margin-top: auto;
   padding: 0.75rem 1.5rem;
   border: 2px solid var(--wp--preset--color--off-white);
-  border-radius: 30px;
+  border-radius: var(--wp--custom--radius-button);
   background: transparent;
   color: var(--wp--preset--color--off-white);
   font-family: var(--wp--preset--font-family--heading);
@@ -5003,7 +5003,7 @@ body.camp-modal-open {
   height: 8px;
   padding: 0;
   border: 0;
-  border-radius: 50px;
+  border-radius: var(--wp--custom--radius-pill);
   background: var(--wp--preset--color--off-white);
   cursor: pointer;
 }
@@ -5025,7 +5025,7 @@ body.camp-modal-open {
   justify-content: center;
   padding: 0.75rem;
   border: 2px solid var(--wp--preset--color--off-white);
-  border-radius: 50px;
+  border-radius: var(--wp--custom--radius-pill);
   background: transparent;
   color: var(--wp--preset--color--off-white);
   cursor: pointer;
@@ -5097,7 +5097,7 @@ body.camp-modal-open {
   gap: 0.75rem;
   padding: 2rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 30px;
+  border-radius: var(--wp--custom--radius-card);
   background: rgba(255, 255, 255, 0.04);
 }
 
@@ -5152,7 +5152,7 @@ body.camp-modal-open {
   justify-content: center;
   padding: 0.75rem 1.5rem;
   border: 2px solid var(--wp--preset--color--off-white);
-  border-radius: 30px;
+  border-radius: var(--wp--custom--radius-button);
   background: transparent;
   color: var(--wp--preset--color--off-white);
   font-family: var(--wp--preset--font-family--heading);
@@ -5205,7 +5205,7 @@ body.camp-modal-open {
   justify-content: center;
   padding: 0.75rem 1.5rem;
   border: 2px solid var(--wp--preset--color--off-white);
-  border-radius: 30px;
+  border-radius: var(--wp--custom--radius-button);
   background: transparent;
   color: var(--wp--preset--color--off-white);
   font-family: var(--wp--preset--font-family--heading);
@@ -5450,7 +5450,7 @@ body.camp-modal-open {
   gap: 1rem;
   padding: 1rem;
   border-top: 4px solid var(--wp--preset--color--bright-blue);
-  border-radius: 30px 30px 0 0;
+  border-radius: var(--wp--custom--radius-card) var(--wp--custom--radius-card) 0 0;
   background: var(--wp--preset--color--charcoal);
   box-shadow: 0 20px 24px -4px rgba(0, 0, 0, 0.08), 0 8px 8px -4px rgba(0, 0, 0, 0.03);
 }
@@ -5461,7 +5461,7 @@ body.camp-modal-open {
   width: 100%;
   height: 436px;
   border: 0;
-  border-radius: 30px 30px 0 0;
+  border-radius: var(--wp--custom--radius-card) var(--wp--custom--radius-card) 0 0;
 }
 
 .dance-location-name {
@@ -5489,7 +5489,7 @@ body.camp-modal-open {
   justify-content: center;
   padding: 0.75rem 1.5rem;
   border: 2px solid var(--wp--preset--color--off-white);
-  border-radius: 30px;
+  border-radius: var(--wp--custom--radius-button);
   background: transparent;
   color: var(--wp--preset--color--off-white);
   font-family: var(--wp--preset--font-family--heading);
@@ -5833,7 +5833,7 @@ body.camp-modal-open {
   text-transform: uppercase;
   text-decoration: none;
   transition: 0.3s ease;
-  border-radius: 30px;
+  border-radius: var(--wp--custom--radius-button);
 }
 
 .event-card .button:hover,
@@ -6016,7 +6016,7 @@ body.camp-modal-open {
   background: transparent;
   color: var(--wp--preset--color--off-white);
   border: 1.5px solid var(--wp--preset--color--off-white);
-  border-radius: 0;
+  border-radius: var(--wp--custom--radius-button);
   font-family: inherit;
   font-size: 1rem;
 }
@@ -6056,7 +6056,7 @@ body.camp-modal-open {
   background: var(--wp--preset--color--charcoal);
   border-left: 3px solid var(--wp--preset--color--bright-blue);
   box-shadow: 10px 10px 3px rgba(0, 0, 0, 0.2);
-  border-radius: 30px;
+  border-radius: var(--wp--custom--radius-card);
 }
 
 /* Photo area: fixed height, photo cropped to fill it, off-white behind it. */
@@ -6116,7 +6116,7 @@ body.camp-modal-open {
   background: #d22630;
   color: #fff;
   border: 2px solid #d22630;
-  border-radius: 0;
+  border-radius: var(--wp--custom--radius-button);
   font-family: var(--wp--preset--font-family--heading);
   font-size: 1.25rem;
   font-weight: 600;
@@ -6351,7 +6351,7 @@ body.camp-modal-open {
   background: transparent;
   color: var(--wp--preset--color--off-white);
   border: 2px solid var(--wp--preset--color--off-white);
-  border-radius: 0;
+  border-radius: var(--wp--custom--radius-button);
   font-family: var(--wp--preset--font-family--heading);
   font-size: 1.25rem;
   font-weight: 600;
@@ -6546,7 +6546,7 @@ main.home>p:empty {
   justify-content: center;
   padding: 0.75rem 1.5rem;
   border: 2px solid var(--wp--preset--color--off-white);
-  border-radius: 30px;
+  border-radius: var(--wp--custom--radius-button);
   font-family: var(--wp--preset--font-family--heading);
   font-size: 1.25rem;
   font-weight: 600;
@@ -6627,7 +6627,7 @@ main.home>p:empty {
   padding: 1rem;
   background: var(--wp--preset--color--charcoal);
   border-top: 4px solid var(--wp--preset--color--bright-blue);
-  border-radius: 30px;
+  border-radius: var(--wp--custom--radius-card);
   box-shadow:
     0 20px 24px -4px rgba(0, 0, 0, 0.08),
     0 8px 8px -4px rgba(0, 0, 0, 0.03);
@@ -7480,7 +7480,7 @@ main.home>p:empty {
   background: transparent;
   color: var(--wp--preset--color--off-white);
   border: 2px solid var(--wp--preset--color--off-white);
-  border-radius: 0;
+  border-radius: var(--wp--custom--radius-button);
   font-family: var(--wp--preset--font-family--body);
   font-size: 1rem;
 }
@@ -7836,7 +7836,7 @@ main.home>p:empty {
   width: 4.5rem;
   padding: 0.75rem 0.5rem;
   border: 1.5px solid var(--wp--preset--color--off-white);
-  border-radius: 0;
+  border-radius: var(--wp--custom--radius-button);
   background: transparent;
   color: var(--wp--preset--color--off-white);
   text-align: center;
@@ -7861,7 +7861,7 @@ main.home>p:empty {
 .product-actions table.variations select {
   padding: 0.5rem;
   border: 1.5px solid var(--wp--preset--color--off-white);
-  border-radius: 0;
+  border-radius: var(--wp--custom--radius-button);
   background: transparent;
   color: var(--wp--preset--color--off-white);
 }
@@ -7874,7 +7874,7 @@ main.home>p:empty {
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
   border: 1.5px solid var(--wp--preset--color--off-white);
-  border-radius: 0;
+  border-radius: var(--wp--custom--radius-button);
   background: var(--wp--preset--color--off-white);
   color: var(--wp--preset--color--charcoal);
   font-family: var(--wp--preset--font-family--body);

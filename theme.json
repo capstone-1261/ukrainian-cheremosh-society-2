@@ -119,8 +119,12 @@
         "custom": {
             "padding-global": "clamp(1rem, 5vw, 4rem)",
             "container-medium": "1024px",
-            "container-small": "480px"
-        }
+            "container-small": "480px",
+            "radius-pill": "999px",
+            "radius-button": "30px",
+            "radius-card": "26px",
+            "radius-card-alt": "20px",
+            "radius-image": "10px"        }
     },
     "styles": {
         "color": {
@@ -180,8 +184,9 @@
                     "width": "2px",
                     "style": "solid",
                     "color": "var(--wp--preset--color--off-white)",
-                    "radius": "0"
-                },
+                    "radius": "var(--wp--custom--radius-button)"
+                    },
+                    
                 "typography": {
                     "fontFamily": "var(--wp--preset--font-family--heading)",
                     "fontSize": "var(--wp--preset--font-size--large)",
