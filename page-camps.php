@@ -28,11 +28,11 @@ $register_url      = home_url( '/camp-registration/' );
 $default_card_image = get_theme_file_uri( 'assets/images/camps/horizontal-screen-image-camps.png' );
 
 $camp_defaults = array(
-	array( 'title' => 'Cheremosh Masterclass', 'details' => array( 'Age 14+', 'July 20-24', '6:00 pm - 9:00 pm' ) ),
-	array( 'title' => 'Beginner Camp', 'details' => array( 'Age 4*-6', 'August 4-7', '9:00 am - 12:00 pm', '*or 4 by December 31, 2025' ) ), // Date is in the past: confirm with the client.
-	array( 'title' => 'Intermediate Camp', 'details' => array( 'Age 7-10', 'August 10-14', '8:30 am - 4:00 pm', 'Early/late pickup available for an additional fee' ) ),
-	array( 'title' => 'Advanced Camp', 'details' => array( 'Age 11+', 'August 17-21', '8:30 am - 4:00 pm', 'Early/late pickup available for an additional fee' ) ),
-	array( 'title' => 'Training Camp', 'details' => array( 'Age 14+*', 'August 24-28', '6:00 pm - 9:30 pm', '*Or Cheremshyna' ) ),
+	array( 'title' => 'Cheremosh Masterclass', 'image' => 'camps-card-masterclass.jpg', 'details' => array( 'Age 14+', 'July 20-24', '6:00 pm - 9:00 pm' ) ),
+	array( 'title' => 'Beginner Camp', 'image' => 'camps-card-beginner.jpg', 'details' => array( 'Age 4*-6', 'August 4-7', '9:00 am - 12:00 pm', '*or 4 by December 31, 2025' ) ), // Date is in the past: confirm with the client.
+	array( 'title' => 'Intermediate Camp', 'image' => 'camps-card-intermediate.jpg', 'details' => array( 'Age 7-10', 'August 10-14', '8:30 am - 4:00 pm', 'Early/late pickup available for an additional fee' ) ),
+	array( 'title' => 'Advanced Camp', 'image' => 'camps-card-advanced.jpg', 'details' => array( 'Age 11+', 'August 17-21', '8:30 am - 4:00 pm', 'Early/late pickup available for an additional fee' ) ),
+	array( 'title' => 'Training Camp', 'image' => 'camps-card-training.jpg', 'details' => array( 'Age 14+*', 'August 24-28', '6:00 pm - 9:30 pm', '*Or Cheremshyna' ) ),
 );
 
 // Build the card data: ACF value first, fallback second.
@@ -51,13 +51,13 @@ foreach ( $camp_defaults as $index => $camp ) {
 	$camp_cards[] = array(
 		'title'   => cheremosh_camps_text( "camps_camp_{$n}_title", $camp['title'] ),
 		'details' => array_values( array_filter( $details, 'strlen' ) ),
-		'image'   => cheremosh_camps_image( "camps_camp_{$n}_image", $default_card_image ),
+		'image'   => cheremosh_camps_image( "camps_camp_{$n}_image", get_theme_file_uri( 'assets/images/camps/' . $camp['image'] ) ),
 		'link'    => cheremosh_camps_text( "camps_camp_{$n}_link", $register_url ),
 	);
 }
 
 // Hero image.
-$hero_image = cheremosh_camps_image( 'camps_hero_image', get_theme_file_uri( 'assets/images/hero.jpg' ) );
+$hero_image = cheremosh_camps_image( 'camps_hero_image', get_theme_file_uri( 'assets/images/camps/camps-hero.jpg' ) );
 
 // Directors: fallback text and photos.
 $carter_name  = cheremosh_camps_text( 'camps_director_1_name', 'Carter Winkel' );
@@ -96,7 +96,7 @@ $faq_defaults = array(
     <!-- 2. Overview -->
     <section class="camps-overview">
         <div class="camps-ribbon" aria-hidden="true">
-            <img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/camps/ribbon.svg' ) ); ?>" alt="">
+            <img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/camps/ribbon_edited.png' ) ); ?>" alt="">
         </div>
 
         <div class="camps-container">

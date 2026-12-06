@@ -41,7 +41,7 @@ get_header();
 
 		<!-- Decorative ribbon behind the form. Never over text or buttons. -->
 		<div class="camp-reg-ribbon" aria-hidden="true">
-			<img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/camps/registration-ribbon.svg' ) ); ?>" alt="">
+			<img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/camps/ribbon-registration_edited.png' ) ); ?>" alt="">
 		</div>
 
 		<div class="camp-reg-inner">
