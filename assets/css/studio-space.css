@@ -1,0 +1,583 @@
+/* ==========================================================================
+   STUDIO SPACE & RENTAL PAGE (page-studio-space.php)
+
+   Matches the Figma "Studio Space" frame. Loaded only on this page (see
+   functions.php). Everything starts with .studio-page (the class on
+   <main>), so nothing here can change another page.
+
+   Content sits in a centred column up to 1280px wide, like the other pages.
+
+   Sections:
+     1. Page setup and shared pieces
+     2. Banner
+     3. Rental Availability (hours box + Board Room box)
+     4. Image Gallery
+     5. Tablet and phone
+   ========================================================================== */
+
+
+/* ---------- 1. Page setup and shared pieces ---------- */
+
+/* Sections run edge to edge and straight into the footer. */
+.studio-page {
+  padding-block: 0;
+  color: var(--wp--preset--color--off-white);
+}
+
+/* Each section breaks out of <main>'s side padding to reach the screen
+   edges, then adds the same padding back inside. */
+.studio-page > section {
+  position: relative;
+  overflow: hidden;
+  margin-inline: calc(var(--wp--custom--padding-global) * -1);
+  padding-inline: var(--wp--custom--padding-global);
+}
+
+/* The page's content column: up to 1280px, centred. */
+.studio-page .studio-inner {
+  position: relative;
+  z-index: 1; /* Above the background photos. */
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+/* Label, heading and blue line, 16px apart. */
+.studio-page .studio-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.studio-page .studio-title > * {
+  margin: 0;
+}
+
+/* "STUDIO SPACE": 24px SemiBold. */
+.studio-page .studio-label {
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--wp--preset--color--off-white);
+}
+
+/* "RENTAL AVAILABILITY", "IMAGE GALLERY": 48px Bold. */
+.studio-page .studio-heading {
+  margin: 0;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 56px;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--wp--preset--color--off-white);
+}
+
+/* Short blue line: 70 × 3px. */
+.studio-page .studio-rule {
+  display: block;
+  width: 70px;
+  height: 3px;
+  background: var(--wp--preset--color--bright-blue);
+}
+
+/* Filled off-white round button (the design's "Contact"). */
+.studio-page .studio-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border: 2px solid var(--wp--preset--color--off-white);
+  border-radius: 30px;
+  background: var(--wp--preset--color--off-white);
+  color: var(--wp--preset--color--charcoal);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.studio-page .studio-button:hover {
+  background: transparent;
+  color: var(--wp--preset--color--off-white);
+}
+
+/* Keyboard focus ring. */
+.studio-page a:focus-visible {
+  outline: 2px solid var(--wp--preset--color--bright-blue);
+  outline-offset: 3px;
+}
+
+/* Hidden text for screen readers only (in case the theme doesn't have it). */
+.studio-page .screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* A photo that fills its section behind the content. */
+.studio-page .studio-hero-image,
+.studio-page .studio-rental-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Keep faces in the frame when the photo is cropped. */
+.studio-page .studio-rental-image {
+  object-position: center 20%;
+}
+
+/* 40% black over the photo, as in the design. */
+.studio-page .studio-hero::after,
+.studio-page .studio-rental::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+
+/* ---------- 2. Banner ---------- */
+
+/* 669px tall, text sitting 48px from the bottom. */
+.studio-page .studio-hero {
+  display: flex;
+  align-items: flex-end;
+  box-sizing: border-box;
+  min-height: 669px;
+  padding-block: 48px;
+  background: var(--wp--preset--color--charcoal); /* Shows if there's no photo. */
+}
+
+.studio-page .studio-hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+}
+
+.studio-page .studio-hero-text .studio-label {
+  color: #fff;
+}
+
+/* 56px Bold, up to 695px wide (two lines, as in the design). */
+.studio-page .studio-hero-title {
+  max-width: 695px;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 64px;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: #fff;
+}
+
+.studio-page .studio-hero-intro {
+  max-width: 552px;
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: #fff;
+}
+
+
+/* ---------- 3. Rental Availability ---------- */
+
+/* Photo background (+ the design's dark-to-maroon colour if there's no photo).
+   48px top and bottom, as in the design. */
+.studio-page .studio-rental {
+  padding-block: 48px 32px;
+  background:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    linear-gradient(180deg, #1c1b1a 0%, #2c0d13 55%, #6a111b 100%);
+}
+
+/* Left column (heading + Board Room) and the hours box, 22px apart:
+   554px + 562px inside the 1280px design. */
+.studio-page .studio-rental-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 554fr) minmax(0, 562fr);
+  gap: 22px;
+  align-items: stretch;
+  min-height: 638px;
+}
+
+/* Heading at the top, Board Room box pushed to the bottom. */
+.studio-page .studio-rental-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+/* Box titles ("SEPTEMBER TO MAY", "BOARD ROOM"): 40px Bold with a red line on the left. */
+.studio-page .studio-box-title {
+  margin: 0;
+  padding-left: 11px; /* 3px line + 8px gap */
+  border-left: 3px solid var(--wp--preset--color--red);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 48px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* Board Room: dark glass box, blue line on the left, rounded. */
+.studio-page .studio-board {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border-left: 3px solid var(--wp--preset--color--bright-blue);
+  border-radius: 36px;
+  background: rgba(44, 44, 44, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+/* "YEAR ROUND" + text on the left, Contact button on the right. */
+.studio-page .studio-board-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 16px;
+}
+
+.studio-page .studio-board-text {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.studio-page .studio-board-text p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 24px;
+  color: var(--wp--preset--color--off-white);
+}
+
+/* "YEAR ROUND": 32px Bold. */
+.studio-page .studio-board-text .studio-board-when {
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 40px;
+  text-transform: uppercase;
+}
+
+/* The hours box: light glass, blue line on the left, rounded.
+   Two seasons, spread top and bottom (as in the design). */
+.studio-page .studio-hours {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: 36px; /* Starts a little below the heading, as in the design. */
+  padding: 48px 24px;
+  border-left: 3px solid var(--wp--preset--color--bright-blue);
+  border-radius: 36px;
+  background: rgba(252, 250, 242, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+.studio-page .studio-season {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* The table sits on a lighter card with a soft shadow. */
+.studio-page .studio-table-card {
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(252, 250, 242, 0.4);
+  box-shadow: 6px 6px 6px rgba(0, 0, 0, 0.25);
+}
+
+.studio-page .studio-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.studio-page .studio-table th,
+.studio-page .studio-table td {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(44, 44, 44, 0.5);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.studio-page .studio-table tbody tr:last-child th,
+.studio-page .studio-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Header row ("DATE", "TIME"): 16px Light, spaced out. */
+.studio-page .studio-table thead th {
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 24px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #000;
+}
+
+/* Days and times: 20px SemiBold, charcoal. */
+.studio-page .studio-table tbody th,
+.studio-page .studio-table tbody td {
+  padding-block: 16px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--wp--preset--color--charcoal);
+}
+
+/* June to August text: 20px SemiBold, the note in light italic. */
+.studio-page .studio-season-text {
+  padding-inline: 16px;
+}
+
+.studio-page .studio-season-text p {
+  max-width: 24em;
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 28px;
+  text-wrap: balance;
+  color: var(--wp--preset--color--charcoal);
+}
+
+.studio-page .studio-season-text .studio-season-note {
+  max-width: none;
+  font-weight: 300;
+  font-style: italic;
+}
+
+
+/* ---------- 4. Image Gallery ---------- */
+
+/* Charcoal fading to red at the bottom. 80px top and bottom. */
+.studio-page .studio-gallery {
+  padding-block: 80px;
+  background: linear-gradient(180deg, #2c2c2c 32.7%, #7f292e 66.4%, var(--wp--preset--color--red) 100%);
+}
+
+.studio-page .studio-gallery-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.studio-page .studio-gallery-head {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.studio-page .studio-gallery-text {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 28px;
+  color: var(--wp--preset--color--off-white);
+}
+
+/* Tall photo on the left; two wide photos stacked on the right; 32px gaps. */
+.studio-page .studio-gallery-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 32px;
+}
+
+.studio-page .studio-gallery-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Photo 1 spans both rows: 624 × 752 in the design. */
+.studio-page .studio-gallery-photo--1 {
+  grid-row: 1 / span 2;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: 624 / 752;
+}
+
+/* Photos 2 and 3: 624 × 360. */
+.studio-page .studio-gallery-photo--2,
+.studio-page .studio-gallery-photo--3 {
+  aspect-ratio: 624 / 360;
+}
+
+/* Rows of photos, 32px apart. */
+.studio-page .studio-gallery-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Second row, flipped: the tall photo goes in the right column. */
+.studio-page .studio-gallery-grid.is-flipped .studio-gallery-photo--1 {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.studio-page .studio-gallery-grid.is-flipped .studio-gallery-photo--2,
+.studio-page .studio-gallery-grid.is-flipped .studio-gallery-photo--3 {
+  grid-column: 1;
+}
+
+/* Grey box where a photo is missing. */
+.studio-page .studio-gallery-photo--empty {
+  background: linear-gradient(135deg, #3a3a3a, #262626);
+}
+
+
+/* ---------- 5. Tablet and phone ---------- */
+
+/* Under 1024px: everything stacks — heading, hours box, Board Room. */
+@media (max-width: 1023px) {
+
+  .studio-page .studio-hero {
+    min-height: 520px;
+  }
+
+  .studio-page .studio-rental {
+    padding-block: 64px;
+  }
+
+  .studio-page .studio-rental-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    min-height: 0;
+  }
+
+  /* "display: contents" lets the heading and Board Room box be ordered
+     separately from each other, with the hours box in between. */
+  .studio-page .studio-rental-side {
+    display: contents;
+  }
+
+  .studio-page .studio-rental-side .studio-title {
+    order: 1;
+  }
+
+  .studio-page .studio-hours {
+    order: 2;
+    margin-top: 0;
+  }
+
+  .studio-page .studio-board {
+    order: 3;
+  }
+
+  .studio-page .studio-gallery-inner {
+    gap: 48px;
+  }
+}
+
+/* Under 600px: smaller headings, gallery in one column. */
+@media (max-width: 599px) {
+
+  .studio-page .studio-hero {
+    min-height: 460px;
+  }
+
+  .studio-page .studio-hero-title {
+    font-size: 2.5rem;
+    line-height: 1.15;
+  }
+
+  .studio-page .studio-heading {
+    font-size: 2.25rem;
+    line-height: 1.2;
+  }
+
+  .studio-page .studio-box-title {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  .studio-page .studio-hours {
+    padding: 32px 16px;
+    border-radius: 24px;
+  }
+
+  .studio-page .studio-board {
+    padding: 20px 16px;
+    border-radius: 24px;
+  }
+
+  .studio-page .studio-board-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-inline: 0;
+  }
+
+  .studio-page .studio-table tbody th,
+  .studio-page .studio-table tbody td,
+  .studio-page .studio-season-text p {
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+
+  .studio-page .studio-season-text {
+    padding-inline: 0;
+  }
+
+  /* Keep each time on one line ("8:00am - 5:00pm"); the day column shrinks instead. */
+  .studio-page .studio-table {
+    table-layout: auto;
+  }
+
+  .studio-page .studio-table td,
+  .studio-page .studio-table thead th + th {
+    padding-left: 12px;
+    white-space: nowrap;
+  }
+
+  .studio-page .studio-gallery {
+    padding-block: 56px;
+  }
+
+  .studio-page .studio-gallery-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .studio-page .studio-gallery-photo--1,
+  .studio-page .studio-gallery-grid.is-flipped .studio-gallery-photo--1,
+  .studio-page .studio-gallery-grid.is-flipped .studio-gallery-photo--2,
+  .studio-page .studio-gallery-grid.is-flipped .studio-gallery-photo--3 {
+    grid-column: auto;
+    grid-row: auto;
+    height: auto;
+  }
+
+  .studio-page .studio-gallery-rows {
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .studio-page .studio-button {
+    transition: none;
+  }
+}

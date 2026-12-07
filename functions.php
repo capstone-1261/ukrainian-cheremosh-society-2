@@ -57,6 +57,9 @@ require get_template_directory() . '/inc/festival-donation-fields.php';
 
 // FAQ page fields (ACF Free): banner, up to 5 topics of 8 questions, contact box.
 require get_template_directory() . '/inc/faq-fields.php';
+
+// Studio Space page fields (ACF Free): banner, hours, Board Room, gallery.
+require get_template_directory() . '/inc/studio-space-fields.php';
 /**
 
  * Find the My Account page by its template, not its slug.
@@ -199,6 +202,14 @@ function cheremosh_enqueue_scripts() {
 		);
 	}
     
+
+      	// Studio Space page only: its stylesheet.
+		if ( is_page_template( 'page-studio-space.php' ) || is_page( 'studio-space-rental' ) ) {
+		wp_enqueue_style( 'cheremosh-studio-space',
+		 get_theme_file_uri( 'assets/css/studio-space.css' ),
+		  array( 'cheremosh-main' ), 
+		  cheremosh_asset_version( 'assets/css/studio-space.css' ) );
+	}
 
 		// FAQ page only: its stylesheet and the search script.
 		if ( is_page_template( 'page-faq.php' ) || is_page( 'faq' ) ) {
