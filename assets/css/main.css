@@ -9166,3 +9166,63 @@ html body .camp-reg .camp-reg-inner a.camp-reg-back {
 .dance-editor-content .default-page {
   padding-block: 0;
 }
+
+/* ==========================================================================
+   HORIZONTAL SCROLLER EDGE FADES
+
+   The four side-scrolling rows — camps, programs, the shop row and the
+   supporter logos. Daina's note was that content shouldn't stop dead at
+   the edge: it should fade out, so it reads as "there's more over here"
+   rather than as a cut-off card.
+
+   Done with a mask rather than overlay rectangles, so it works whatever
+   the background behind the row is, and nothing sits on top of the cards
+   blocking clicks.
+   ========================================================================== */
+
+.camps-track,
+.dance-programs-track,
+.home-shop-track,
+.home-supporters-track {
+  /* Transparent for the first and last 3rem, solid in between. The mask
+     applies to the scroll container, so the fade stays at the edges of
+     the viewport rather than scrolling away with the content. */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 3rem,
+    #000 calc(100% - 3rem),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 3rem,
+    #000 calc(100% - 3rem),
+    transparent 100%
+  );
+}
+
+/* On a phone the rows are barely wider than one card, so a 3rem fade on
+   each side eats most of what you can see. Halve it. */
+@media (max-width: 48rem) {
+  .camps-track,
+  .dance-programs-track,
+  .home-shop-track,
+  .home-supporters-track {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 1.5rem,
+      #000 calc(100% - 1.5rem),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 1.5rem,
+      #000 calc(100% - 1.5rem),
+      transparent 100%
+    );
+  }
+}
