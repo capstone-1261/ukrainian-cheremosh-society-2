@@ -9183,8 +9183,8 @@ html body .camp-reg .camp-reg-inner a.camp-reg-back {
 .camps-track,
 .dance-programs-track,
 .home-shop-track,
-.home-supporters-track {
-  /* Transparent for the first and last 3rem, solid in between. The mask
+.home-supporters-track,
+.ad-page .ad-track {  /* Transparent for the first and last 3rem, solid in between. The mask
      applies to the scroll container, so the fade stays at the edges of
      the viewport rather than scrolling away with the content. */
   -webkit-mask-image: linear-gradient(
@@ -9209,8 +9209,8 @@ html body .camp-reg .camp-reg-inner a.camp-reg-back {
   .camps-track,
   .dance-programs-track,
   .home-shop-track,
-  .home-supporters-track {
-    -webkit-mask-image: linear-gradient(
+  .home-supporters-track,
+  .ad-page .ad-track {    -webkit-mask-image: linear-gradient(
       to right,
       transparent 0,
       #000 1.5rem,
