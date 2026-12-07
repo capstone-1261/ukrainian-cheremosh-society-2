@@ -5921,9 +5921,7 @@ body.camp-modal-open {
   background: var(--wp--preset--color--off-white);
   border-radius: 50%;
 }
-  background: #1c1b1a;
-  /* Shows when the event has no photo yet. */
-}
+
 
 .event-card-image {
   display: block;
