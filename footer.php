@@ -170,7 +170,7 @@ if ( $newsletter_url ) {
 								</div>
 							<?php endif; ?>
 
-							<button class="newsletter-submit" type="submit">Subscribe</button>
+							<button class="newsletter-submit" type="submit">Signup</button>
 						</form>
 
 						<!-- Consent line. The Privacy Policy link uses the page's slug so it
@@ -198,14 +198,14 @@ if ( $newsletter_url ) {
 							<?php if ( $address ) : ?>
 								<li>
 									<!-- Decorative icon: alt="" so screen readers skip it. -->
-									<img class="contact-icon" src="<?php echo esc_url( $icons . 'location.svg' ); ?>" alt="" width="24" height="24">
+									<img class="contact-icon" src="<?php echo esc_url( $icons . 'home-address.svg' ); ?>" alt="" width="24" height="24">
 									<span><?php echo esc_html( $address ); ?></span>
 								</li>
 							<?php endif; ?>
 
 							<?php if ( $phone ) : ?>
 								<li>
-									<img class="contact-icon" src="<?php echo esc_url( $icons . 'phone.svg' ); ?>" alt="" width="24" height="24">
+									<img class="contact-icon" src="<?php echo esc_url( $icons . 'cheremosh-phone.svg' ); ?>" alt="" width="24" height="24">
 									<!-- tel: link lets phones call with one tap.
 									     preg_replace() strips spaces and dashes for the link (7804660089),
 									     while the visible text keeps the nice format. -->
@@ -215,7 +215,7 @@ if ( $newsletter_url ) {
 
 							<?php if ( $email ) : ?>
 								<li>
-									<img class="contact-icon" src="<?php echo esc_url( $icons . 'email.svg' ); ?>" alt="" width="24" height="24">
+									<img class="contact-icon" src="<?php echo esc_url( $icons . 'cheremosh-email.svg' ); ?>" alt="" width="24" height="24">
 									<!-- mailto: opens the visitor's email app.
 									     antispambot() scrambles the address in the code so
 									     spam bots can't easily read it; people still see it normally. -->
