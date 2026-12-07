@@ -54,6 +54,9 @@ require get_template_directory() . '/inc/tuition-fees.php';
 
 // Festival Donation page fields (donation link and minimum).
 require get_template_directory() . '/inc/festival-donation-fields.php';
+
+// FAQ page fields (ACF Free): banner, up to 5 topics of 8 questions, contact box.
+require get_template_directory() . '/inc/faq-fields.php';
 /**
 
  * Find the My Account page by its template, not its slug.
@@ -194,6 +197,13 @@ function cheremosh_enqueue_scripts() {
 				'in_footer' => true,
 			)
 		);
+	}
+    
+
+		// FAQ page only: its stylesheet and the search script.
+		if ( is_page_template( 'page-faq.php' ) || is_page( 'faq' ) ) {
+		wp_enqueue_style( 'cheremosh-faq', get_theme_file_uri( 'assets/css/faq.css' ), array( 'cheremosh-main' ), cheremosh_asset_version( 'assets/css/faq.css' ) );
+		wp_enqueue_script( 'cheremosh-faq', get_theme_file_uri( 'assets/js/faq.js' ), array(), cheremosh_asset_version( 'assets/js/faq.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 	}
 
 	// event-countdown.js: counts down to the start of an event.

@@ -1,0 +1,581 @@
+/* ==========================================================================
+   FAQ PAGE (page-faq.php)
+
+   Same look as the rest of the site: photo banner, dark-to-maroon sections,
+   uppercase labels, short blue line, round buttons. The questions use the
+   same boxes as the homepage FAQ, with a red line on the open one.
+
+   Loaded only on this page (see functions.php). Everything starts with
+   .faq-page (the class on <main>), so nothing here can change another page.
+
+   Sections:
+     1. Page setup and shared pieces
+     2. Banner and search
+     3. Jump to
+     4. Topics and questions
+     5. No results
+     6. Still have questions?
+     7. Tablet and phone
+   ========================================================================== */
+
+
+/* ---------- 1. Page setup and shared pieces ---------- */
+
+/* Sections run edge to edge and straight into the footer. */
+.faq-page {
+  padding-block: 0;
+  color: var(--wp--preset--color--off-white);
+}
+
+/* Each section breaks out of <main>'s side padding to reach the screen
+   edges, then adds the same padding back inside. */
+.faq-page > section,
+.faq-page > nav {
+  position: relative;
+  margin-inline: calc(var(--wp--custom--padding-global) * -1);
+  padding-inline: var(--wp--custom--padding-global);
+}
+
+/* hidden must win over the display rules below. */
+.faq-page [hidden] {
+  display: none !important;
+}
+
+/* Content column: up to 1280px, centred (same as the other pages). */
+.faq-page .faq-inner {
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+/* "FAQ", "3 QUESTIONS": 24px SemiBold. */
+.faq-page .faq-label {
+  margin: 0;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--wp--preset--color--off-white);
+}
+
+/* Topic titles: 48px Bold. */
+.faq-page .faq-heading {
+  margin: 0;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 56px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* Short blue line: 70 × 3px. */
+.faq-page .faq-rule {
+  display: block;
+  width: 70px;
+  height: 3px;
+  background: var(--wp--preset--color--bright-blue);
+}
+
+/* Round-ended outlined button. Fills in on hover. */
+.faq-page .faq-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border: 2px solid var(--wp--preset--color--off-white);
+  border-radius: 30px;
+  color: var(--wp--preset--color--off-white);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.faq-page .faq-button:hover,
+.faq-page .faq-button:focus-visible {
+  background: var(--wp--preset--color--off-white);
+  color: var(--wp--preset--color--charcoal);
+}
+
+/* Keyboard focus ring. */
+.faq-page a:focus-visible,
+.faq-page input:focus-visible {
+  outline: 2px solid var(--wp--preset--color--bright-blue);
+  outline-offset: 3px;
+}
+
+/* The design's background: 20% black over dark-to-maroon. */
+.faq-page .faq-topic,
+.faq-page .faq-cta {
+  background:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    linear-gradient(180deg, #1c1b1a 0%, #2c0d13 55%, #6a111b 100%);
+}
+
+/* Every second topic flips, so the maroon of one meets the next. */
+.faq-page .faq-topic.is-flipped {
+  background:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    linear-gradient(0deg, #1c1b1a 0%, #2c0d13 55%, #6a111b 100%);
+}
+
+
+/* ---------- 2. Banner and search ---------- */
+
+.faq-page .faq-hero {
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  box-sizing: border-box;
+  min-height: 480px;
+  padding-block: 96px 80px;
+  background: var(--wp--preset--color--charcoal); /* Shows if there's no photo. */
+}
+
+/* The photo fills the banner, cropped rather than squashed. */
+.faq-page .faq-hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%; /* Keeps faces near the top in view. */
+}
+
+/* Darker at the bottom-left, where the text sits, so it always reads. */
+.faq-page .faq-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 100%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 60%);
+}
+
+.faq-page .faq-hero-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+}
+
+.faq-page .faq-hero-title {
+  max-width: 12em;
+  margin: 0;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 64px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.faq-page .faq-hero-intro {
+  max-width: 36rem;
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: #fff;
+}
+
+/* Search: a frosted pill on the photo. */
+.faq-page .faq-search {
+  width: 100%;
+  max-width: 520px;
+  margin-top: 16px;
+}
+
+/* Visible to screen readers only; the placeholder shows the hint. */
+.faq-page .faq-search-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.faq-page .faq-search-field {
+  position: relative;
+}
+
+.faq-page .faq-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  color: var(--wp--preset--color--neutral-lighter);
+  z-index: 1; /* Sits on top of the search box. */
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.faq-page .faq-search-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 20px 14px 52px;
+  border: 1px solid rgba(252, 250, 242, 0.35);
+  border-radius: 999px;
+  background: rgba(28, 27, 26, 0.6);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.faq-page .faq-search-input::placeholder {
+  color: var(--wp--preset--color--neutral-lighter);
+}
+
+.faq-page .faq-search-input:focus {
+  border-color: var(--wp--preset--color--off-white);
+}
+
+.faq-page .faq-search-status {
+  min-height: 1.5em;
+  margin: 8px 0 0 20px;
+  font-size: 0.875rem;
+  color: var(--wp--preset--color--neutral-lighter);
+}
+
+
+/* ---------- 3. Jump to ---------- */
+
+.faq-page .faq-jump {
+  padding-block: 24px;
+  border-bottom: 1px solid rgba(252, 250, 242, 0.1);
+  background: var(--wp--preset--color--charcoal);
+}
+
+.faq-page .faq-jump-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.faq-page .faq-jump-label {
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wp--preset--color--neutral-light);
+}
+
+.faq-page .faq-jump-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Pill links, red on hover (same as the instructor page). */
+.faq-page .faq-chip {
+  display: inline-block;
+  padding: 8px 18px;
+  border: 1px solid rgba(252, 250, 242, 0.35);
+  border-radius: 999px;
+  color: var(--wp--preset--color--off-white);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.faq-page .faq-chip:hover {
+  border-color: var(--wp--preset--color--red);
+  background: var(--wp--preset--color--red);
+  color: #fff;
+}
+
+
+/* ---------- 4. Topics and questions ---------- */
+
+/* Leaves room under the top of the screen when a "Jump to" link scrolls here. */
+.faq-page .faq-topic {
+  padding-block: 80px;
+  scroll-margin-top: 24px;
+}
+
+/* Title on the left (sticky while you read), questions on the right. */
+.faq-page .faq-topic-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: 80px;
+}
+
+.faq-page .faq-topic-side {
+  position: sticky;
+  top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* "3 QUESTIONS": smaller and quieter than a section label. */
+.faq-page .faq-count {
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  color: var(--wp--preset--color--neutral-light);
+}
+
+.faq-page .faq-topic-intro {
+  max-width: 26rem;
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--wp--preset--color--neutral-lightest);
+}
+
+.faq-page .faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Each question: a dark box like the homepage FAQ. */
+.faq-page .faq-item {
+  border: 1px solid rgba(252, 250, 242, 0.2);
+  border-left: 3px solid transparent;
+  background: rgba(28, 27, 26, 0.75);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.faq-page .faq-item:hover {
+  border-color: rgba(252, 250, 242, 0.4);
+}
+
+/* Open question: red line on the left, a little lighter. */
+.faq-page .faq-item[open] {
+  border-color: rgba(252, 250, 242, 0.3);
+  border-left-color: var(--wp--preset--color--red);
+  background: rgba(44, 44, 44, 0.9);
+}
+
+/* The clickable row. list-style + the ::-webkit rule hide the browser's arrow. */
+.faq-page .faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 72px;
+  box-sizing: border-box;
+  padding: 18px 24px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #fff;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq-page .faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-page .faq-question:focus-visible {
+  outline: 2px solid var(--wp--preset--color--bright-blue);
+  outline-offset: -2px;
+}
+
+/* Plus sign drawn with two lines; the upright one turns flat (minus) when open. */
+.faq-page .faq-icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(252, 250, 242, 0.4);
+  border-radius: 50%;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.faq-page .faq-icon::before,
+.faq-page .faq-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 2px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s ease;
+}
+
+.faq-page .faq-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.faq-page .faq-item[open] .faq-icon {
+  border-color: var(--wp--preset--color--red);
+  background: var(--wp--preset--color--red);
+}
+
+.faq-page .faq-item[open] .faq-icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.faq-page .faq-answer {
+  padding: 0 24px 24px;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--wp--preset--color--neutral-lightest);
+}
+
+/* main.css sets its own size on every <p>; keep the answer's size. */
+.faq-page .faq-answer p {
+  margin: 0 0 1em;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.faq-page .faq-answer p:last-child {
+  margin-bottom: 0;
+}
+
+.faq-page .faq-answer a {
+  color: #fff;
+  text-underline-offset: 0.2em;
+}
+
+
+/* While searching, the counts would be wrong, so hide them. */
+.faq-page.is-searching .faq-count {
+  visibility: hidden;
+}
+
+
+/* ---------- 5. No results ---------- */
+
+.faq-page .faq-empty {
+  padding-block: 96px;
+  background: var(--wp--preset--color--charcoal);
+  text-align: center;
+}
+
+.faq-page .faq-empty p {
+  margin: 0;
+  color: var(--wp--preset--color--neutral-lighter);
+}
+
+.faq-page .faq-empty .faq-empty-title {
+  margin-bottom: 8px;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+
+/* ---------- 6. Still have questions? ---------- */
+
+.faq-page .faq-cta {
+  padding-block: 112px;
+}
+
+.faq-page .faq-cta .faq-topic-side {
+  position: static;
+}
+
+/* Heading on the left, text and button on the right, 80px apart. */
+.faq-page .faq-cta-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 80px;
+}
+
+.faq-page .faq-cta-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  max-width: 640px;
+}
+
+.faq-page .faq-cta-body p {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 28px;
+}
+
+
+/* ---------- 7. Tablet and phone ---------- */
+
+/* Under 1024px: everything in one column. */
+@media (max-width: 1023px) {
+
+  .faq-page .faq-topic-inner,
+  .faq-page .faq-cta-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .faq-page .faq-topic-side {
+    position: static;
+  }
+
+  .faq-page .faq-topic,
+  .faq-page .faq-cta {
+    padding-block: 72px;
+  }
+}
+
+/* Under 600px: smaller headings, tighter boxes. */
+@media (max-width: 599px) {
+
+  .faq-page .faq-hero {
+    min-height: 420px;
+    padding-block: 64px 48px;
+  }
+
+  .faq-page .faq-hero-title {
+    font-size: 2.5rem;
+    line-height: 1.15;
+  }
+
+  .faq-page .faq-heading {
+    font-size: 2.25rem;
+    line-height: 1.2;
+  }
+
+  .faq-page .faq-question {
+    gap: 16px;
+    padding: 16px;
+    font-size: 1.0625rem;
+  }
+
+  .faq-page .faq-answer {
+    padding: 0 16px 20px;
+  }
+
+  .faq-page .faq-topic,
+  .faq-page .faq-cta,
+  .faq-page .faq-empty {
+    padding-block: 56px;
+  }
+}
+
+/* No animations for people who turn them off. */
+@media (prefers-reduced-motion: reduce) {
+
+  .faq-page .faq-button,
+  .faq-page .faq-chip,
+  .faq-page .faq-item,
+  .faq-page .faq-icon,
+  .faq-page .faq-icon::before,
+  .faq-page .faq-icon::after {
+    transition: none;
+  }
+}
